@@ -10,7 +10,7 @@ export type Project = {
   problem: string
   approach: string
   outcome: string
-  media: { type: 'image' | 'video'; src?: string; alt: string }[]
+  media: { type: 'image' | 'video'; src: string; alt: string }[]
 }
 
 export type EarlierProject = {
@@ -31,22 +31,22 @@ export const projects: Project[] = [
     repository: 'https://github.com/Trevor-Warthman/pensieve',
     live: 'https://pensieve.click/winking-skeever',
     problem: 'Publishing selected Obsidian notes required either a paid service or a separate authoring workflow.',
-    approach: 'Use the vault as the authoring source and generate a public reading interface from selected notes.',
-    outcome: 'Pensieve hosts public material, including the Infinity Castle Saga campaign notes.',
-    media: [{ type: 'image', alt: 'Pensieve interface preview to be added' }],
+    approach: 'Keep Obsidian as the writing tool. Publish a selected set of Markdown notes and related assets, then organize them as public collections readers can browse independently.',
+    outcome: 'The public Recipes collection and Infinity Castle Saga campaign notes sit on the same publishing system without sharing a single navigation tree.',
+    media: [{ type: 'image', src: '/projects/pensieve-recipes.jpg', alt: 'The public Pensieve Recipes collection, with note navigation on the left and a recipe index on the right.' }],
   },
   {
     slug: 'chef',
     name: 'Chef',
     eyebrow: 'Recipe service',
-    summary: 'A TypeScript service for storing and working with recipes.',
+    summary: 'A recipe importer that turns links, text, and screenshots into consistent Obsidian notes.',
     status: 'Evolving',
-    stack: ['TypeScript', 'Service design', 'Recipes'],
+    stack: ['Python', 'FastAPI', 'Obsidian'],
     repository: 'https://github.com/Trevor-Warthman/Chef',
     problem: 'Recipe bookmarks and notes were stored in different places and formats.',
-    approach: 'Model recipes in a service that other cooking tools can use.',
-    outcome: 'The repository contains the initial service implementation.',
-    media: [{ type: 'image', alt: 'Chef project preview to be added' }],
+    approach: 'Extract recipes from different sources into a common format, keep the source link, and let the user review the result before saving it to the vault.',
+    outcome: 'Recipes can be edited in Obsidian and shared through the public Pensieve Recipes collection.',
+    media: [],
   },
   {
     slug: 'chrome-group-default-page',
@@ -59,7 +59,7 @@ export const projects: Project[] = [
     problem: 'Restored tab groups opened to a blank page instead of the page used to start that work.',
     approach: 'Assign a default destination to each tab group, such as a code review or project page.',
     outcome: 'The extension provides a reusable default-page workflow for restored tab groups.',
-    media: [{ type: 'video', alt: 'Extension walkthrough to be added' }],
+    media: [],
   },
 ]
 
