@@ -93,6 +93,7 @@ function HomePage({ pathname, hash }: { pathname: string; hash: string }) {
         <div className="home-intro">
           <h1>Trevor<br />Warthman</h1>
           <p>Career, code, and personal projects.</p>
+          <SiteLink className="home-work-link" href="/projects">Selected work <Arrow /></SiteLink>
         </div>
         <SiteGraph pathname={pathname} hash={hash} full />
       </main>
@@ -244,19 +245,30 @@ function ProjectPage({ slug }: { slug: string }) {
         <dl><div><dt>Problem</dt><dd>{project.problem}</dd></div><div><dt>Approach</dt><dd>{project.approach}</dd></div><div><dt>Current state</dt><dd>{project.outcome}</dd></div></dl>
         <div><p className="section-label">Technology</p><div className="tag-list">{project.stack.map((item) => <span key={item}>{item}</span>)}</div></div>
       </section>
-      <section className="content-section media-section">
-        <p className="section-label">Project media</p>
-        <div className="project-media-grid">
-          {project.media.map((media, index) => (
-            <figure className={`project-media ${media.src ? '' : 'project-media--empty'}`} key={`${media.type}-${index}`}>
-              {media.src && media.type === 'image' && <img src={media.src} alt={media.alt} />}
-              {media.src && media.type === 'video' && <video src={media.src} controls preload="metadata" aria-label={media.alt} />}
-              {!media.src && <div>{media.type === 'video' ? 'Video not added.' : 'Image not added.'}</div>}
-              {media.src && <figcaption>{media.alt}</figcaption>}
+      {project.slug === 'pensieve' && (
+        <section className="content-section" aria-labelledby="pensieve-flow-title">
+          <p className="section-label">Publishing flow</p>
+          <h2 id="pensieve-flow-title">From vault to public site</h2>
+          <ol className="publishing-flow">
+            <li><strong>Write in Obsidian</strong><span>Keep Markdown and links in the vault.</span></li>
+            <li><strong>Choose what to share</strong><span>Review the notes and attachments for each collection.</span></li>
+            <li><strong>Publish to Pensieve</strong><span>Readers browse a collection without needing Obsidian.</span></li>
+          </ol>
+          <p>Selective publishing avoids maintaining a second copy of the writing. The trade-off is that the publish set needs review: a note may link to material that should stay private, and its attachments need the same scrutiny as the note itself.</p>
+        </section>
+      )}
+      {project.media.length > 0 && (
+        <section className="content-section media-section" aria-label="Project preview">
+          <p className="section-label">Live example</p>
+          {project.media.map((media) => (
+            <figure className="project-media" key={media.src}>
+              {media.type === 'image' && <img src={media.src} alt={media.alt} loading="lazy" />}
+              {media.type === 'video' && <video src={media.src} controls preload="metadata" aria-label={media.alt} />}
+              <figcaption>{media.alt}</figcaption>
             </figure>
           ))}
-        </div>
-      </section>
+        </section>
+      )}
     </>
   )
 }
