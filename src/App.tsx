@@ -285,6 +285,32 @@ function AboutPage() {
   )
 }
 
+const musicPages = [
+  { slug: 'mighty-kites', title: 'The Mighty Kites', intro: 'The band started in college. Here’s where to hear what we’ve released.' },
+  { slug: 'trumpet', title: 'Trumpet', intro: 'Trumpet is where I work on the details: tone, phrasing, and how a line sits alongside other players.' },
+  { slug: 'piano', title: 'Piano', intro: 'Piano is where I sketch melodies and work through ideas for my own compositions.' },
+]
+
+function MusicPage({ slug }: { slug?: string }) {
+  const page = musicPages.find((entry) => entry.slug === slug)
+  if (page) return <>
+    <PageHeader label="Music" title={page.title} intro={page.intro}>
+      {page.slug === 'mighty-kites' && <div className="button-row">
+        <a className="button button--solid" href="https://www.iheart.com/artist/mighty-kites-35271240/">Hear Watercolors on iHeart <Arrow /></a>
+      </div>}
+      <div className="button-row"><SiteLink href="/music">All music</SiteLink></div>
+    </PageHeader>
+  </>
+  return <>
+    <PageHeader label="Personal" title="Music" intro="Playing with a band, practicing trumpet, and writing at the piano." />
+    <section className="content-section earlier-work-grid" aria-label="Music pages">
+      {musicPages.map((entry) => <SiteLink href={`/music/${entry.slug}`} key={entry.slug}>
+        <div><h3>{entry.title}</h3><p>{entry.intro}</p></div><span>Open →</span>
+      </SiteLink>)}
+    </section>
+  </>
+}
+
 const fitnessLinks = [
   { title: 'Calories & Weight', detail: 'Daily/weekly/monthly/yearly calorie, activity, and weight tracking against goals.', href: '/fitness/calories' },
   { title: 'Full FreeReps Dashboard', detail: 'All 70+ synced metrics, Grafana-style charts. Private — only loads on Trevor\'s Tailscale network.', href: '/fitness/freereps' },
@@ -367,6 +393,9 @@ function routeTitle(pathname: string) {
   if (pathname.startsWith('/projects/')) return 'Project — Trevor Warthman'
   if (pathname === '/about') return 'About — Trevor Warthman'
   if (pathname === '/recipes') return 'Recipes — Trevor Warthman'
+  if (pathname === '/music') return 'Music — Trevor Warthman'
+  const music = musicPages.find((page) => pathname === `/music/${page.slug}`)
+  if (music) return `${music.title} — Trevor Warthman`
   if (pathname === '/fitness') return 'Fitness — Trevor Warthman'
   if (pathname === '/fitness/calories') return 'Calories — Trevor Warthman'
   if (pathname === '/fitness/freereps') return 'FreeReps Dashboard — Trevor Warthman'
@@ -392,6 +421,8 @@ function App() {
   else if (pathname.startsWith('/projects/')) page = <ProjectPage slug={pathname.split('/').pop()!} />
   else if (pathname === '/about') page = <AboutPage />
   else if (pathname === '/recipes') page = <RecipesPage />
+  else if (pathname === '/music') page = <MusicPage />
+  else if (musicPages.some((entry) => pathname === `/music/${entry.slug}`)) page = <MusicPage slug={pathname.split('/').pop()} />
   else if (pathname === '/fitness') page = <FitnessPage />
   else if (pathname === '/fitness/calories') page = <FitnessCaloriesPage />
   else if (pathname === '/fitness/freereps') page = <FitnessFreeRepsPage />

@@ -37,6 +37,7 @@ export const siteNodes: SiteNode[] = [
 
   { id: 'personal', label: 'Personal', group: 'personal', kind: 'category' },
   { id: 'about', label: 'About', href: '/about', group: 'personal', kind: 'page', featured: true },
+  { id: 'music', label: 'Music', href: '/music', group: 'personal', kind: 'page', featured: true },
   { id: 'recipes', label: 'Recipes', href: '/recipes', group: 'personal', kind: 'page', featured: true },
   { id: 'fitness', label: 'Fitness', href: '/fitness', group: 'personal', kind: 'page', featured: true },
   { id: 'fitness-calories', label: 'Calories', href: '/fitness/calories', group: 'personal', kind: 'page', featured: true },
@@ -61,6 +62,7 @@ export const siteEdges: SiteEdge[] = [
   { id: 'projects-chrome', source: 'projects', target: 'chrome', kind: 'hierarchy' },
   { id: 'projects-earlier', source: 'projects', target: 'earlier-work', kind: 'hierarchy' },
   { id: 'personal-about', source: 'personal', target: 'about', kind: 'hierarchy' },
+  { id: 'personal-music', source: 'personal', target: 'music', kind: 'hierarchy' },
   { id: 'personal-recipes', source: 'personal', target: 'recipes', kind: 'hierarchy' },
   { id: 'personal-fitness', source: 'personal', target: 'fitness', kind: 'hierarchy' },
   { id: 'fitness-calories-edge', source: 'fitness', target: 'fitness-calories', kind: 'hierarchy' },
@@ -73,6 +75,7 @@ export const siteEdges: SiteEdge[] = [
 ]
 
 export function currentNodeId(pathname: string, hash: string) {
+  if (pathname.startsWith('/music/')) return 'music'
   if (pathname === '/portfolio') return 'experience'
   if (pathname === '/projects' && hash === '#earlier-work') return 'earlier-work'
   const exact = siteNodes.find((node) => !node.external && node.href === `${pathname}${hash}`)
