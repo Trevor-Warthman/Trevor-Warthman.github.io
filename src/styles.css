@@ -341,3 +341,30 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; }
 .hd-sync-status { margin: 0 0 1rem; font-family: var(--utility); font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 .freereps-embed-section { padding-top: 1.5rem; }
 .freereps-embed { display: block; width: 100%; height: 85vh; min-height: 600px; border: 1px solid var(--line); border-radius: 8px; background: #0b0e0d; }
+
+/* Jarvis infrastructure tour */
+.jarvis-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2rem; }
+.flow-step { display: flex; gap: 1rem; padding: 1.5rem; background: var(--paper); border-radius: 12px; }
+.flow-number { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 2.5rem; height: 2.5rem; background: var(--child); color: var(--white); font-family: var(--utility); font-size: .85rem; font-weight: 700; border-radius: 50%; }
+.flow-step strong { display: block; margin-bottom: .35rem; font-family: var(--display); font-size: 1.3rem; font-weight: 500; }
+.flow-step p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+
+.jarvis-services-section { background: var(--paper); }
+.jarvis-services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
+.jarvis-service-card { padding: 1.5rem; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+.jarvis-service-card h3 { margin: 0 0 .6rem; font-family: var(--display); font-size: 1.5rem; font-weight: 500; }
+.jarvis-service-card p { margin: 0 0 .75rem; color: var(--muted); font-size: .88rem; line-height: 1.55; }
+.jarvis-service-card .service-role { margin: 0; padding-top: .75rem; border-top: 1px solid var(--line); color: var(--ink); font-size: .82rem; font-weight: 500; }
+
+.jarvis-lessons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin: 2rem 0 0; padding: 0; }
+.jarvis-lessons > div { padding: 1.5rem; background: var(--paper); border-radius: 12px; }
+.jarvis-lessons dt { margin-bottom: .5rem; font-family: var(--display); font-size: 1.3rem; font-weight: 500; }
+.jarvis-lessons dd { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .jarvis-flow { grid-template-columns: repeat(2, 1fr); }
+  .jarvis-services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 620px) {
+  .jarvis-flow, .jarvis-services-grid, .jarvis-lessons { grid-template-columns: 1fr; }
+}
