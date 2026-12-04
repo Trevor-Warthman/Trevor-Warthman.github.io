@@ -1,4 +1,4 @@
-import { ReactNode, useEffect } from 'react'
+import { ReactNode, useEffect, useState } from 'react'
 import { earlierProjects, projects } from './projects'
 import { SiteGraph } from './SiteGraph'
 import { navigate, SiteLink, useLocation } from './router'
@@ -445,7 +445,20 @@ function JarvisPage() {
   )
 }
 
+type FavoriteRecipe = { slug: string; title: string; tags: string[]; href: string }
+
 function RecipesPage() {
+  const [favorites, setFavorites] = useState<FavoriteRecipe[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    fetch('https://pensieve.click/api/public/recipes/favorites')
+      .then(res => res.ok ? res.json() : Promise.reject())
+      .then(data => setFavorites(data.favorites ?? []))
+      .catch(() => setFavorites([]))
+      .finally(() => setLoading(false))
+  }, [])
+
   return (
     <>
       <PageHeader label="Personal" title="Recipes" intro="Recipes I cook, collected from around the web and my own kitchen, published as a Pensieve lexicon.">
@@ -457,6 +470,25 @@ function RecipesPage() {
         <p className="section-label">About</p>
         <p>Every recipe is a Markdown note with ingredients, steps, and source link. Chef imports them from links, videos, and screenshots; Pensieve publishes them. Favorites are bookmarked inside the lexicon.</p>
       </section>
+      {!loading && favorites.length > 0 && (
+        <section className="content-section favorites-section">
+          <p className="section-label">Favorites</p>
+          <div className="favorites-grid">
+            {favorites.map((recipe) => (
+              <a href={recipe.href} target="_blank" rel="noreferrer" key={recipe.slug} className="favorite-card">
+                <h3>{recipe.title}</h3>
+                {recipe.tags.length > 0 && (
+                  <div className="favorite-tags">
+                    {recipe.tags.slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}
+                  </div>
+                )}
+                <span className="favorite-arrow">View on Pensieve →</span>
+              </a>
+            ))}
+          </div>
+          <p className="favorites-footer">Trevor's Recipe Library — powered by <a href="https://pensieve.click/recipes" target="_blank" rel="noreferrer">Pensieve</a></p>
+        </section>
+      )}
     </>
   )
 }
