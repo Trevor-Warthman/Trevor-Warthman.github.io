@@ -387,7 +387,7 @@ const jarvisServices = [
   },
   {
     name: 'Kalshi Paper Trading',
-    summary: 'Simulated sports event trading with algorithm-driven decisions. SQLite ledger, no real money.',
+    summary: 'An experiment in judging decisions separately from outcomes, using simulated trades only.',
     role: 'Tests trading ideas with tracked history before risking anything.',
   },
   {
@@ -400,7 +400,7 @@ const jarvisServices = [
 function JarvisPage() {
   return (
     <>
-      <PageHeader label="Coding" title="Jarvis" intro="A personal system that connects the tools I use every day. Everything runs on one machine; everything talks to everything else.">
+      <PageHeader label="Coding" title="Jarvis" intro="A collection of tools I made for everyday routines: cooking, making software, and keeping useful records.">
         <div className="button-row">
           <SiteLink href="/projects/pensieve">See Pensieve</SiteLink>
           <SiteLink href="/projects/chef">See Chef</SiteLink>
@@ -409,19 +409,16 @@ function JarvisPage() {
       <section className="content-section">
         <p className="section-label">The idea</p>
         <p className="large-copy">I wanted to stop copying things between apps and start building the connections myself.</p>
-        <p>Jarvis is a home server that runs the services I need: recipe capture, selective publishing, health tracking, AI interfaces, and automation. Each service does one thing well. The interesting part is how they work together.</p>
+        <p>Rather than design one app for everything, I start with a routine that frustrates me and build a tool that makes it easier. This is a tour of those tools and the choices behind them.</p>
       </section>
       <section className="content-section">
-        <p className="section-label">How it connects</p>
-        <div className="jarvis-flow">
-          <div className="flow-step"><span className="flow-number">1</span><div><strong>Capture</strong><p>Chef saves recipes. Health data syncs automatically. Notes live in Obsidian.</p></div></div>
-          <div className="flow-step"><span className="flow-number">2</span><div><strong>Store</strong><p>Everything lands as files or database rows on Jarvis. No cloud lock-in.</p></div></div>
-          <div className="flow-step"><span className="flow-number">3</span><div><strong>Connect</strong><p>Services read from each other. Recipes link to the collection. Dashboards pull from the database.</p></div></div>
-          <div className="flow-step"><span className="flow-number">4</span><div><strong>Publish</strong><p>Pensieve puts selected notes online. The launcher makes actions available from my phone.</p></div></div>
-        </div>
+        <p className="section-label">A walk through the kitchen</p>
+        <h2>From recipe link to something worth sharing</h2>
+        <p>I save a recipe with Chef, make changes after cooking it, and decide which version belongs in my public collection. Capturing an idea and sharing a finished note are deliberately different decisions.</p>
+        <figure className="project-media"><img src="/projects/pensieve-recipes.jpg" alt="Screenshot of the publicly visible Pensieve recipe library" loading="lazy" /><figcaption>The public library: the recipes I choose to share.</figcaption></figure>
       </section>
       <section className="content-section jarvis-services-section">
-        <p className="section-label">What it runs</p>
+        <p className="section-label">The projects</p>
         <div className="jarvis-services-grid">
           {jarvisServices.map((service) => (
             <article key={service.name} className="jarvis-service-card">
@@ -435,10 +432,10 @@ function JarvisPage() {
       <section className="content-section">
         <p className="section-label">What I learned</p>
         <dl className="jarvis-lessons">
-          <div><dt>Own the format</dt><dd>Markdown files and SQLite mean I can read and edit everything without the original app.</dd></div>
-          <div><dt>Connect through files</dt><dd>Services don\'t need APIs to talk to each other when they share a filesystem.</dd></div>
-          <div><dt>Automate the boring parts</dt><dd>Scheduled jobs handle sync, backup, and publishing so I don\'t have to remember.</dd></div>
-          <div><dt>Keep it fixable</dt><dd>When something breaks, I can read the logs and push a fix from my phone.</dd></div>
+          <div><dt>Keep the work portable</dt><dd>A recipe or a note should still be useful if I stop using the app that created it.</dd></div>
+          <div><dt>Design for interruption</dt><dd>On a phone, resuming where I left off matters more than fitting every control on screen.</dd></div>
+          <div><dt>Keep the choice to share</dt><dd>Saving something for myself should never be the same action as publishing it.</dd></div>
+          <div><dt>Make problems visible</dt><dd>A tool should tell me what needs my attention without making me watch it all day.</dd></div>
         </dl>
       </section>
     </>
