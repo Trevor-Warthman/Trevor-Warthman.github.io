@@ -354,6 +354,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; }
 .jarvis-service-card { padding: 1.5rem; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
 .jarvis-service-card h3 { margin: 0 0 .6rem; font-family: var(--display); font-size: 1.5rem; font-weight: 500; }
 .jarvis-service-card p { margin: 0 0 .75rem; color: var(--muted); font-size: .88rem; line-height: 1.55; }
+.jarvis-service-card .project-media { margin: .75rem 0; }
+.jarvis-service-card .project-media img { max-width: 100%; height: auto; }
 .jarvis-service-card .service-role { margin: 0; padding-top: .75rem; border-top: 1px solid var(--line); color: var(--ink); font-size: .82rem; font-weight: 500; }
 
 .jarvis-lessons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin: 2rem 0 0; padding: 0; }
@@ -371,7 +373,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; }
 
 /* Recipes favorites */
 .favorites-section { background: var(--paper); }
-.favorites-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+.favorites-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
 .favorite-card {
   display: flex;
   flex-direction: column;
