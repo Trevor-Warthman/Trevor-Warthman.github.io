@@ -22,6 +22,19 @@ export type EarlierProject = {
 
 export const projects: Project[] = [
   {
+    slug: 'jarvis',
+    name: 'Jarvis',
+    eyebrow: 'Personal infrastructure',
+    summary: 'A home server connecting recipe capture, selective publishing, health tracking, AI interfaces, and automation.',
+    status: 'Active',
+    stack: ['Python', 'TypeScript', 'Docker', 'SQLite', 'Tailscale'],
+    repository: 'https://github.com/Trevor-Warthman',
+    problem: 'Tools and data were scattered across apps and services with no way to connect them.',
+    approach: 'Build services that do one thing well, store data in formats I control, and connect them through a shared filesystem and database.',
+    outcome: 'Recipes, health data, campaign notes, and AI conversations all flow through one system I can fix from my phone.',
+    media: [],
+  },
+  {
     slug: 'pensieve',
     name: 'Pensieve',
     eyebrow: 'Publishing system',

@@ -1,4 +1,4 @@
-import { ReactNode, useEffect } from 'react'
+import { ReactNode, useEffect, useState } from 'react'
 import { earlierProjects, projects } from './projects'
 import { SiteGraph } from './SiteGraph'
 import { navigate, SiteLink, useLocation } from './router'
@@ -364,7 +364,101 @@ function FitnessFreeRepsPage() {
   )
 }
 
+const jarvisServices = [
+  {
+    name: 'Pi Deck',
+    summary: 'Mobile-first interface for AI coding sessions. Voice dictation, touch-friendly controls, and persistent context across conversations.',
+    role: 'Lets me work with Claude and other models from my phone without losing track of what we\'re building.',
+  },
+  {
+    name: 'Chef',
+    summary: 'Recipe capture from links, videos, and photos. Imports into portable Markdown notes.',
+    role: 'Saves a recipe in seconds and keeps it in a format I control, not locked in an app.',
+  },
+  {
+    name: 'Pensieve',
+    summary: 'Publish Markdown collections to the web. Selective sharing from private notes.',
+    role: 'Puts recipes, campaign notes, and other collections online without maintaining a separate copy.',
+  },
+  {
+    name: 'Health Pipeline',
+    summary: 'Automatic Apple Health sync via FreeReps. Calories, weight, and activity dashboards.',
+    role: 'Replaces a flaky iOS Shortcut with a pipeline that runs itself.',
+  },
+  {
+    name: 'Kalshi Paper Trading',
+    summary: 'Simulated sports event trading with algorithm-driven decisions. SQLite ledger, no real money.',
+    role: 'Tests trading ideas with tracked history before risking anything.',
+  },
+  {
+    name: 'Launcher & Instant Buttons',
+    summary: 'Quick-access dashboard for all services. One-tap actions for common tasks.',
+    role: 'Puts everything one tap away from my phone\'s home screen.',
+  },
+]
+
+function JarvisPage() {
+  return (
+    <>
+      <PageHeader label="Coding" title="Jarvis" intro="A personal system that connects the tools I use every day. Everything runs on one machine; everything talks to everything else.">
+        <div className="button-row">
+          <SiteLink href="/projects/pensieve">See Pensieve</SiteLink>
+          <SiteLink href="/projects/chef">See Chef</SiteLink>
+        </div>
+      </PageHeader>
+      <section className="content-section">
+        <p className="section-label">The idea</p>
+        <p className="large-copy">I wanted to stop copying things between apps and start building the connections myself.</p>
+        <p>Jarvis is a home server that runs the services I need: recipe capture, selective publishing, health tracking, AI interfaces, and automation. Each service does one thing well. The interesting part is how they work together.</p>
+      </section>
+      <section className="content-section">
+        <p className="section-label">How it connects</p>
+        <div className="jarvis-flow">
+          <div className="flow-step"><span className="flow-number">1</span><div><strong>Capture</strong><p>Chef saves recipes. Health data syncs automatically. Notes live in Obsidian.</p></div></div>
+          <div className="flow-step"><span className="flow-number">2</span><div><strong>Store</strong><p>Everything lands as files or database rows on Jarvis. No cloud lock-in.</p></div></div>
+          <div className="flow-step"><span className="flow-number">3</span><div><strong>Connect</strong><p>Services read from each other. Recipes link to the collection. Dashboards pull from the database.</p></div></div>
+          <div className="flow-step"><span className="flow-number">4</span><div><strong>Publish</strong><p>Pensieve puts selected notes online. The launcher makes actions available from my phone.</p></div></div>
+        </div>
+      </section>
+      <section className="content-section jarvis-services-section">
+        <p className="section-label">What it runs</p>
+        <div className="jarvis-services-grid">
+          {jarvisServices.map((service) => (
+            <article key={service.name} className="jarvis-service-card">
+              <h3>{service.name}</h3>
+              <p>{service.summary}</p>
+              <p className="service-role">{service.role}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="content-section">
+        <p className="section-label">What I learned</p>
+        <dl className="jarvis-lessons">
+          <div><dt>Own the format</dt><dd>Markdown files and SQLite mean I can read and edit everything without the original app.</dd></div>
+          <div><dt>Connect through files</dt><dd>Services don\'t need APIs to talk to each other when they share a filesystem.</dd></div>
+          <div><dt>Automate the boring parts</dt><dd>Scheduled jobs handle sync, backup, and publishing so I don\'t have to remember.</dd></div>
+          <div><dt>Keep it fixable</dt><dd>When something breaks, I can read the logs and push a fix from my phone.</dd></div>
+        </dl>
+      </section>
+    </>
+  )
+}
+
+type FavoriteRecipe = { slug: string; title: string; tags: string[]; href: string }
+
 function RecipesPage() {
+  const [favorites, setFavorites] = useState<FavoriteRecipe[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    fetch('https://pensieve.click/api/public/recipes/favorites')
+      .then(res => res.ok ? res.json() : Promise.reject())
+      .then(data => setFavorites(data.favorites ?? []))
+      .catch(() => setFavorites([]))
+      .finally(() => setLoading(false))
+  }, [])
+
   return (
     <>
       <PageHeader label="Personal" title="Recipes" intro="Recipes I cook, collected from around the web and my own kitchen, published as a Pensieve lexicon.">
@@ -376,6 +470,25 @@ function RecipesPage() {
         <p className="section-label">About</p>
         <p>Every recipe is a Markdown note with ingredients, steps, and source link. Chef imports them from links, videos, and screenshots; Pensieve publishes them. Favorites are bookmarked inside the lexicon.</p>
       </section>
+      {!loading && favorites.length > 0 && (
+        <section className="content-section favorites-section">
+          <p className="section-label">Favorites</p>
+          <div className="favorites-grid">
+            {favorites.map((recipe) => (
+              <a href={recipe.href} target="_blank" rel="noreferrer" key={recipe.slug} className="favorite-card">
+                <h3>{recipe.title}</h3>
+                {recipe.tags.length > 0 && (
+                  <div className="favorite-tags">
+                    {recipe.tags.slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}
+                  </div>
+                )}
+                <span className="favorite-arrow">View on Pensieve →</span>
+              </a>
+            ))}
+          </div>
+          <p className="favorites-footer">Trevor's Recipe Library — powered by <a href="https://pensieve.click/recipes" target="_blank" rel="noreferrer">Pensieve</a></p>
+        </section>
+      )}
     </>
   )
 }
@@ -390,6 +503,7 @@ function routeTitle(pathname: string) {
   if (pathname === '/experience') return 'Experience — Trevor Warthman'
   if (pathname === '/work') return 'Professional Work — Trevor Warthman'
   if (pathname === '/projects') return 'Projects — Trevor Warthman'
+  if (pathname === '/projects/jarvis') return 'Jarvis — Trevor Warthman'
   if (pathname.startsWith('/projects/')) return 'Project — Trevor Warthman'
   if (pathname === '/about') return 'About — Trevor Warthman'
   if (pathname === '/recipes') return 'Recipes — Trevor Warthman'
@@ -418,6 +532,7 @@ function App() {
   else if (pathname === '/experience') page = <ExperiencePage />
   else if (pathname === '/work') page = <WorkPage />
   else if (pathname === '/projects') page = <ProjectsPage />
+  else if (pathname === '/projects/jarvis') page = <JarvisPage />
   else if (pathname.startsWith('/projects/')) page = <ProjectPage slug={pathname.split('/').pop()!} />
   else if (pathname === '/about') page = <AboutPage />
   else if (pathname === '/recipes') page = <RecipesPage />
