@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "postbuild": "node -e \"require('fs').copyFileSync('dist/index.html', 'dist/404.html')\"",
+    "postbuild": "node scripts/static-pages.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false"
   },
