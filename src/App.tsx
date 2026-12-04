@@ -277,6 +277,11 @@ function AboutPage() {
   return (
     <>
       <PageHeader label="Personal" title="About" intro="Software engineer based in Columbus, Ohio." />
+      <section className="content-section earlier-work-grid" aria-label="Outside work">
+        <SiteLink href="/projects/jarvis"><div><h3>Tools I use</h3><p>A tour of projects I build around my own routines.</p></div><span>Jarvis →</span></SiteLink>
+        <SiteLink href="/recipes"><div><h3>In the kitchen</h3><p>Recipes I’ve kept and chosen to share.</p></div><span>Recipes →</span></SiteLink>
+        <SiteLink href="/music"><div><h3>Music</h3><p>Playing with The Mighty Kites, trumpet, and writing at the piano.</p></div><span>Music →</span></SiteLink>
+      </section>
       <section className="content-section about-grid">
         <div className="portrait-frame"><img src="/portrait.jpg" alt="Trevor Warthman outdoors with a black Labrador" /></div>
         <div className="about-copy"><p className="large-copy">I work across application code, cloud infrastructure, delivery pipelines, security, and observability.</p><p>Outside work, I build personal software, cook, and maintain tabletop campaign notes.</p><div className="stacked-links"><a href="https://www.linkedin.com/in/trevor-warthman" target="_blank" rel="noreferrer">LinkedIn <Arrow /></a><a href="https://github.com/Trevor-Warthman" target="_blank" rel="noreferrer">GitHub <Arrow /></a><a href="https://dylanecker.space" target="_blank" rel="noreferrer">Dylan Ecker <Arrow /></a></div></div>
@@ -368,32 +373,48 @@ const jarvisServices = [
   {
     name: 'Pi Deck',
     summary: 'Mobile-first interface for AI coding sessions. Voice dictation, touch-friendly controls, and persistent context across conversations.',
-    role: 'Lets me work with Claude and other models from my phone without losing track of what we\'re building.',
+    role: 'A phone session gets interrupted constantly. I prioritized finding the last useful message, continuing by voice, and picking the session back up over cramming desktop controls into a smaller screen.',
+    image: '/projects/jarvis/pi-deck.png',
   },
   {
     name: 'Chef',
     summary: 'Recipe capture from links, videos, and photos. Imports into portable Markdown notes.',
-    role: 'Saves a recipe in seconds and keeps it in a format I control, not locked in an app.',
+    role: 'Importing a recipe shouldn’t be the same as accepting it. I wanted to keep the source, review what came through, and edit it after cooking.',
+    href: '/projects/chef',
   },
   {
     name: 'Pensieve',
     summary: 'Publish Markdown collections to the web. Selective sharing from private notes.',
-    role: 'Puts recipes, campaign notes, and other collections online without maintaining a separate copy.',
+    role: 'I can write for myself first and share a collection when it’s ready, without maintaining two copies.',
+    href: '/projects/pensieve',
   },
   {
     name: 'Health Pipeline',
     summary: 'Automatic Apple Health sync via FreeReps. Calories, weight, and activity dashboards.',
-    role: 'Replaces a flaky iOS Shortcut with a pipeline that runs itself.',
+    role: 'I wanted to see the whole week at a glance without treating a missing day as a zero. The illustration uses sample data, not personal measurements.',
+    image: '/projects/jarvis/health.png',
   },
   {
     name: 'Kalshi Paper Trading',
     summary: 'An experiment in judging decisions separately from outcomes, using simulated trades only.',
-    role: 'Tests trading ideas with tracked history before risking anything.',
+    role: 'A lucky result can hide a bad decision. The experiment makes room for a written rationale and a review afterward, without putting money at stake.',
+    image: '/projects/jarvis/paper.png',
   },
   {
     name: 'Launcher & Instant Buttons',
     summary: 'Quick-access dashboard for all services. One-tap actions for common tasks.',
-    role: 'Puts everything one tap away from my phone\'s home screen.',
+    role: 'Frequently used tools go first; recovery actions stay out of the way until I need them.',
+    image: '/projects/jarvis/launcher.png',
+  },
+  {
+    name: 'Workout Tracker',
+    summary: 'A small project for recording short sets throughout the day.',
+    role: 'The design starts with one fast action: log what I actually did. An attempt and a goal met should look different without erasing either.',
+  },
+  {
+    name: 'Backups & Recovery',
+    summary: 'A less visible part of making personal tools worth relying on.',
+    role: 'My goal is to know what went wrong and what I can do next without having to check every tool every day.',
   },
 ]
 
@@ -424,7 +445,9 @@ function JarvisPage() {
             <article key={service.name} className="jarvis-service-card">
               <h3>{service.name}</h3>
               <p>{service.summary}</p>
+              {service.image && <figure className="project-media"><img src={service.image} alt={`Illustrative ${service.name} interface with sample data`} loading="lazy" width="760" height="460" /><figcaption>Illustrative UI · sample data</figcaption></figure>}
               <p className="service-role">{service.role}</p>
+              {service.href && <SiteLink href={service.href}>{service.name} case study →</SiteLink>}
             </article>
           ))}
         </div>
@@ -449,11 +472,19 @@ function RecipesPage() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch('https://pensieve.click/api/public/recipes/favorites')
+    const controller = new AbortController()
+    fetch('https://pensieve.click/api/public/recipes/favorites', { signal: controller.signal })
       .then(res => res.ok ? res.json() : Promise.reject())
-      .then(data => setFavorites(data.favorites ?? []))
-      .catch(() => setFavorites([]))
-      .finally(() => setLoading(false))
+      .then(data => {
+        if (!Array.isArray(data?.favorites)) return
+        setFavorites(data.favorites.filter((item: FavoriteRecipe | null) => item &&
+          typeof item.title === 'string' && typeof item.slug === 'string' &&
+          typeof item.href === 'string' && item.href.startsWith('https://pensieve.click/recipes/') &&
+          Array.isArray(item.tags) && item.tags.every(tag => typeof tag === 'string')))
+      })
+      .catch(() => {})
+      .finally(() => { if (!controller.signal.aborted) setLoading(false) })
+    return () => controller.abort()
   }, [])
 
   return (
@@ -467,7 +498,7 @@ function RecipesPage() {
         <p className="section-label">About</p>
         <p>Every recipe is a Markdown note with ingredients, steps, and source link. Chef imports them from links, videos, and screenshots; Pensieve publishes them. Favorites are bookmarked inside the lexicon.</p>
       </section>
-      {!loading && favorites.length > 0 && (
+      {(!loading && favorites.length > 0) ? (
         <section className="content-section favorites-section">
           <p className="section-label">Favorites</p>
           <div className="favorites-grid">
@@ -483,9 +514,9 @@ function RecipesPage() {
               </a>
             ))}
           </div>
-          <p className="favorites-footer">Trevor's Recipe Library — powered by <a href="https://pensieve.click/recipes" target="_blank" rel="noreferrer">Pensieve</a></p>
+          <p className="favorites-footer"><a href="https://pensieve.click/recipes">Trevor’s Recipe Library — powered by Pensieve</a></p>
         </section>
-      )}
+      ) : <section className="content-section"><a href="https://pensieve.click/recipes">Trevor’s Recipe Library — powered by Pensieve</a></section>}
     </>
   )
 }
