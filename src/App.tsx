@@ -501,7 +501,8 @@ function routeTitle(pathname: string) {
   if (pathname === '/work') return 'Professional Work — Trevor Warthman'
   if (pathname === '/projects') return 'Projects — Trevor Warthman'
   if (pathname === '/projects/jarvis') return 'Jarvis — Trevor Warthman'
-  if (pathname.startsWith('/projects/')) return 'Project — Trevor Warthman'
+  const project = projects.find((entry) => pathname === `/projects/${entry.slug}`)
+  if (project) return `${project.name} — Trevor Warthman`
   if (pathname === '/about') return 'About — Trevor Warthman'
   if (pathname === '/recipes') return 'Recipes — Trevor Warthman'
   if (pathname === '/music') return 'Music — Trevor Warthman'
@@ -530,7 +531,7 @@ function App() {
   else if (pathname === '/work') page = <WorkPage />
   else if (pathname === '/projects') page = <ProjectsPage />
   else if (pathname === '/projects/jarvis') page = <JarvisPage />
-  else if (pathname.startsWith('/projects/')) page = <ProjectPage slug={pathname.split('/').pop()!} />
+  else if (projects.some((entry) => pathname === `/projects/${entry.slug}`)) page = <ProjectPage slug={pathname.split('/').pop()!} />
   else if (pathname === '/about') page = <AboutPage />
   else if (pathname === '/recipes') page = <RecipesPage />
   else if (pathname === '/music') page = <MusicPage />
