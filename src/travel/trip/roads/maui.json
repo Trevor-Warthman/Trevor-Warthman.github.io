@@ -1,14 +1,115 @@
 {
-  "about": "Driving from one stop to the next: minutes, miles. Read by hand in Google Maps with usual traffic. Keys are stop ids, from>to. A walk is a stop reached on foot from where the car stands.",
-  "read": "2026-12-31",
-  "walk": ["big-beach>little-beach"],
-  "legs": {
-    "airport>kanaha": [6, 1.2], "kanaha>baldwin": [13, 5.9], "baldwin>paia": [4, 1.6], "paia>maui-coast-hotel": [31, 18.4],
-    "maui-coast-hotel>iao-valley": [34, 16], "iao-valley>kepaniwai": [2, 0.7], "kepaniwai>kahakuloa": [46, 16], "kahakuloa>ohai": [12, 3.8], "ohai>nakalele": [6, 2.1], "nakalele>honolua": [15, 6.1], "honolua>dragons-teeth": [7, 2.7], "dragons-teeth>launiupoko": [23, 12.8], "launiupoko>maui-coast-hotel": [34, 21.9],
-    "maui-coast-hotel>kihei-caffe": [2, 0.6], "kihei-caffe>big-beach": [18, 7.7], "big-beach>makena-landing": [6, 2], "makena-landing>la-perouse": [17, 4.7], "la-perouse>hosmer": [94, 47.9], "hosmer>kula-lodge": [27, 11.6],
-    "kula-lodge>red-hill": [52, 22], "red-hill>visitor-center": [3, 0.6], "visitor-center>kalahaku": [6, 2.1], "kalahaku>leleiwi": [4, 1.7], "leleiwi>halemauu": [7, 2.8], "halemauu>kula-bistro": [41, 17.6], "kula-bistro>kula-lodge": [9, 3.6],
-    "kula-lodge>twin-falls": [32, 15], "twin-falls>garden-of-eden": [26, 8.5], "garden-of-eden>keanae": [18, 6.1], "keanae>nahiku": [35, 12.2], "nahiku>waianapanapa": [10, 3.7], "waianapanapa>hana-maui-resort": [9, 3.1],
-    "hana-maui-resort>wailua-falls": [19, 7.2], "wailua-falls>pipiwai": [13, 3.1], "pipiwai>hana-maui-resort": [32, 10.2],
-    "hana-maui-resort>hamoa": [8, 3.2], "hamoa>hana-ranch": [8, 3.1], "hana-ranch>hookipa": [105, 42.1], "hookipa>airport": [18, 8.5]
-  }
+ "about": "Driving from one stop to the next: minutes, miles. Read by hand in Google Maps with usual traffic. Keys are stop ids, from>to. A walk is a stop reached on foot from where the car stands.",
+ "read": "2026-12-31",
+ "walk": [],
+ "legs": {
+  "airport>kanaha": [
+   6,
+   1.2
+  ],
+  "maui-coast-hotel>iao-valley": [
+   34,
+   16
+  ],
+  "iao-valley>kepaniwai": [
+   2,
+   0.7
+  ],
+  "kepaniwai>kahakuloa": [
+   46,
+   16
+  ],
+  "hosmer>kula-lodge": [
+   27,
+   11.6
+  ],
+  "kula-lodge>red-hill": [
+   52,
+   22
+  ],
+  "red-hill>visitor-center": [
+   3,
+   0.6
+  ],
+  "leleiwi>halemauu": [
+   7,
+   2.8
+  ],
+  "kula-lodge>twin-falls": [
+   32,
+   15
+  ],
+  "twin-falls>garden-of-eden": [
+   26,
+   8.5
+  ],
+  "nahiku>waianapanapa": [
+   10,
+   3.7
+  ],
+  "waianapanapa>hana-maui-resort": [
+   9,
+   3.1
+  ],
+  "pipiwai>hana-maui-resort": [
+   32,
+   10.2
+  ],
+  "kanaha>maui-coast-hotel": [
+   26,
+   14.3
+  ],
+  "maui-coast-hotel>food-oasis": [
+   3,
+   0.7
+  ],
+  "food-oasis>kamaole-1": [
+   3,
+   0.7
+  ],
+  "kahakuloa>nakalele": [
+   17,
+   5.8
+  ],
+  "nakalele>maui-coast-hotel": [
+   70,
+   41
+  ],
+  "maui-coast-hotel>big-beach": [
+   17,
+   7.3
+  ],
+  "big-beach>hosmer": [
+   81,
+   45
+  ],
+  "visitor-center>leleiwi": [
+   8,
+   3.2
+  ],
+  "halemauu>thai-mee-up": [
+   46,
+   20.1
+  ],
+  "thai-mee-up>kula-lodge": [
+   11,
+   4.7
+  ],
+  "garden-of-eden>nahiku": [
+   62,
+   18.5
+  ],
+  "hana-maui-resort>pipiwai": [
+   32,
+   10.2
+  ],
+  "pipiwai>hana-ranch": [
+   32,
+   10
+  ],
+  "hana-maui-resort>airport": [
+   131,
+   53.1
+  ]
+ }
 }

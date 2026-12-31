@@ -1,12 +1,12 @@
 import { SiteLink } from "../../router"
-import { clock, type Day, type Row, type Segment } from "../trip-model"
+import { clock, newDish, type Day, type Row, type Segment } from "../trip-model"
 import { DayNo, Icon, Miss, OnMap, Rank, Sure, ToBooking, ToLine, ToThing, dayColor, dayKnown, span, useTrip, when } from "./ctx"
 import { Shots, Thumb, ofDay, ofRow } from "./Photos"
 const Paras = ({ t }: { t?: string }) => t ? <>{t.split(/\n\s*\n/).map((p, i) => <p key={i}>{p}</p>)}</> : null
 
 /** One thing. The better it ranks, the more room its photo gets. */
 export function ThingItem({ r, deep }: { r: Row; deep?: boolean }) {
-  const { trip } = useTrip(), ph = r.photos ?? [], big = ph.length > 0 && (deep || (r.rank ?? 99) <= 10), t = [r.start && r.start !== r.segment.start && clock(r.start), r.dish && !r.name.toLowerCase().includes(r.dish.toLowerCase()) && r.dish, r.price].filter(Boolean).join(", ")
+  const { trip } = useTrip(), ph = r.photos ?? [], big = ph.length > 0 && (deep || (r.rank ?? 99) <= 10), t = [r.start && r.start !== r.segment.start && clock(r.start), newDish(r), r.price].filter(Boolean).join(", ")
   // the place, unless the name already says it or it's where they slept that night or the night before
   const beds = trip.days.filter(d => d.n === r.day.n || d.n === r.day.n - 1).map(d => d.sleep), far = r.at && !beds.includes(r.stop) && !r.name.includes(r.at.name.split(" ")[0]) ? r.at.name : ""
   return <li id={r.id} className={"mt-th" + (big ? " big" : ph.length ? " pic" : "") + (r.at ? " at" : "")}>

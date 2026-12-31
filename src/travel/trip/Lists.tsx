@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 import { SiteLink } from "../../router"
 import { subWord } from "../pages/read"
 import { Walk } from "./Walk"
-import { activities, mealWords, meals, ranked, unranked, type Activity, type Meal, type Row } from "../trip-model"
+import { activities, mealWords, meals, newDish, ranked, unranked, type Activity, type Meal, type Row } from "../trip-model"
 import { DayNo, Days, Miss, OnMap, Rank, Sure, ToBooking, ToThing, actName, cost, longDay, some, usd, useTrip, when } from "./ctx"
 import { Thumb } from "./Photos"
 
@@ -15,7 +15,7 @@ export function Food() {
   const { trip, rows, draft, href } = useTrip(), L = meals(rows).filter(r => r.known !== "slot"), top = ranked(L).slice(0, 5)
   if (!L.length) return <Miss what={["every place you ate"]} />
   return <>{top.length > 0 && <section className="mt-bl"><h2>Best of them</h2><ol>{top.map((r, i) => <Line key={r.id} r={r} big={!i} sub={[r.dish, r.at?.name].filter(Boolean).join(", ")} />)}</ol></section>}
-    <section className="mt-bl"><h2 className={top.length > 0 ? undefined : "mt-sr"}>Day by day</h2><ol className="mt-ml">{trip.days.map(d => { const T = L.filter(r => r.day.n === d.n); return T.length || draft ? <li key={d.n}><h3><SiteLink href={href("", "day-" + d.n)}><DayNo d={d} />{when(d.date).dow}</SiteLink></h3><dl>{M.map(([m, n]) => { const X = T.filter(r => r.meal === m); return X.length || (draft && m !== "snack" && m !== "drinks") ? <div key={m} className={X.length ? "" : "no"}><dt>{n}</dt><dd>{X.length ? X.map(r => <div key={r.id} className={r.photos?.length ? "ph" : undefined}><ToThing r={r}><span><b>{r.at?.name ?? r.name}</b>{((r.dish && (r.at || !r.name.toLowerCase().includes(r.dish.toLowerCase()))) || (r.at && !r.name.includes(r.at.name))) && <small>{r.dish ?? r.name}</small>}{r.area && !(r.at?.name ?? r.name).includes(r.area.name) && <small>{r.area.name}</small>}{r.booking && <small>Booked ahead</small>}<Sure k={r.known} /></span><Rank r={r} /></ToThing><Thumb r={r} /></div>) : <i className="mt-hole" title="Missing" />}</dd></div> : null })}</dl></li> : null })}</ol></section></>
+    <section className="mt-bl"><h2 className={top.length > 0 ? undefined : "mt-sr"}>Day by day</h2><ol className="mt-ml">{trip.days.map(d => { const T = L.filter(r => r.day.n === d.n); return T.length || draft ? <li key={d.n}><h3><SiteLink href={href("", "day-" + d.n)}><DayNo d={d} />{when(d.date).dow}</SiteLink></h3><dl>{M.map(([m, n]) => { const X = T.filter(r => r.meal === m); return X.length || (draft && m !== "snack" && m !== "drinks") ? <div key={m} className={X.length ? "" : "no"}><dt>{n}</dt><dd>{X.length ? X.map(r => <div key={r.id} className={r.photos?.length ? "ph" : undefined}><ToThing r={r}><span><b>{r.at?.name ?? r.name}</b>{((r.at ? r.dish : newDish(r)) || (r.at && !r.name.includes(r.at.name))) && <small>{r.dish ?? r.name}</small>}{r.area && !(r.at?.name ?? r.name).includes(r.area.name) && <small>{r.area.name}</small>}{r.booking && <small>Booked ahead</small>}<Sure k={r.known} /></span><Rank r={r} /></ToThing><Thumb r={r} /></div>) : <i className="mt-hole" title="Missing" />}</dd></div> : null })}</dl></li> : null })}</ol></section></>
 }
 export function Activities() {
   const { rows, href } = useTrip(), L = activities(rows).filter(r => r.known !== "slot"), G = (Object.keys(actName) as Activity[]).map(k => [k, L.filter(r => r.activity === k).sort(first)] as const).filter(g => g[1].length)

@@ -1,6 +1,6 @@
 import { SiteLink } from "../../router"
 import { useLayoutEffect, useMemo, useRef } from "react"
-import { activities, clock, counted, mins, type Day, type Row, type Segment } from "../trip-model"
+import { activities, clock, counted, mins, newDish, type Day, type Row, type Segment } from "../trip-model"
 import { DayNo, Icon, Miss, OnMap, Rank, Sure, ToBooking, ToThing, dayColor, dayKnown, inPick, lineId, span, reveal, useTrip, when } from "./ctx"
 
 /** its time, unless the part it sits in already says so */
@@ -44,7 +44,7 @@ export function Timeline() {
           <span className="mt-tl-n">{n || ""}{n > 0 && <span className="mt-sr">{n === 1 ? " thing" : " things"}</span>}</span></div>
         {is && <div className="mt-tl-o"><p>{!d.open && <SiteLink href={href("", "day-" + d.n)}><b>{d.title}</b></SiteLink>} <Sure k={dayKnown(d)} />{(d.wake || d.bed) && <small>{[d.wake && "Up at " + clock(d.wake), d.bed && "bed at " + clock(d.bed)].filter(Boolean).join(", ")}</small>}</p>
           <ol>{d.segments.map(s => { const T = R.filter(r => r.segment.id === s.id && r.known !== "slot"); return s.known === "slot" ? null : <li key={s.id} id={lineId(s.id)} className={pick.kind === "group" && pick.id === s.id ? "on" : ""}><SiteLink className="mt-tl-s" href={href("", s.id)} onClick={() => reveal(s.id)}><b>{s.name}</b><small>{span(s.start, s.end)}</small><Sure k={s.known} than={dayKnown(d)} /></SiteLink>
-            <ul className={T.some(r => at(r)) ? "" : "no-t"}>{T.map(r => <li key={r.id} id={lineId(r.id)}><ToThing r={r}>{T.some(r => at(r)) && <time>{at(r)}</time>}<span>{r.name} <Sure k={r.known} than={s.known} />{r.dish && <small>{r.dish}</small>}</span><Rank r={r} /></ToThing><ToBooking r={r} />{r.at && <OnMap r={r} />}</li>)}</ul></li> })}</ol><Miss what={d.segments.flatMap(s => s.known === "slot" ? [s.ask] : R.filter(r => r.segment.id === s.id && r.known === "slot").map(r => r.ask))} />
+            <ul className={T.some(r => at(r)) ? "" : "no-t"}>{T.map(r => <li key={r.id} id={lineId(r.id)}><ToThing r={r}>{T.some(r => at(r)) && <time>{at(r)}</time>}<span>{r.name} <Sure k={r.known} than={s.known} />{newDish(r) && <small>{newDish(r)}</small>}</span><Rank r={r} /></ToThing><ToBooking r={r} />{r.at && <OnMap r={r} />}</li>)}</ul></li> })}</ol><Miss what={d.segments.flatMap(s => s.known === "slot" ? [s.ask] : R.filter(r => r.segment.id === s.id && r.known === "slot").map(r => r.ask))} />
           {!d.open && <SiteLink className="mt-go" href={href("", "day-" + d.n)} onClick={() => reveal("day-" + d.n)}>Read day {d.n}<Icon n="down" /></SiteLink>}</div>}
       </li> })}</ol>
     <p className="mt-tl-k">{striped && "Stripes mean we didn’t note the time. "}{trip.days.some(d => d.wake || d.bed) && "Gray ends are sleep. "}The number at the end is how many things we did, not counting meals.</p>

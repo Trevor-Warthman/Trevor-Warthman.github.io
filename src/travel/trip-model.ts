@@ -235,3 +235,5 @@ export function check(t: Trip): string[] {
   paragraphs(t).forEach(p => bits(p).forEach(b => { if (/\]\(|\*\*/.test(b.text)) bad.push(`"${b.text.slice(0, 60)}" has a link or bold text that doesn't close, or one inside the other`) }))
   return bad
 }
+/** What a meal was, only when its name doesn't say it already */
+export function newDish({ name, dish }: { name: string; dish?: string }) { const said = name.toLowerCase(); return dish && dish.toLowerCase().split(/[^\p{L}’']+/u).some(w => w.length > 3 && !said.includes(w)) ? dish : undefined }

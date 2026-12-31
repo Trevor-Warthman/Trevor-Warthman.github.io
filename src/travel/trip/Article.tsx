@@ -2,7 +2,7 @@ import { SiteLink } from "../../router"
 import { DayRoad, Road, RoadHome } from "./Road"
 import { Night } from "./Night"
 import { Drive } from "./Copy"
-import { best, bits, clock, type Booking, type Day, type Row, type Segment } from "../trip-model"
+import { best, bits, clock, newDish, type Booking, type Day, type Row, type Segment } from "../trip-model"
 import { DayNo, Days, Icon, Miss, Rank, Sure, ToBooking, ToLine, ToThing, dayColor, dayKnown, lineId, paragraphs, reveal, rowFor, span, useTrip, when } from "./ctx"
 import { Shots, ofDay, ofRow, ofTrip } from "./Photos"
 
@@ -79,7 +79,7 @@ export function Article() {
     const paras = paragraphs(d.story), T = rows.filter(r => r.day.n === d.n && r.known !== "slot"), seen = new Set<string>()
     const told_ = paras.map(p => { const l = bits(p).map(b => b.id ? rowFor(rows, b.id, d.n, seen) : undefined).filter((r): r is Row => !!r && r.day.n === d.n && !seen.has(r.id)); l.forEach(r => seen.add(r.id)); return l })
     const late = T.filter(r => !seen.has(r.id)).flatMap(ofRow), all = [...ofDay(d), ...told_.flat().flatMap(ofRow), ...late]
-    return <section key={d.n} className="mt-day" id={"day-" + d.n}><header><ToLine id={"day-" + d.n} name={"Day " + d.n} className="mt-no-a"><DayNo d={d} big /></ToLine><div><h2>{d.title}</h2><p className="mt-meta">{w.dow}, {w.md}{up && ". U" + up.slice(1)}{slept && <>. Slept at {stay ? <SiteLink href={href("stays", stay.id)}>{slept.name}</SiteLink> : slept.name}</>} <Sure k={dayKnown(d)} /></p></div></header>
+    return <section key={d.n} className="mt-day" id={"day-" + d.n}><header><ToLine id={"day-" + d.n} name={"Day " + d.n} className="mt-no-a"><DayNo d={d} big /></ToLine><div><h2>{d.title}</h2><p className="mt-meta">{w.dow}, {w.md}{up && ". " + up[0].toUpperCase() + up.slice(1)}{slept && <>. Slept at {stay ? <SiteLink href={href("stays", stay.id)}>{slept.name}</SiteLink> : slept.name}</>} <Sure k={dayKnown(d)} /></p></div></header>
       <div className="mt-art">{paras.map((p, i) => {
         const parts = d.segments.map(s => s.id).filter(id => told.parts.get(id) === i), near = told_[i].filter(r => r.at), at = (near.length || i ? near : T.filter(r => r.at)).map(r => r.id).join(",") /* a day that opens with no place shows all of the day */
         return <div key={p}>{parts.slice(1).map(id => <span key={id} id={id} />)}<Para text={p} day={d} anchor={parts[0]} at={at || undefined} />{i === 0 && <Shots photos={ofDay(d)} all={all} />}<Shots photos={told_[i].flatMap(ofRow)} all={all} /></div> })}<Shots photos={paras.length ? late : [...ofDay(d), ...late]} all={all} /></div>
@@ -95,6 +95,6 @@ function Light({ d }: { d: Day }) {
 function Part({ s, d }: { s: Segment; d: Day }) {
   const { rows, told, pick, setPick } = useTrip(), L = rows.filter(r => r.segment.id === s.id && r.known !== "slot"), on = pick.kind === "group" && pick.id === s.id
   return <div id={told.parts.has(s.id) ? undefined : s.id} data-seg={s.id}><h3><i style={{ background: dayColor(d.n) }} /><span>{s.name}</span><small>{span(s.start, s.end)}</small><Sure k={s.known} than={dayKnown(d)} />{L.filter(r => r.at).length > 1 && <button type="button" className="mt-find" aria-pressed={on} aria-label={s.name + ", show on the map"} title="All of it on the map" onClick={() => setPick(on ? { kind: "all" } : { kind: "group", id: s.id })}><Icon n="pin" /></button>}</h3>
-    <ul>{L.map(r => { const t = [r.start && r.start !== s.start && clock(r.start), r.dish && !r.name.toLowerCase().includes(r.dish.toLowerCase()) && r.dish, r.price].filter(Boolean).join(", ")
+    <ul>{L.map(r => { const t = [r.start && r.start !== s.start && clock(r.start), newDish(r), r.price].filter(Boolean).join(", ")
       return <li key={r.id} id={told.things.has(r.id) ? undefined : r.id}><Road r={r} /><ToThing r={r}>{r.name}</ToThing><Rank r={r} />{t && <small>{t}</small>}<ToBooking r={r} /><Sure k={r.known} than={s.known} /></li> })}</ul></div>
 }

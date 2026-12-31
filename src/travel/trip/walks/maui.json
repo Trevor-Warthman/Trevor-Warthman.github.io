@@ -1,15 +1,39 @@
 {
-  "iao-walk": {"miles":0.6,"climb":200},
-  "ohai-trail": {"miles":1.2,"shape":"loop"},
-  "nakalele-stop": {"miles":0.5,"shape":"out and back"},
-  "dragons-teeth-stop": {"miles":0.9,"shape":"out and back"},
-  "hoapili-hike": {"miles":5.5,"climb":200,"whole":true},
-  "hosmer-loop": {"miles":0.54,"climb":50,"shape":"loop"},
-  "leleiwi-stop": {"miles":0.3,"climb":100,"shape":"out and back"},
-  "halemauu-hike": {"miles":2.2,"climb":400,"to":"to the crater view and back"},
-  "keanae-stop": {"miles":0.6,"climb":40},
-  "pipiwai-hike": {"miles":4,"climb":800,"shape":"out and back"},
-  "oheo-pools": {"miles":0.5,"climb":80,"shape":"loop"},
-  "honolua-path": {"miles":0.6,"shape":"out and back"},
-  "twin-falls-stop": {"miles":1.5,"climb":300,"to":"to the last falls and back"}
+ "iao-walk": {
+  "miles": 0.6,
+  "climb": 200
+ },
+ "nakalele-stop": {
+  "miles": 0.5,
+  "shape": "out and back"
+ },
+ "hosmer-loop": {
+  "miles": 0.54,
+  "climb": 50,
+  "shape": "loop"
+ },
+ "leleiwi-stop": {
+  "miles": 0.3,
+  "climb": 100,
+  "shape": "out and back"
+ },
+ "halemauu-hike": {
+  "miles": 7.4,
+  "to": "to the cabin and back"
+ },
+ "pipiwai-hike": {
+  "miles": 4,
+  "climb": 800,
+  "shape": "out and back"
+ },
+ "black-rock-trail": {
+  "miles": 3,
+  "climb": 200,
+  "whole": true
+ },
+ "twin-falls-stop": {
+  "miles": 1.5,
+  "climb": 300,
+  "to": "to the last falls and back"
+ }
 }

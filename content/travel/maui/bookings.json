@@ -170,7 +170,8 @@
    "id": "book-waianapanapa",
    "name": "Waiʻānapanapa entry and parking",
    "items": [
-    "waianapanapa-beach"
+    "waianapanapa-beach",
+    "black-rock-trail"
    ],
    "days": [
     6
@@ -251,8 +252,7 @@
    "checkOut": "11 AM",
    "line": "We stayed here for the beaches and the boat. It's a few minutes' walk to Kamaʻole Beach.",
    "has": [
-    "Pool and pool bar, with live music while we were there",
-    "Bikes, included in the resort fee"
+    "A pool and a hot tub"
    ],
    "from": [
     "boat",
@@ -297,8 +297,9 @@
    "line": "Two nights gave us a full day in Hāna between the drive in and the drive back.",
    "room": "King room, garden view",
    "has": [
-    "Pool",
-    "A small pitch and putt course",
+    "A pool and a hot tub",
+    "A bar, where we had dinner",
+    "Breakfast, with the Hawaiian pancake",
     "Hāna Ranch Restaurant across the street"
    ],
    "from": [
@@ -323,7 +324,9 @@
  "favorites": [
   "turtles",
   "whales",
+  "turtle-cove",
   "sunrise",
-  "goats"
+  "goats",
+  "black-rock-trail"
  ]
 }

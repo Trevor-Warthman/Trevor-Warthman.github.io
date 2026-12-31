@@ -25,7 +25,8 @@ export function dayRoads(trip: Trip, rows: Row[], d: Day, roads?: Roads): DayRoa
   const bed = d.sleep && car && car !== d.sleep ? place.get(d.sleep) : undefined, home = bed ? leg(car!, bed.id) : undefined, last = place.get(car ?? "")
   if (bed && last && !home && straight(last.at, bed.at) >= .35) whole = false
   const L = [...to.values(), ...(home ? [home] : [])]
-  return { to, home, all: whole && L.length > 1 ? { min: L.reduce((s, l) => s + l.min, 0), miles: L.reduce((s, l) => s + l.miles, 0) } : undefined }
+  const min = L.reduce((s, l) => s + l.min, 0)
+  return { to, home, all: whole && L.length > 1 && min >= 10 ? { min, miles: L.reduce((s, l) => s + l.miles, 0) } : undefined }
 }
 const near = (n: number, to: number) => Math.round(n / to) * to
 /** "35 min", "1 hr 45 min". Under ten minutes as read, above that to the nearest five */
