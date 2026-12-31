@@ -12,6 +12,7 @@ import { StopPage, StopTop } from "./Stop"
 import { hasPage } from "./stops"
 import { Timeline } from "./Timeline"
 import { TripMap } from "./TripMap"
+import { Copy, ToCopy, canCopy, useCopy } from "./Copy"
 import { pictureFor } from "./maps"
 import { tripPages } from "./pages"
 import "./trip.css"
@@ -34,7 +35,7 @@ export type TripPagesProps = {
 /** The trip's own part of the travel menu. A page with nothing on it stays out, unless this is a draft. */
 export function tripTabs(t: Trip, draft = false): { id: PageId; word: string }[] {
   const r = toRows(t)
-  return [...(ranked(r).length ? [{ id: "ranked", word: "Ranked" }] : []), ...(activities(r).length ? [{ id: "activities", word: "Activities" }] : []), ...(draft || meals(r).length ? [{ id: "food", word: "Food" }] : []), ...(r.some(x => x.kind === "stay") ? [{ id: "stays", word: "Stays" }] : [])]
+  return [...(ranked(r).length ? [{ id: "ranked", word: "Ranked" }] : []), ...(activities(r).length ? [{ id: "activities", word: "Activities" }] : []), ...(draft || meals(r).length ? [{ id: "food", word: "Food" }] : []), ...(r.some(x => x.kind === "stay") ? [{ id: "stays", word: "Stays" }] : []), ...(canCopy(t) ? [{ id: "copy", word: "Copy trip" }] : [])]
 }
 
 export function TripPages({ trip, drafts: draft = false, base, path, hash = "" }: TripPagesProps) {
@@ -63,11 +64,12 @@ export function TripPages({ trip, drafts: draft = false, base, path, hash = "" }
     f(); addEventListener("scroll", f, { passive: true }); return () => { cancelAnimationFrame(id); removeEventListener("scroll", f) }
   }, [rows, page])
   const stop = page ? rows.find(r => r.id === page && hasPage(r)) : undefined, close = stop && spotFor(trip, stop)
-  const list = stop ? [stop] : page === "food" ? meals(rows) : page === "activities" ? activities(rows) : page === "ranked" ? counted(rows) : page === "stays" ? rows.filter(r => r.kind === "stay") : sub ? rows.filter(r => sub.segments.includes(r.segment.id)) : rows
+  const copy = useCopy(trip)
+  const list = stop ? [stop] : page === "food" ? meals(rows) : page === "copy" ? counted(rows).filter(copy.keeps) : page === "activities" ? activities(rows) : page === "ranked" ? counted(rows) : page === "stays" ? rows.filter(r => r.kind === "stay") : sub ? rows.filter(r => sub.segments.includes(r.segment.id)) : rows
   const spots = list.some(r => r.at)
   return <TripCtx.Provider value={{ told, trip, rows, total: Math.max(counted(rows).length, ...rows.map(r => r.rank ?? 0)), draft, href: link, pick, setPick, open, setOpen, onLine, here: page }}>
     <div className={"mt" + (spots ? "" : " solo") + (stop ? " one" : "")} data-page={stop ? "stop" : page || "trip"}><PhotoView><div className="mt-l">{spots && <button type="button" className="mt-skip" onClick={() => { const e = document.querySelector<HTMLElement>(".mt-r"); e?.scrollIntoView({ block: "center" }); e?.focus({ preventScroll: true }) }}>Go to the map</button>}{stop ? <StopTop r={stop} /> : <Top title={meta.title} line={trip.opening && !page ? "" : meta.line} />}
-      {stop ? <StopPage key={page} r={stop} mapped={!!close} /> : page === "food" ? <Food /> : page === "activities" ? <Activities /> : page === "ranked" ? <Ranked /> : page === "stays" ? <Stays /> : sub ? <Sub p={sub} /> : trip.opening ? <><Timeline /><Planning /><Article /><Closing /></> : <><Timeline /><Story /></>}<More /></div>
+      {stop ? <StopPage key={page} r={stop} mapped={!!close} /> : page === "food" ? <Food /> : page === "copy" ? <Copy c={copy} /> : page === "activities" ? <Activities /> : page === "ranked" ? <Ranked /> : page === "stays" ? <Stays /> : sub ? <Sub p={sub} /> : trip.opening ? <><Timeline /><Planning /><ToCopy /><Article /><Closing /></> : <><Timeline /><Story /></>}<More /></div>
       {spots && <aside className="mt-r" aria-label="Map" tabIndex={-1}>{stop && close ? <SpotMap key={page} r={stop} spot={close} /> : <TripMap key={page} routes={!page || !!sub} pic={map} list={list} by={page === "ranked" ? "rank" : "day"} focus={focus}>{!page || sub ? <DayKey list={list.length} now={focus[0]} /> : null}</TripMap>}</aside>}</PhotoView></div></TripCtx.Provider>
 }
 function Top({ title, line }: { title: string; line: string }) {

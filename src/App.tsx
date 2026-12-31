@@ -317,7 +317,7 @@ function AboutPage() {
         <SiteLink href="/projects/jarvis"><div><h3>Tools I use</h3><p>A tour of projects I build around my own routines.</p></div><span>Jarvis →</span></SiteLink>
         <SiteLink href="/recipes"><div><h3>In the kitchen</h3><p>Recipes I’ve kept and chosen to share.</p></div><span>Recipes →</span></SiteLink>
         <SiteLink href="/music"><div><h3>Music</h3><p>Playing with The Mighty Kites, trumpet, and writing at the piano.</p></div><span>Music →</span></SiteLink>
-        <SiteLink href="/travel"><div><h3>Travel</h3><p>Trips worth copying, day by day and on a map.</p></div><span>Travel →</span></SiteLink>
+        <SiteLink href="/travel"><div><h3>Travel</h3><p>Our trips, day by day and on a map.</p></div><span>Travel →</span></SiteLink>
       </section>
       <section className="content-section about-grid">
         <div className="portrait-frame"><img src="/portrait.jpg" alt="Trevor Warthman outdoors with a black Labrador" /></div>

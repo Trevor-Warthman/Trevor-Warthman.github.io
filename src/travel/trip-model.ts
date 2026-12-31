@@ -90,7 +90,7 @@ export type Day = {
 export type Page = { id: Id; title: string; line: string; segments: Id[]; /** what to book, bring and know */ tips: { t: string; d: string; link?: Link; known: Known }[] }
 
 /** One thing booked ahead. Its words are a line in article.md, this ties it to what it was for */
-export type Booking = { id: Id; name: string; /** ids of things or parts of a day */ items: Id[]; /** the days it was used */ days: number[]; /** the day it was made, "2026-11-04", and the time where we know it */ date?: string; time?: Time; /** with whom: "Expedia" */ how?: string; line?: string; /** how it could be cancelled */ cancel?: string; paid?: Paid; /** only where we don't know what we paid */ posted: Price[] }
+export type Booking = { id: Id; name: string; /** ids of things or parts of a day */ items: Id[]; /** the days it was used */ days: number[]; /** the page where it can be booked */ go?: Link; /** what the official page says about booking it close to the day */ late?: string; /** when it can first be booked, in days before the day it is for. More than one when more come out later */ release?: { days: number; at?: string }[]; /** the day it was made, "2026-11-04", and the time where we know it */ date?: string; time?: Time; /** with whom: "Expedia" */ how?: string; line?: string; /** how it could be cancelled */ cancel?: string; paid?: Paid; /** only where we don't know what we paid */ posted: Price[] }
 /** What we paid. `about` when it's worked out */
 export type Paid = { usd: number; for?: string; about?: boolean }
 /** A price an official page listed, never what we paid */

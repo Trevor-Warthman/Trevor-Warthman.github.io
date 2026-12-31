@@ -44,7 +44,7 @@ Slept at Charlottesville
 
 # Day 5: The pretty way home
 
-## Endless Wall ^endless-wall-day-5
+## Endless Wall | route: to-the-gorge ^to-the-gorge
 - Endless Wall Trail | hike | @ Endless Wall ^endless-wall
   - It follows the cliffs above the New River Gorge in West Virginia.
   - The overlook by the climbers' access was beautiful.

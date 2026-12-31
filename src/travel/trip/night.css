@@ -1,0 +1,3 @@
+/* Official pages to look at the evening before, under a day's stops. Links are at least 44px high on a phone. */
+.mt-night { border-top: 1px solid var(--line); margin-top: 6px } .mt-night .mt-ic { width: 15px; height: 15px; margin-left: 5px; flex: none }
+@media (max-width: 899px) { .mt-lt .mt-night li, .mt-lt .mt-night li a { min-height: 44px } }

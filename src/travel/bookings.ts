@@ -21,7 +21,7 @@ export type Plan = { checked?: string; bookings: Booking[]; stays: StayInfo[]; f
 export function publicPlan(raw: Raw): Plan {
   return full({
     checked: text(raw.checked),
-    bookings: list(raw.bookings).map((x): Booking => full({ id: text(x.id) ?? '', name: text(x.name) ?? '', items: texts(x.items), days: Array.isArray(x.days) ? x.days.filter((n): n is number => typeof n === 'number') : [], date: text(x.date ?? (x.booked as Raw | undefined)?.date), time: text(x.time ?? (x.booked as Raw | undefined)?.time), how: text(x.how), line: text(x.line), cancel: text(x.cancel), paid: paid(x.paid), posted: paid(x.paid) ? [] : list(x.posted).flatMap(price) })),
+    bookings: list(raw.bookings).map((x): Booking => full({ id: text(x.id) ?? '', name: text(x.name) ?? '', items: texts(x.items), days: Array.isArray(x.days) ? x.days.filter((n): n is number => typeof n === 'number') : [], go: link(x.go), late: text(x.late), ...(list(x.release).length ? { release: list(x.release).flatMap((r) => (typeof r.days === 'number' ? [full({ days: r.days, at: text(r.at) })] : [])) } : {}), date: text(x.date ?? (x.booked as Raw | undefined)?.date), time: text(x.time ?? (x.booked as Raw | undefined)?.time), how: text(x.how), line: text(x.line), cancel: text(x.cancel), paid: paid(x.paid), posted: paid(x.paid) ? [] : list(x.posted).flatMap(price) })),
     stays: list(raw.stays).map((x): StayInfo => full({ id: text(x.id) ?? '', checkIn: text(x.checkIn), checkOut: text(x.checkOut), line: text(x.line), note: text(x.note), room: text(x.room), has: texts(x.has), from: texts(x.from), fees: list(x.fees).flatMap(price), link: link(x.link) })),
     favorites: texts(raw.favorites),
   })

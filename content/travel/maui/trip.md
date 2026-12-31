@@ -35,7 +35,7 @@ Slept at Maui Coast Hotel
 ## 8 AM to 1 PM Boat | route: boat
 A morning on the Pride of Maui, with two stops to snorkel.
 
-It left Māʻalaea Harbor at 8 and was back by 1. One stop is Molokini, the other is Turtle Town.
+It left Māʻalaea Harbor at 8 and was back by 1. We stopped at Molokini, then at Turtle Town.
 
 Swimming with the turtles is near the top of our list for the whole trip.
 
@@ -66,7 +66,7 @@ All that for a one dollar pass.
   - We got it two days ahead, when the last ones open.
 
 ## 9:45 AM to 11:15 AM ʻĪao Valley | route: iao ^iao-morning
-A green valley above Wailuku.
+A short walk to a lookout, then the gardens down the road.
 
 - 9:45 AM Walked to the ʻĪao Valley lookout | view | @ iao-valley ^iao-walk
   - The paved walk is 0.6 miles.
@@ -89,7 +89,7 @@ From ʻĪao Valley back to Kīhei the long way is about 65 miles, before any sto
 - Dragon’s Teeth | view | @ Dragon’s Teeth ^dragons-teeth-stop
   - Jagged lava rock on the point at Kapalua.
 - Break at Launiupoko Beach | beach | @ launiupoko ^launiupoko-break
-  - A rest before the last stretch home.
+  - On the drive back to the hotel.
 
 # Day 4: South coast, then up to Kula
 Slept at Kula Lodge
@@ -101,7 +101,7 @@ A run, breakfast, checked out by 11, and a Safeway stop for picnic food.
 - Breakfast at Kīhei Caffe | breakfast | @ Kīhei Caffe ^kihei-caffe-breakfast
 
 ## Down the south coast | route: south-coast ^south-coast
-One beach after another until the road runs out at the lava.
+Beaches all the way down to where the road ends.
 
 - Big Beach | beach | @ Big Beach | $21.55 ^big-beach-stop
   - The price is park entry for two and parking.
@@ -114,7 +114,7 @@ One beach after another until the road runs out at the lava.
   - It starts at the end of the road.
 
 ## Up to Kula | route: up-to-kula
-From sea level to the side of Haleakalā in one afternoon.
+Up the side of Haleakalā to our second hotel.
 
 - Hosmer Grove loop | hike | @ hosmer ^hosmer-loop
   - Half a mile, near the park entrance.
@@ -125,7 +125,7 @@ From sea level to the side of Haleakalā in one afternoon.
 Slept at Kula Lodge
 
 ## until 7 AM Sunrise | route: crater-road ^sunrise-morning
-Out of Kula Lodge in the middle of the night and up the mountain in the dark.
+We left Kula Lodge in the middle of the night and drove up in the dark.
 
 Pass holders can drive in from 3 AM. We went early to get the stars first, then waited for the sun at Red Hill, the very top. It comes up a little before 7 in December.
 
@@ -133,7 +133,7 @@ Pass holders can drive in from 3 AM. We went early to get the stars first, then 
 - Sunrise from Red Hill | view | @ Red Hill ^sunrise
 
 ## Back down, slowly | route: down-the-mountain ^down-the-mountain
-We took the day coming down, stop by stop.
+We spent the rest of the day coming down.
 
 - The goat stop | wildlife | @ summit ^goats
 - Haleakalā Visitor Center | view | @ visitor-center ^visitor-center-walk
@@ -151,7 +151,7 @@ Slept at Hāna-Maui Resort
 ## Road to Hāna | route: road-to-hana
 We left Kula in the morning and gave the drive the whole day.
 
-The only fixed time was our 3 PM entry at Waiʻānapanapa, so the other stops were fitted in before it.
+The only fixed time was our 3 PM entry at Waiʻānapanapa, so we fit everything else in before it.
 
 - Twin Falls | view | @ Twin Falls ^twin-falls-stop
   - The first big stop, at mile marker 2.
@@ -174,7 +174,7 @@ Slept at Hāna-Maui Resort
 ## 11 AM to 4 PM Kīpahulu | route: kipahulu ^kipahulu-day
 The other end of Haleakalā National Park, 12 miles past Hāna.
 
-No road joins this side of the park to the summit, so it goes with Hāna, not with the sunrise. We gave the hike about three hours.
+There’s no road from here to the summit, so we did it from Hāna. We gave the hike about three hours.
 
 - Fish tacos from a food truck | lunch | dish: Fish tacos ^fish-tacos
 - Wailua Falls | view | @ Wailua Falls ^wailua-falls-stop
@@ -182,7 +182,7 @@ No road joins this side of the park to the summit, so it goes with Hāna, not wi
 - Pīpīwai Trail | hike | @ pipiwai ^pipiwai-hike
   - Four miles round trip through bamboo to a view of Waimoku Falls.
 - Pools of ʻOheʻo | view | @ oheo ^oheo-pools
-  - To look at, not to swim in.
+  - Closed to swimming, so we only looked.
 
 ## Evening in Hāna ^hana-evening
 - Swim before sunset | water | @ Hāna-Maui Resort ^evening-swim
@@ -214,14 +214,14 @@ The overnight flight gave us the whole last day.
 # Pages
 
 ## Haleakalā at sunrise ^haleakala
-Getting the pass, getting up, and what to do after.
+The pass, the sunrise, and the stops on the way down.
 
 parts: the-pass, sunrise-morning, down-the-mountain
 
 - The pass: Driving in between 3 and 7 AM takes one. Passes open 60 days ahead at 7 AM Hawaiʻi time, and more open 48 hours ahead. We got ours in the second round. | [Park’s sunrise page](https://www.nps.gov/hale/planyourvisit/sunrise.htm)
 - At the gate: They check the reservation and a photo ID from the person who booked it. | [Park’s sunrise page](https://www.nps.gov/hale/planyourvisit/sunrise.htm)
 - Park entry: $30 a car, cards only, on top of the pass. It lasts three days and covers the Kīpahulu side, near Hāna, too. | [Park fees](https://www.nps.gov/hale/planyourvisit/fees.htm)
-- The cold: Before dawn it’s regularly wet, windy and below freezing, the park says. | [Park’s sunrise page](https://www.nps.gov/hale/planyourvisit/sunrise.htm)
+- The cold: The park says it’s regularly wet, windy and below freezing before dawn. | [Park’s sunrise page](https://www.nps.gov/hale/planyourvisit/sunrise.htm)
 
 ## The Molokini boat ^molokini-boat
 One morning, two places to snorkel.
@@ -293,7 +293,7 @@ parts: road-to-hana, slow-morning, kipahulu-day, hana-evening, hana-morning, bac
 
 ## Haleakalā (20.7151, -156.2498)
 - Hosmer Grove (20.7685, -156.2377) | maps: Hosmer Grove ^hosmer
-- Red Hill (20.7101, -156.2531) | maps: Puu Ulaula Haleakala Summit
+- Red Hill (20.7101, -156.2531) | maps: Haleakala Summit Viewpoint, Maui
 - Haleakalā (20.7097, -156.2533) | rough ^summit
 - Haleakalā Visitor Center (20.7151, -156.2498) | maps: Haleakala Visitor Center ^visitor-center
 - Kalahaku Overlook (20.7369, -156.2339) | maps: Kalahaku Overlook ^kalahaku
@@ -304,7 +304,7 @@ parts: road-to-hana, slow-morning, kipahulu-day, hana-evening, hana-morning, bac
 - Twin Falls (20.911, -156.2429) | maps: Twin Falls Maui
 - Garden of Eden Arboretum (20.8688, -156.1801) | maps: Garden of Eden Arboretum Maui ^garden-of-eden
 - Keʻanae Arboretum (20.8575, -156.1491) | rough | maps: Keanae Arboretum ^keanae
-- Nāhiku Marketplace (20.801, -156.0778) | maps: Nahiku Marketplace ^nahiku
+- Nāhiku Marketplace (20.7942, -156.0521) | maps: Nahiku Marketplace ^nahiku
 
 ## Hāna (20.7541, -155.9873)
 - Waiʻānapanapa State Park (20.7866, -156.001) | maps: Waianapanapa State Park ^waianapanapa

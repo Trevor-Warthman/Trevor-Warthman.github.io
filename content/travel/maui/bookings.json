@@ -80,6 +80,10 @@
    "days": [
     2
    ],
+   "go": {
+    "label": "Pride of Maui",
+    "href": "https://www.prideofmaui.com/trips/maui-snorkeling-tours/"
+   },
    "date": "2026-11-04",
    "how": "Online with Pride of Maui",
    "line": "The five-hour Molokini and Turtle Town trip, 8 AM on December 13. Breakfast, lunch and snorkel gear included.",
@@ -143,6 +147,16 @@
    "days": [
     3
    ],
+   "go": {
+    "label": "Hawaiʻi State Parks",
+    "href": "https://gostateparks.hawaii.gov/iao-valley"
+   },
+   "late": "Visitors without one are turned away, and changes close 3 days before.",
+   "release": [
+    {
+     "days": 30
+    }
+   ],
    "date": "2026-11-14",
    "how": "The state parks site",
    "line": "Two entries and parking, 9:45 AM on December 14.",
@@ -160,6 +174,17 @@
    ],
    "days": [
     6
+   ],
+   "go": {
+    "label": "Hawaiʻi State Parks",
+    "href": "https://gostateparks.hawaii.gov/waianapanapa"
+   },
+   "late": "A reservation can be moved to another day or time up to the day before, if there’s space.",
+   "release": [
+    {
+     "days": 30,
+     "at": "midnight Hawaiʻi time"
+    }
    ],
    "date": "2026-11-17",
    "how": "The state parks site",
@@ -180,6 +205,21 @@
    "days": [
     3,
     5
+   ],
+   "go": {
+    "label": "Recreation.gov",
+    "href": "https://www.recreation.gov/ticket/facility/253731"
+   },
+   "late": "It’s only needed between 3 and 7 AM, and one person can buy one pass every three days.",
+   "release": [
+    {
+     "days": 60,
+     "at": "7 AM Hawaiʻi time"
+    },
+    {
+     "days": 2,
+     "at": "7 AM Hawaiʻi time"
+    }
    ],
    "date": "2026-12-14",
    "time": "07:03",

@@ -1,0 +1,10 @@
+[
+  { "days": [2], "name": "Wind and waves at sea", "who": "National Weather Service", "href": "https://www.weather.gov/hfo/CWF" },
+  { "days": [3, 4], "name": "Surf on each shore", "who": "National Weather Service", "href": "https://www.weather.gov/hfo/SRF" },
+  { "days": [5, 7], "name": "Haleakalā park alerts", "who": "National Park Service", "href": "https://www.nps.gov/hale/planyourvisit/conditions.htm" },
+  { "days": [5], "name": "Weather at the summit", "who": "National Weather Service", "href": "https://forecast.weather.gov/MapClick.php?zoneid=HIZ022&FcstType=kml&TextType=1" },
+  { "days": [6, 7, 8], "name": "Storm and flood warnings", "who": "National Weather Service", "href": "https://www.weather.gov/hfo/watchwarn" },
+  { "days": [3, 6, 8], "name": "Lane closures this week", "who": "Hawaiʻi Department of Transportation", "href": "https://hidot.hawaii.gov/highways/roadwork/maui/" },
+  { "days": [3, 6, 7, 8], "name": "Roads closed right now", "who": "Maui County", "href": "https://www.mauicounty.gov/643/Road-Closure-Notifications" },
+  { "days": [3, 6], "name": "State park notices", "who": "Hawaiʻi State Parks", "href": "https://dlnr.hawaii.gov/dsp/important-park-notices/" }
+]

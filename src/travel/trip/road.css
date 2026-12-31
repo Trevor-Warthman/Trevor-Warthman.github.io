@@ -1,0 +1,4 @@
+/* Drives between stops, in the light list under a day. On a phone the drive gets a line of its own above the stop. */
+.mt .mt-lt .mt-road { display: inline-flex; align-items: center; gap: 6px; margin-right: 4px; white-space: nowrap; font-size: 15px } .mt-road svg { width: 19px; height: 19px; flex: none }
+.mt .mt-roads { margin: 0; padding: 12px 0 2px; font-size: 16px } .mt .mt-road-home { display: flex; flex-wrap: wrap; align-items: center; padding: 0 0 8px 20px; min-height: 36px }
+@media (max-width: 899px) { .mt-lt li:has(>.mt-road) { width: 100%; flex-wrap: wrap; row-gap: 0; padding-top: 6px } .mt .mt-lt :is(li, .mt-road-home)>.mt-road { flex: 0 0 100%; margin: 0 } }

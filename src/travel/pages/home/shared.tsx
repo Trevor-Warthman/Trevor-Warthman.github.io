@@ -34,7 +34,7 @@ const area = (place: string) => /^Day \d+$/.test(place) ? '' : place.split(', ')
 /* the area, then the trip, unless one already says the other */
 const where = (thing: Thing) => { const spot = area(thing.place); return [spot && !thing.region.startsWith(spot) && !spot.startsWith(thing.region) && spot !== title(thing) ? spot : '', thing.name === thing.region ? '' : thing.region].filter(Boolean).join(', ') }
 /* "Dinner at The Corner Cafe" is The Corner Cafe here, so somewhere we ate twice is listed once */
-const title = (thing: Thing) => thing.kind === 'food' ? thing.name.replace(/^(Breakfast|Brunch|Lunch|Dinner|Snack|Coffee) at (?!an? )/, '') : thing.name
+const title = (thing: Thing) => { const short = thing.kind === 'food' ? thing.name.replace(/^(Breakfast|Brunch|Lunch|Dinner|Snack|Coffee) at (?!an? )/, '') : thing.name; return short[0].toUpperCase() + short.slice(1) }
 /* time at the hotel, errands and quick breaks go last, never at the top of a list */
 const minor = (thing: Thing) => thing.sub === 'stay' ? 0 : /\b(hotel|resort|pool)\b/i.test(thing.name) ? 2 : Number(/\b(hotel|resort|lodge)\b/i.test(thing.place) || /\brun$|^Break at|^Walked around|\bstore$/i.test(thing.name) || /^an? |\bat an? |^(Breakfast|Brunch|Lunch|Dinner|Coffee)$/i.test(thing.name) || /\bairport\b/i.test(thing.line ?? ''))
 /* lines that lean on the rest of the trip make no sense on their own here */

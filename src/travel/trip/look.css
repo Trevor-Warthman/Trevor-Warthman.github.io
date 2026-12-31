@@ -45,3 +45,5 @@
 .mt.one .st-top h1{padding-right:0}
 .mt .st h2{font-size:23px}
 }
+/* a long name stops before its timeline button. trip.css says so too, but a later line there takes it back */
+.mt-th:not(.big,.at){padding-right:46px}

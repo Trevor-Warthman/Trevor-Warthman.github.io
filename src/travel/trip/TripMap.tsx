@@ -158,5 +158,6 @@ function StopCard({ at, here, close, leave, setPick }: { at: Stop[]; here: Row[]
     <StopShots rows={here} />
     <ul>{here.map(r => <li key={r.id}><ToThing r={r} onClick={leave}><span><b>{r.name}</b><small>{one ? "" : r.at!.name + ", "}{one ? "Day" : "day"} {r.day.n}, {r.segment.name} <Sure k={r.known} /></small></span><Rank r={r} /></ToThing><ToBooking r={r} /><ToLine id={r.id} name={r.name} className="mt-find" onClick={leave} /></li>)}</ul>
     <footer>{g.filter(r => rows.filter(x => x.segment.id === r.segment.id && !at.some(s => s.id === x.stop) && x.at).length).map(r => <button key={r.segment.id} type="button" onClick={() => setPick({ kind: "group", id: r.segment.id })}>Show all of {r.segment.name}{g.length > 1 ? `, day ${r.day.n}` : ""}</button>)}
-      {one?.maps && <a href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(one.maps)} target="_blank" rel="noopener">Google Maps<Icon n="out" /></a>}</footer></section>
+      {one?.maps && <a href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(one.maps)} target="_blank" rel="noopener">Google Maps<Icon n="out" /></a>}
+      {one?.maps && <a href={"https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(one.maps)} target="_blank" rel="noopener">Directions<Icon n="out" /></a>}</footer></section>
 }

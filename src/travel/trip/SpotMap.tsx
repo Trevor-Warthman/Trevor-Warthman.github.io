@@ -13,7 +13,7 @@ export function google(r: Row, info: ReturnType<typeof infoOf>) {
   const start = info.trail?.start ?? (r.at?.rough ? undefined : r.at?.at), spot = (start ?? r.at?.at)?.slice().reverse().join(","), words = info.maps ?? r.at?.maps ?? (r.at?.rough ? undefined : spot), q = words ?? spot
   if (!q) return undefined
   const e = encodeURIComponent
-  return { find: "https://www.google.com/maps/search/?api=1&query=" + e(q), go: info.noDrive || !start || !spot ? undefined : "https://www.google.com/maps/dir/?api=1&destination=" + e(spot), frame: `https://www.google.com/maps?q=${e(q)}&z=${r.at?.rough ? 13 : 15}&hl=en&output=embed` }
+  return { find: "https://www.google.com/maps/search/?api=1&query=" + e(q), go: info.noDrive ? undefined : !(!start || !spot) ? "https://www.google.com/maps/dir/?api=1&destination=" + e(spot) : r.at?.rough && r.at.maps ? "https://www.google.com/maps/dir/?api=1&destination=" + e(r.at.maps) : undefined, frame: `https://www.google.com/maps?q=${e(q)}&z=${r.at?.rough ? 13 : 15}&hl=en&output=embed` }
 }
 /** Google's address row, on its own where a stop has no map */
 export function Ways({ r }: { r: Row }) {

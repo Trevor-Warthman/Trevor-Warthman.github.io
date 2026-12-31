@@ -1,5 +1,5 @@
 /* Turns the trip files into what the site-wide travel pages show. Pages never touch a trip file directly. */
-import { bare, rows, type Activity, type Known, type Meal, type Photo, type Row, type Trip as TripFile } from '../trip-model.ts'
+import { bare, bits, rows, type Activity, type Known, type Meal, type Photo, type Row, type Trip as TripFile } from '../trip-model.ts'
 
 /** The five big kinds. They hold for any trip, so this list should hardly ever change. */
 export type Kind = 'places' | 'food' | 'outdoors' | 'sights' | 'fun'
@@ -46,6 +46,9 @@ const apart = (name = ''): [string, string | undefined] => { const [spot, ...mor
 /** A public trip is all "yes", so only a draft says these, and a trip that shows its plans. */
 const unsure: Partial<Record<Known, string>> = { noted: 'your last plan', planned: 'plan only' }
 
+/** So a search for Tuesday or December 15 finds its day */
+const dayWords = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' }).replace(',', '')
+
 /** `trip` comes in already stripped of gaps and leads, unless this is a draft view. */
 export function readTrip(trip: TripFile): Trip {
   const named = trip.place === trip.title, state = (area: string) => apart(area)[1] ?? (named ? apart(area)[0] : trip.place.split(',')[0])
@@ -63,11 +66,11 @@ export function readTrip(trip: TripFile): Trip {
       id: `${trip.id}/${row.id}`, name: sub === 'stay' ? row.at?.name ?? row.name : row.name, kind, sub: home(sub), place: place.join(', ') || `Day ${row.day.n}`, trip: trip.id, tripName: trip.place.split(',')[0], href: `${href}/${row.id}`,
       region: !row.area ? (named ? trip.title : `${trip.place.split(',')[0]} trip`) : state(row.area.name), sure: unsure[row.known],
       line: row.line, rank: row.rank, photo: row.photos?.[0], price: row.price,
-      words: [row.dish, row.meal, row.kind === 'stay' && 'hotel stay slept', row.segment.name, row.area?.name, trip.title, trip.place, row.line].filter(Boolean).join(' '),
+      words: [row.dish, row.meal, row.kind === 'stay' && 'hotel stay slept', row.kind === 'meal' && 'where to eat food restaurant', row.segment.name, row.area?.name, trip.title, trip.place, row.line].filter(Boolean).join(' '),
     }]
   })
   const days = trip.days.map((day) => ({
-    n: day.n, title: day.open || !day.segments.length ? '' : day.title, href: `${href}#day-${day.n}`, words: bare(day.story),
+    n: day.n, title: day.open || !day.segments.length ? '' : day.title, href: `${href}#day-${day.n}`, words: `${dayWords(day.date)} ${bare(day.story)}`,
     photo: day.photos?.[0] ?? day.segments.flatMap((segment) => segment.things).find((thing) => thing.photos?.length)?.photos?.[0],
   }))
   const town = trip.place.split(',')[0]
@@ -75,9 +78,12 @@ export function readTrip(trip: TripFile): Trip {
     const here = all.filter((row) => row.area?.id === area.id && row.kind !== 'travel').sort((a, b) => (a.rank ?? 1e6 + a.n) - (b.rank ?? 1e6 + b.n))
     return here.length ? [{ id: `${trip.id}/${area.id}`, name: apart(area.name)[0], trip: trip.id, tripName: town, region: state(area.name), href: `${href}/${here[0].id}`, things: here.map((row) => ({ id: row.id, name: row.name, href: `${href}/${row.id}`, rank: row.rank })) }] : []
   }).sort((a, b) => (a.things[0].rank ?? 1e6) - (b.things[0].rank ?? 1e6))
+  /* the line in the list of bookings that starts with one of these */
+  const told = (ids: string[]) => bare((trip.planning?.story ?? '').split('\n').find((line) => line.startsWith('- ') && ids.includes(bits(line).find((bit) => bit.id)?.id ?? '')))
   const parts = [
     ...trip.pages.map((page) => ({ id: page.id, name: page.title, under: `${town}, its own page`, href: `${href}/${page.id}`, words: `${page.line} ${page.tips.filter((tip) => tip.known !== 'slot').map((tip) => `${tip.t} ${tip.d}`).join(' ')}` })),
-    ...(trip.planning ? (trip.bookings ?? []).map((booking) => ({ id: booking.id, name: booking.name, under: `${town}, booked ahead`, href: `${href}#${booking.id}`, words: 'booking booked reservation price cost' })) : []),
+    ...(trip.planning ? (trip.bookings ?? []).map((booking) => ({ id: booking.id, name: booking.name, under: `${town}, booked ahead`, href: `${href}#${booking.id}`, words: `booking booked reservation price cost ${told(booking.items)}` })) : []),
+    ...(trip.planning ? [{ id: trip.planning.id, name: trip.planning.title, under: town, href: `${href}#${trip.planning.id}`, words: `how much price cost total ${bare((trip.planning.story ?? '').split('\n').filter((line) => !line.startsWith('- ')).join('\n'))}` }] : []),
     ...trip.days.flatMap((day) => day.segments.filter((part) => part.known !== 'slot').map((part) => ({ id: part.id, name: part.name, under: `${town}, day ${day.n}`, href: `${href}#${part.id}`, words: part.line ?? '' }))),
   ]
   return { id: trip.id, name: trip.title, short: town, start: trip.start, end: trip.end, line: trip.line, at: [mid(0), mid(1)], href, cover: trip.cover, days, things, places, parts }

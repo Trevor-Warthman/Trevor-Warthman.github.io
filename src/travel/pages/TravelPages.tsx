@@ -196,5 +196,5 @@ export function TravelPages({ trips, path, hash = '' }: { trips: TripFile[]; dra
   useEffect(() => { if (/^#[\w-]+$/.test(hash)) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' }) }, [path, hash])
   if (!path) return <Home travel={travel} />
   const found = page(travel, path)
-  return <div className="tv"><Menu travel={travel} here={path} />{found?.node ?? <div className="tv-page"><h1 tabIndex={-1}>Nothing here yet</h1></div>}</div>
+  return <div className="tv"><Menu travel={travel} here={path} />{found?.node ?? <div className="tv-page"><h1 tabIndex={-1}>Page not found</h1></div>}</div>
 }
