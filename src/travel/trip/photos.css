@@ -22,3 +22,5 @@ html.mt-held { overflow: hidden }
 @media (hover: none) and (pointer: coarse) { :is(.mt-prev, .mt-next):not(:focus-visible) { opacity: 0; pointer-events: none } }
 @media (max-width: 899px) { .mt-th.pic .mt-thumb { width: 96px } .mt-th.pic .mt-thumb .mt-tile img { width: 96px; height: 78px } .mt-ln.big.ph { flex-direction: column-reverse; gap: 0 } .mt-ln.big.ph .mt-thumb { width: 100%; padding: 18px 0 0 } .mt-ln.big.ph .mt-thumb small { bottom: 0 } .mt-row .mt-tile img { height: 128px !important } .mt-row.one .mt-tile img { height: 170px !important } }
 @media (max-height: 480px) { .mt-full>footer { min-height: 56px; padding-top: 6px } .mt-full>footer p { display: flex; gap: 14px; align-items: baseline } .mt-full>footer p>span { font-size: 17px } }
+/* one upright photo fills a phone's width too, with no gap beside it */
+@media (max-width: 899px) { .mt-shots.one figure { max-width: none !important } }
