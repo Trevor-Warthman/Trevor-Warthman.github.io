@@ -19,8 +19,8 @@ export function shareCards(trips, pages) {
     const trip = trips.find((one) => one.id === id), rest = path.split('/').slice(trip ? 3 : 2).join('/')
     if (!trip) {
       const kind = kinds.find((one) => one.path === rest)
-      if (!kind) return { path, look: 'globe', word: rest ? title : 'Our travels', line: `${trips.length} trips`, names: [] }
-      return { path, look: 'list', kind: kind.id, word: kind.word, line: 'From our travels', names: kind.id === 'places' ? pick(mixed(travel.places.map((place) => ({ ...place, name: place.name.split(',')[0] })))) : pick(mixed(travel.list(kind.id).things)) }
+      if (!kind) return { path, look: 'globe', word: rest ? title : 'Travel Blog', line: `${trips.length} trips`, names: [] }
+      return { path, look: 'list', kind: kind.id, word: kind.word, line: 'Travel Blog', names: kind.id === 'places' ? pick(mixed(travel.places.map((place) => ({ ...place, name: place.name.split(',')[0] })))) : pick(mixed(travel.list(kind.id).things)) }
     }
     const place = trip.place.split(',')[0], list = rows(trip).filter((row) => row.known !== 'lead')
     if (rest === 'food') return { path, look: 'list', kind: 'food', word: 'Food', line: place, names: pick(meals(list).map((row) => row.name)) }

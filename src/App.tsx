@@ -317,7 +317,7 @@ function AboutPage() {
         <SiteLink href="/projects/jarvis"><div><h3>Tools I use</h3><p>A tour of projects I build around my own routines.</p></div><span>Jarvis →</span></SiteLink>
         <SiteLink href="/recipes"><div><h3>In the kitchen</h3><p>Recipes I’ve kept and chosen to share.</p></div><span>Recipes →</span></SiteLink>
         <SiteLink href="/music"><div><h3>Music</h3><p>Playing with The Mighty Kites, trumpet, and writing at the piano.</p></div><span>Music →</span></SiteLink>
-        <SiteLink href="/travel"><div><h3>Travel</h3><p>Our trips, day by day and on a map.</p></div><span>Travel →</span></SiteLink>
+        <SiteLink href="/travel"><div><h3>Travel Blog</h3><p>Our trips, day by day and on a map.</p></div><span>Travel Blog →</span></SiteLink>
       </section>
       <section className="content-section about-grid">
         <div className="portrait-frame"><img src="/portrait.jpg" alt="Trevor Warthman outdoors with a black Labrador" /></div>
@@ -559,7 +559,7 @@ function RecipesPage() {
 }
 
 function NotFoundPage({ travel = false }: { travel?: boolean }) {
-  return <section className="not-found"><p className="eyebrow">404</p><h1>Page not found</h1><p>The requested page does not exist.</p><div className="button-row"><SiteLink className="button button--solid" href="/">Return home</SiteLink>{travel && <SiteLink className="button" href="/travel">All our travels</SiteLink>}</div></section>
+  return <section className="not-found"><p className="eyebrow">404</p><h1>Page not found</h1><p>The requested page does not exist.</p><div className="button-row"><SiteLink className="button button--solid" href="/">Return home</SiteLink>{travel && <SiteLink className="button" href="/travel">Travel Blog</SiteLink>}</div></section>
 }
 
 function routeTitle(pathname: string) {
@@ -577,7 +577,7 @@ function routeTitle(pathname: string) {
   const music = musicPages.find((page) => pathname === `/music/${page.slug}`)
   if (music) return `${music.title} — Trevor Warthman`
   const travel = travelPages.find((page) => page.path === pathname)
-  if (travel) return `${travel.title} — Trevor Warthman`
+  if (travel) return `${travel.title} — ${pathname === '/travel' ? 'Trevor Warthman' : 'Travel Blog'}`
   if (pathname === '/fitness') return 'Fitness — Trevor Warthman'
   if (pathname === '/fitness/calories') return 'Calories — Trevor Warthman'
   if (pathname === '/fitness/freereps') return 'FreeReps Dashboard — Trevor Warthman'

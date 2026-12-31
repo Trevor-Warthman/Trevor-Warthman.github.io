@@ -50,9 +50,9 @@ function Menu({ travel, trip, here, drafts }: { travel: Travel; trip?: TripFile;
     if (box && now) box.scrollLeft = now.offsetLeft - (box.clientWidth - now.offsetWidth) / 2
   }, [at])
   return (
-    <nav className="tv-menu" aria-label="Travel">
+    <nav className="tv-menu" aria-label="Travel Blog">
       <div className="tv-nav" ref={row}>
-        <SiteLink className="tv-mark" href={base}>Travel</SiteLink>
+        <SiteLink className="tv-mark" href={base}>Travel Blog</SiteLink>
         {items.map((item) => <SiteLink key={item.word} href={item.href} className={!trip && !('kind' in item) && (item.word === 'Trips' || item.href === travel.trips[0]?.href) ? 'tv-lead' : undefined} aria-current={on === item.href ? 'page' : undefined}>{item.word}</SiteLink>)}
       </div>
       <SiteLink className="tv-search" href={`${base}/search`} aria-label="Search" aria-current={here === '/search' ? 'page' : undefined}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg><span>Search</span></SiteLink>
@@ -184,7 +184,7 @@ const useTravel = (trips: TripFile[]) => useMemo(() => gather(trips, favorites),
 function page(travel: Travel, path: string): { title: string; node: ReactNode } | null {
   if (path === '/trips') return { title: 'Trips', node: <Trips travel={travel} /> }
   if (path === '/photos') return { title: 'Photos', node: <Photos travel={travel} /> }
-  if (path === '/search') return { title: 'Search travel', node: <Search travel={travel} /> }
+  if (path === '/search') return { title: 'Search', node: <Search travel={travel} /> }
   const kind = travel.shown.find((k) => path === `/${k.path}`)
   return kind ? { title: kind.word, node: <List key={kind.id} travel={travel} kind={kind.id} /> } : null
 }

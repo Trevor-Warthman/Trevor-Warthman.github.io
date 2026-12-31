@@ -73,11 +73,11 @@ export function TripPages({ trip, drafts: draft = false, base, path, hash = "" }
       {spots && <aside className="mt-r" aria-label="Map" tabIndex={-1}>{stop && close ? <SpotMap key={page} r={stop} spot={close} /> : <TripMap key={page} routes={!page || !!sub} pic={map} list={list} by={page === "ranked" ? "rank" : "day"} focus={focus}>{!page || sub ? <DayKey list={list.length} now={focus[0]} /> : null}</TripMap>}</aside>}</PhotoView></div></TripCtx.Provider>
 }
 function Top({ title, line }: { title: string; line: string }) {
-  const { trip, rows, draft, href, here } = useTrip(), plans = counted(rows).filter(r => r.known === "planned").length, a = when(trip.start), b = when(trip.end), n = counted(rows).length, places = new Set(rows.filter(r => r.kind !== "travel" && r.known !== "lead").map(r => r.stop).filter(Boolean)).size, m = counted(meals(rows)).length, one = ranked(rows)[0]
+  const { trip, rows, draft, href, here } = useTrip(), /* meals are left out of every count: not all of them got written down */ did = counted(activities(rows)), plans = did.filter(r => r.known === "planned").length, a = when(trip.start), b = when(trip.end), n = did.length, places = new Set(rows.filter(r => r.kind !== "travel" && r.known !== "lead").map(r => r.stop).filter(Boolean)).size, one = ranked(rows)[0]
   return <header className="mt-top">
     <h1>{title}</h1>{line && <p className="mt-line">{line}</p>}
     {!here && trip.opening && <><p className="mt-meta mt-when">{a.md} to {b.md}, {b.y}</p><ToPlanning /><Opening /></>}
-    {!here && <dl className="mt-num">{([[trip.days.length, "days"], [n, (n === 1 ? "thing" : "things") + (trip.plans ? "" : " done")], [places, places === 1 ? "stop" : "stops"], [m, m === 1 ? "meal" : "meals"]] as [number, string][]).filter(x => x[0]).map(([v, t]) => <div key={t}><dt>{t}</dt><dd>{v}</dd></div>)}</dl>}
+    {!here && <dl className="mt-num">{([[trip.days.length, "days"], [n, (n === 1 ? "thing" : "things") + (trip.plans ? "" : " done")], [places, places === 1 ? "stop" : "stops"]] as [number, string][]).filter(x => x[0]).map(([v, t]) => <div key={t}><dt>{t}</dt><dd>{v}</dd></div>)}</dl>}
     {!here && <AllPhotos />}
     {!here && !trip.opening && <p className="mt-meta">{a.md} to {b.md}, {b.y}{one && <>. Number 1: <SiteLink href={href("", one.id)}>{one.name}</SiteLink></>}</p>}
     {!here && draft && plans > 1 && <p className="mt-miss"><i aria-hidden="true" />{plans === n ? "All" : plans} of {n} are plan only: did they happen?</p>}
@@ -88,7 +88,7 @@ function More() {
   const { trip, draft, href, here } = useTrip(), name = trip.place.split(",")[0], tabs = tripTabs(trip, draft).map(t => t.id), sub = trip.pages.some(p => p.id === here)
   // a sub-page has its own way back to the days, right above this
   const l = tripPages(trip).filter(p => p.id !== here && (p.id ? tabs.includes(p.id) || trip.pages.some(x => x.id === p.id) : !sub)).sort((a, b) => +tabs.includes(a.id) - +tabs.includes(b.id))
-  return <nav className="mt-on" aria-label={"More from " + name}><h2>More from {name}</h2><ul>{l.map(p => <li key={p.id}><SiteLink href={href(p.id)}>{p.title}</SiteLink></li>)}<li><SiteLink href={href("").replace(/\/[^/]*$/, "")}>All our travels</SiteLink></li></ul></nav>
+  return <nav className="mt-on" aria-label={"More from " + name}><h2>More from {name}</h2><ul>{l.map(p => <li key={p.id}><SiteLink href={href(p.id)}>{p.title}</SiteLink></li>)}<li><SiteLink href={href("").replace(/\/[^/]*$/, "")}>Travel Blog</SiteLink></li></ul></nav>
 }
 function Sub({ p }: { p: Page }) {
   const { trip, href } = useTrip(), D = trip.days.filter(d => d.segments.some(s => p.segments.includes(s.id))), tips = p.tips.filter(t => t.known !== "slot")

@@ -1,6 +1,6 @@
 import { SiteLink } from "../../router"
 import { useLayoutEffect, useMemo, useRef } from "react"
-import { clock, counted, mins, type Day, type Row, type Segment } from "../trip-model"
+import { activities, clock, counted, mins, type Day, type Row, type Segment } from "../trip-model"
 import { DayNo, Icon, Miss, OnMap, Rank, Sure, ToBooking, ToThing, dayColor, dayKnown, inPick, lineId, span, reveal, useTrip, when } from "./ctx"
 
 /** its time, unless the part it sits in already says so */
@@ -34,7 +34,7 @@ export function Timeline() {
   const striped = trip.days.some(d => place(d, lo, hi).some(b => b.loose && b.s.known !== "slot"))
   return <section className="mt-tl" id="timeline" aria-label="Timeline">
     <div className="mt-tl-x" aria-hidden="true"><span>{[lo, ...hours].map(m => <i key={m} style={{ left: pc(m) }} className={m / 60 % 6 ? "odd" : ""}>{clock(`${m / 60}:00`)}</i>)}</span></div>
-    <ol>{trip.days.filter(d => draft || d.segments.length).map(d => { const w = when(d.date), R = rows.filter(r => r.day.n === d.n), n = counted(R).length, is = open === d.n, dim = pick.kind !== "all" && !(pick.kind === "day" ? pick.n === d.n : R.some(r => inPick(pick, r)))
+    <ol>{trip.days.filter(d => draft || d.segments.length).map(d => { const w = when(d.date), R = rows.filter(r => r.day.n === d.n), n = counted(activities(R)).length, is = open === d.n, dim = pick.kind !== "all" && !(pick.kind === "day" ? pick.n === d.n : R.some(r => inPick(pick, r)))
       const bars = place(d, lo, hi)
       return <li key={d.n} id={lineId("day-" + d.n)} className={(is ? "open " : "") + (dim ? "dim" : "")}>
         <div className="mt-tl-r"><button type="button" className="mt-tl-d" aria-expanded={is} onClick={e => { hold(e.currentTarget, is ? null : d.n); setOpen(is ? null : d.n); setPick(is ? { kind: "all" } : { kind: "day", n: d.n }) }}><DayNo d={d} /><span>{w.dow}<small>{w.md}</small></span></button>
@@ -47,6 +47,6 @@ export function Timeline() {
             <ul className={T.some(r => at(r)) ? "" : "no-t"}>{T.map(r => <li key={r.id} id={lineId(r.id)}><ToThing r={r}>{T.some(r => at(r)) && <time>{at(r)}</time>}<span>{r.name} <Sure k={r.known} than={s.known} />{r.dish && <small>{r.dish}</small>}</span><Rank r={r} /></ToThing><ToBooking r={r} />{r.at && <OnMap r={r} />}</li>)}</ul></li> })}</ol><Miss what={d.segments.flatMap(s => s.known === "slot" ? [s.ask] : R.filter(r => r.segment.id === s.id && r.known === "slot").map(r => r.ask))} />
           {!d.open && <SiteLink className="mt-go" href={href("", "day-" + d.n)} onClick={() => reveal("day-" + d.n)}>Read day {d.n}<Icon n="down" /></SiteLink>}</div>}
       </li> })}</ol>
-    <p className="mt-tl-k">{striped && "Stripes mean we didn’t note the time. "}{trip.days.some(d => d.wake || d.bed) && "Gray ends are sleep. "}The number at the end is how many things we did.</p>
+    <p className="mt-tl-k">{striped && "Stripes mean we didn’t note the time. "}{trip.days.some(d => d.wake || d.bed) && "Gray ends are sleep. "}The number at the end is how many things we did, not counting meals.</p>
   </section>
 }

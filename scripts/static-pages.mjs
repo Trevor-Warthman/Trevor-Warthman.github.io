@@ -58,18 +58,18 @@ const template = await readFile('dist/index.html', 'utf8')
 for (const [route, canonical] of [...Object.keys(pages).map((route) => [route, route]), ...Object.entries(aliases), ['/404', null]]) {
   const [name, description, image, wide] = pages[canonical] ?? ['Page not found', 'The requested page does not exist.']
   const travel = canonical === '/travel' || canonical?.startsWith('/travel/'), drawn = travel && drawer?.page(canonical)
-  const title = canonical === '/' ? `${name} — Software Engineer` : `${name} — Trevor Warthman`
+  const title = canonical === '/' ? `${name} — Software Engineer` : `${name} — ${travel && canonical !== '/travel' ? 'Travel Blog' : 'Trevor Warthman'}`
   const url = canonical === '/' ? origin + '/' : origin + canonical + '/'
   const metadata = [
     canonical ? `<link rel="canonical" href="${url}"><meta property="og:url" content="${url}">` : '<meta name="robots" content="noindex">',
-    `<meta property="og:site_name" content="Trevor Warthman"><meta property="og:title" content="${escapeHTML(travel ? name : title)}"><meta property="og:description" content="${escapeHTML(description)}"><meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="${travel ? 'Travel Blog' : 'Trevor Warthman'}"><meta property="og:title" content="${escapeHTML(travel ? name : title)}"><meta property="og:description" content="${escapeHTML(description)}"><meta property="og:type" content="website">`,
     image ? `<meta property="og:image" content="${origin}${image}">` : '',
     wide ? `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escapeHTML(name)}"><meta name="twitter:card" content="summary_large_image">` : '',
   ].join('\n    ')
   const html = template.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHTML(title)}</title>\n    ${metadata}`)
     .replace(/(<meta name="description" content=")[^"]*(")/, (_match, start, end) => `${start}${escapeHTML(description)}${end}`)
     .replace('</head>', () => `${drawn ? `    ${drawer.head}\n  ` : ''}</head>`) // after the site's own styles, the order the script would add them in
-    .replace('<div id="root"></div>', () => drawn ? `<div id="root">${drawn}</div>` : `<div id="root"><main id="main" class="page-header"><h1>${escapeHTML(name)}</h1><p>${escapeHTML(description)}</p><nav aria-label="Site navigation"><a href="/">Home</a> · <a href="/projects/">Projects</a> · <a href="/recipes/">Recipes</a> · <a href="/travel/">Travel</a></nav>${tripText(canonical)}</main></div>`)
+    .replace('<div id="root"></div>', () => drawn ? `<div id="root">${drawn}</div>` : `<div id="root"><main id="main" class="page-header"><h1>${escapeHTML(name)}</h1><p>${escapeHTML(description)}</p><nav aria-label="Site navigation"><a href="/">Home</a> · <a href="/projects/">Projects</a> · <a href="/recipes/">Recipes</a> · <a href="/travel/">Travel Blog</a></nav>${tripText(canonical)}</main></div>`)
   if (route === '/404') await writeFile('dist/404.html', html)
   else {
     const dir = `dist${route}`

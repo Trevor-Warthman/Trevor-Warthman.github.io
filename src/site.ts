@@ -44,7 +44,7 @@ export const siteNodes: SiteNode[] = [
   { id: 'fitness-calories', label: 'Calories', href: '/fitness/calories', group: 'personal', kind: 'page', featured: true },
   { id: 'fitness-freereps', label: 'FreeReps Dashboard', shortLabel: 'FreeReps', href: '/fitness/freereps', group: 'personal', kind: 'page', featured: true },
   // The travel section has its own menu, so its pages stay out of the graph.
-  { id: 'travel', label: 'Travel', href: '/travel', group: 'personal', kind: 'page', featured: true },
+  { id: 'travel', label: 'Travel Blog', href: '/travel', group: 'personal', kind: 'page', featured: true },
   { id: 'castle', label: 'Infinity Castle Saga', shortLabel: 'Infinity Castle', href: 'https://pensieve.click/winking-skeever', group: 'personal', kind: 'external', featured: true, external: true },
   { id: 'dylan', label: 'Dylan Ecker', href: 'https://dylanecker.space', group: 'personal', kind: 'external', featured: true, external: true },
 ]
