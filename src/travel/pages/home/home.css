@@ -1,0 +1,56 @@
+/* The travel home: the page around it, and the globe. What stands under the globe brings its own file. */
+.hx{--sea:#111b1f;--deep:#0b1214;--gold:#e0b15e;--g:clamp(18px,3.4vw,56px);--head:64px;background:var(--sea);color:#f3f5f4;font:400 17px/1.45 var(--utility);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.hx :where(h1,h2,h3,p,ul,ol){margin:0;padding:0}
+.hx :where(ul,ol){list-style:none}
+.hx :where(a){color:inherit;text-decoration:none}
+.hx :where(img){display:block;max-width:100%}
+.hx :where(button){font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+.hx :where(i,em){font-style:normal}
+.hx :where(h1,h2){font-family:var(--display);font-weight:400;letter-spacing:-.03em;line-height:1}
+.hx :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hx :is(h1,h2):focus-visible{outline:0}
+.hx-go{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;border-bottom:2px solid currentColor;white-space:nowrap}
+.hx-go svg{width:19px;height:19px;transition:transform .2s}
+.hx-go:hover svg{transform:translateX(4px)}
+.hx-top{position:relative;height:calc(100svh - var(--head) - 210px);min-height:430px;max-height:860px;overflow:hidden}
+.hx-top .hx-ball{position:absolute;top:0;left:62%;width:min(118svh,66vw);aspect-ratio:1;transform:translate(-50%,-9%);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.hx-ball:active{cursor:grabbing}
+.hx-ball>img,.hx-ball>canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.hx-ball>canvas{opacity:0;transition:opacity .4s}
+.hx-ball>canvas[data-ready]{opacity:1}
+.hx-ball a{--hit:48px;position:absolute;width:var(--hit);height:var(--hit);margin:calc(var(--hit)/-2) 0 0 calc(var(--hit)/-2);border-radius:50%;color:#fff}
+.hx-ball a i{position:absolute;left:calc(50% - 8px);top:calc(50% - 8px);width:16px;height:16px;background:var(--gold);box-shadow:0 0 0 4px var(--deep)}
+.hx-ball a b{position:absolute;left:calc(50% + 18px + var(--off,0px));top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:var(--gold);color:#111;font-weight:700;font-size:19px;white-space:nowrap;visibility:hidden}
+.hx-ball a b svg{width:20px;height:20px;transition:transform .2s}
+.hx-ball a.is-on{z-index:2}
+.hx-ball a:is(.is-on,:hover,:focus-visible) b{visibility:visible}
+.hx-ball a:hover b{background:#fff}
+.hx-ball a:hover b svg{transform:translateX(4px)}
+.hx-ball a:focus-visible{outline:0}.hx-ball a:focus-visible b{outline:3px solid #fff;outline-offset:2px}
+.hx-ball a.at-left b{left:auto;right:calc(50% + 18px + var(--off,0px))}
+.hx-ball a.at-top b{left:50%;top:auto;bottom:calc(50% + 32px + var(--off,0px));transform:translateX(-50%)}
+.hx-ball a.at-under b{left:50%;top:calc(50% + 32px + var(--off,0px));transform:translateX(-50%)}
+.hx-ball a.is-far{opacity:0;pointer-events:none}
+.hx-ball a.is-far b{visibility:hidden}
+.hx-ball a.is-on i::after{content:"";pointer-events:none;position:absolute;inset:0;border:2px solid var(--gold);animation:hx-ring 2.4s ease-out infinite}
+@keyframes hx-ring{from{transform:scale(1);opacity:.9}70%,to{transform:scale(3.4);opacity:0}}
+.hx-say{position:absolute;z-index:3;left:var(--g);bottom:44px;pointer-events:none}
+.hx-say h1{font-size:clamp(56px,7.4vw,124px);letter-spacing:-.05em;line-height:.86;max-width:4em}
+.hx-say p{margin-top:22px;font-size:19px;color:#c4cdcf;max-width:15em}
+.hx-say button{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;font-weight:600;font-size:17px;border-bottom:2px solid var(--gold)}
+.hx-say button svg{width:20px;height:20px}
+.hx-say button:hover{color:var(--gold)}
+.hx-top>.hx-find{position:absolute;z-index:3;right:var(--g);top:14px;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600}
+.hx-find svg{width:20px;height:20px}
+.hx-find:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold);text-decoration-thickness:3px}
+@media(max-width:899px){
+.hx-top{height:auto;min-height:0;max-height:none;padding:20px 0 0}
+.hx-say{position:relative;left:auto;bottom:auto;padding:0 var(--g)}
+.hx-say h1{font-size:46px;max-width:none}
+.hx-say p{margin-top:10px;font-size:17px;max-width:none}
+.hx-top .hx-ball{position:relative;left:50%;transform:translateX(-50%);--ball:max(300px,min(104vw,60svh));width:var(--ball);margin:14px 0 calc(var(--ball)*-.288)}
+.hx-top>.hx-find{top:18px}
+}
+@media(prefers-reduced-motion:reduce){
+.hx *,.hx *::after{transition:none!important;animation:none!important}
+}

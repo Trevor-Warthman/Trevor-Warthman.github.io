@@ -79,6 +79,13 @@ function nodeRadius(node: SiteNode, point: Point) {
   return 5
 }
 
+/** How far around a dot a tap still counts. Close neighbors split the space, so a tap never lands on the wrong one. */
+function hitRadius(id: string, positions: Record<string, Point>) {
+  const at = positions[id]
+  const nearest = Math.min(...Object.entries(positions).filter(([other]) => other !== id).map(([, point]) => Math.hypot(point.x - at.x, point.y - at.y)))
+  return Math.min(62, Math.max(24, nearest / 2))
+}
+
 function NodeShape({ node, point }: { node: SiteNode; point: Point }) {
   const radius = nodeRadius(node, point)
   if (node.kind === 'external') return <rect className="graph-node__shape" x={-radius * .78} y={-radius * .78} width={radius * 1.56} height={radius * 1.56} transform="rotate(45)" />
@@ -131,7 +138,7 @@ export function SiteGraph({ pathname, hash, full = false }: SiteGraphProps) {
             const point = positions[node.id]
             const active = node.id === activeId
             const labelOffset = nodeRadius(node, point) + (point.distance <= 1 ? 19 : 16)
-            const content = <g className={`graph-node graph-node--${node.group} graph-node--${node.kind} graph-node--distance-${point.distance} ${active ? 'is-active' : ''}`} style={{ opacity: Math.max(.32, point.importance) }} transform={`translate(${point.x} ${point.y})`}><circle className="graph-node__hit" r="62" />{active && <circle className="graph-node__active-ring" r="29" />}<NodeShape node={node} point={point} /><text className="graph-node__label" textAnchor="middle" y={labelOffset}>{node.shortLabel ?? node.label}{node.external ? ' ↗' : ''}</text></g>
+            const content = <g className={`graph-node graph-node--${node.group} graph-node--${node.kind} graph-node--distance-${point.distance} ${active ? 'is-active' : ''}`} style={{ opacity: Math.max(.32, point.importance) }} transform={`translate(${point.x} ${point.y})`}><circle className="graph-node__hit" r={hitRadius(node.id, positions)} />{active && <circle className="graph-node__active-ring" r="29" />}<NodeShape node={node} point={point} /><text className="graph-node__label" textAnchor="middle" y={labelOffset}>{node.shortLabel ?? node.label}{node.external ? ' ↗' : ''}</text></g>
             if (!node.href) {
               const destination = siteNodes.find((candidate) => candidate.group === node.group && candidate.href)
               return <g key={node.id} role="link" tabIndex={0} aria-label={`${node.label}, section`} onClick={() => destination && followNode(destination)} onKeyDown={(event) => { if ((event.key === 'Enter' || event.key === ' ') && destination) followNode(destination) }}>{content}</g>

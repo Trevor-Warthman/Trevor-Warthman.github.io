@@ -1,19 +1,29 @@
-import { AnchorHTMLAttributes, MouseEvent, ReactNode, useEffect, useRef, useState } from 'react'
+import { AnchorHTMLAttributes, MouseEvent, ReactNode, useEffect, useState } from 'react'
 
 export type LocationState = {
   pathname: string
   hash: string
+  /** how we got here. Back also means Forward */
+  how: 'load' | 'link' | 'back'
+  /** only the part after the # changed */
+  samePage: boolean
 }
 
 export function useLocation(): LocationState {
-  const initialLocation = useRef(true)
   const [location, setLocation] = useState<LocationState>(() => ({
     pathname: normalizePath(window.location.pathname),
     hash: window.location.hash,
+    how: 'load',
+    samePage: false,
   }))
 
   useEffect(() => {
-    const update = () => setLocation({ pathname: normalizePath(window.location.pathname), hash: window.location.hash })
+    const update = () => {
+      const pathname = normalizePath(window.location.pathname)
+      const how = followed ? 'link' : 'back'
+      followed = false
+      setLocation((last) => ({ pathname, hash: window.location.hash, how, samePage: last.pathname === pathname }))
+    }
     window.addEventListener('popstate', update)
     window.addEventListener('hashchange', update)
     return () => {
@@ -24,13 +34,19 @@ export function useLocation(): LocationState {
 
   useEffect(() => {
     document.documentElement.dataset.route = location.pathname
-    const target = location.hash ? document.getElementById(location.hash.slice(1)) : null
-    window.requestAnimationFrame(() => {
-      if (target) target.scrollIntoView()
-      else window.scrollTo({ top: 0 })
-      if (initialLocation.current) initialLocation.current = false
-      else document.querySelector<HTMLElement>('#main h1')?.focus()
+    const { hash, how, samePage } = location
+    const behavior = samePage ? 'auto' : 'instant'
+    const frame = window.requestAnimationFrame(() => {
+      const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
+      if (how === 'back') {
+        // Return to where the page was left.
+        const kept: unknown = window.history.state?.scroll
+        if (typeof kept === 'number') window.scrollTo({ top: kept, behavior: 'instant' })
+      } else if (target) target.scrollIntoView({ behavior })
+      else if (!hash || !samePage) window.scrollTo({ top: 0, behavior })
+      if (how !== 'load' && !hash) focusHeading()
     })
+    return () => window.cancelAnimationFrame(frame)
   }, [location])
 
   return location
@@ -41,12 +57,22 @@ function normalizePath(pathname: string) {
   return pathname
 }
 
+/** A link was followed, as opposed to Back or Forward. */
+let followed = false
+
+/** Tells a screen reader which page this is, without moving the page. */
+function focusHeading() {
+  const heading = document.querySelector<HTMLElement>('#main h1')
+  if (!heading) return
+  if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1
+  heading.focus({ preventScroll: true })
+}
+
 export function navigate(href: string) {
+  window.history.replaceState({ ...window.history.state, scroll: window.scrollY }, '')
   window.history.pushState({}, '', href)
+  followed = true
   window.dispatchEvent(new PopStateEvent('popstate'))
-  window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
-    document.querySelector<HTMLElement>('#main h1')?.focus()
-  }))
 }
 
 type SiteLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {

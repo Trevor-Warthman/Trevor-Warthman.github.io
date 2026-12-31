@@ -1,0 +1,35 @@
+.ks{padding:12px var(--g) 90px}
+.ks>section{padding-top:44px}
+.ks h2{color:var(--c)!important;margin-bottom:18px!important}
+.ks-row{display:grid;grid-template-columns:repeat(var(--parts),minmax(0,1fr));gap:4px;grid-auto-flow:row dense}
+.ks-row>li:not(.ks-rest){background:var(--c);display:flex;flex-direction:column;min-width:0}
+.ks-pic{position:relative;display:block;aspect-ratio:3/2;overflow:hidden}
+.ks-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ks-n1 .ks-pic,.ks-n2 .ks-pic{aspect-ratio:3/1}.ks-n3 .ks-pic{aspect-ratio:2/1}
+.ks-row>li>div{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column}
+.ks-row>li>div>ul{flex:1 0 auto}
+.ks h3{font-weight:800!important;font-size:30px!important;line-height:1!important;letter-spacing:-.05em!important;margin-bottom:10px!important}
+.ks-more{align-self:stretch;display:flex!important;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin-top:8px!important;font-weight:700!important;font-size:16px!important}
+.ks-more svg{width:26px;height:26px;flex:none}
+.ks-more:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+/* The rest of a list, the full width of the page, right under the row its block is in. The other blocks of that row fill in beside it, and the block reaches down over the gap to touch its list. */
+.ks-row>.ks-rest{grid-column:1/-1;background:var(--c);padding:16px 20px 14px;animation:ks-drop .22s ease-out}
+.ks-rest>ul{columns:auto 230px;column-gap:28px}.ks-rest>ul>li{break-inside:avoid}
+.ks-rest .hx-go{margin-top:6px;font-size:15px!important;font-weight:600!important}
+.ks-row>.is-open{position:relative}.ks-row>.is-open::after{content:"";position:absolute;left:0;right:0;top:100%;height:4px;background:inherit}
+@keyframes ks-drop{from{opacity:0;transform:translateY(-10px)}}
+@media(min-width:900px) and (max-width:1179px){
+.ks-n5>.ks-row{grid-template-columns:repeat(6,minmax(0,1fr))!important}.ks-n5>.ks-row>li:not(.ks-rest){grid-column:span 2}.ks-n5>.ks-row>li.is-late{grid-column:span 3}
+}
+@media(max-width:899px){
+.ks{padding:0 0 70px}
+.ks>section{padding-top:30px}
+.ks h2{padding:0 var(--g)!important;margin-bottom:12px!important}
+.ks-row{grid-template-columns:1fr 1fr;gap:3px}.ks .ks-pic.ks-pic{aspect-ratio:3/2}
+.ks-row>li>div{padding:14px 12px 14px var(--g)}
+.ks-row>.is-right>div{padding-left:14px}
+.ks-row>li.is-alone{grid-column:span 2}.ks-row>li.is-alone .ks-pic.ks-pic{aspect-ratio:2/1}
+.ks-row>.ks-rest{padding:12px var(--g) 12px}.ks-rest>ul{columns:2;column-gap:20px}
+.ks h3{font-size:24px!important}
+.ks .hx-in b{font-size:17px}
+}

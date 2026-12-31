@@ -1,4 +1,8 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { bare, rows } from '../src/travel/trip-model.ts'
+import { loadTrips, travelPages } from './travel.mjs'
 
 const origin = 'https://trevor-warthman.github.io'
 const pages = {
@@ -21,21 +25,40 @@ const pages = {
   '/fitness/calories': ['Calories', 'A view of nutrition and activity trends.'],
   '/fitness/freereps': ['FreeReps Dashboard', 'A private project for viewing health trends.'],
 }
+const trips = loadTrips()
+// The picture a shared link shows: the trip's cover photo, else its map in public/share/, else the world map.
+await mkdir('dist/share', { recursive: true })
+const shareImage = new Map()
+for (const { id, folder } of trips) {
+  const own = join(folder, 'share.jpg')
+  if (existsSync(own)) await copyFile(own, `dist/share/${id}.jpg`)
+  shareImage.set(id, existsSync(own) || existsSync(`public/share/${id}.jpg`) ? `/share/${id}.jpg` : '/share/travel.jpg')
+}
+for (const page of travelPages(trips)) pages[page.path] = [page.title, page.description, shareImage.get(page.trip) ?? '/share/travel.jpg', true]
+// The trip in plain text, for search engines and anyone without scripts.
+const tripText = (route) => {
+  const trip = trips.find((entry) => route === `/travel/${entry.id}`)
+  if (!trip) return ''
+  const all = rows(trip)
+  const words = (text) => bare(text).split(/\n\s*\n/).filter(Boolean).map((p) => `<p>${escapeHTML(p)}</p>`).join('')
+  return words(trip.opening) + (trip.planning ? `<h2>${escapeHTML(trip.planning.title)}</h2>${words(trip.planning.story)}` : '') + trip.days.filter((day) => day.segments.length).map((day) => `<h2>Day ${day.n}: ${escapeHTML(day.title)}</h2>${words(day.story)}<ul>${all.filter((row) => row.day === day).map((row) => `<li>${escapeHTML([row.name, row.at?.name, row.known === 'planned' && 'Plan only', row.line].filter(Boolean).join('. '))}</li>`).join('')}</ul>`).join('') + (trip.closing ? `<h2>${escapeHTML(trip.closing.title)}</h2>${words(trip.closing.story)}` : '')
+}
 const aliases = { '/portfolio': '/experience', '/personal': '/about', '/kitchen': '/recipes' }
 const escapeHTML = (value) => value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 const template = await readFile('dist/index.html', 'utf8')
 for (const [route, canonical] of [...Object.keys(pages).map((route) => [route, route]), ...Object.entries(aliases), ['/404', null]]) {
-  const [name, description, image] = pages[canonical] ?? ['Page not found', 'The requested page does not exist.']
+  const [name, description, image, wide] = pages[canonical] ?? ['Page not found', 'The requested page does not exist.']
   const title = canonical === '/' ? `${name} — Software Engineer` : `${name} — Trevor Warthman`
   const url = canonical === '/' ? origin + '/' : origin + canonical + '/'
   const metadata = [
     canonical ? `<link rel="canonical" href="${url}"><meta property="og:url" content="${url}">` : '<meta name="robots" content="noindex">',
     `<meta property="og:title" content="${escapeHTML(title)}"><meta property="og:description" content="${escapeHTML(description)}"><meta property="og:type" content="website">`,
     image ? `<meta property="og:image" content="${origin}${image}">` : '',
+    wide ? '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">' : '',
   ].join('\n    ')
   const html = template.replace(/<title>[^<]*<\/title>/, `<title>${escapeHTML(title)}</title>\n    ${metadata}`)
     .replace(/(<meta name="description" content=")[^"]*(")/, (_match, start, end) => `${start}${escapeHTML(description)}${end}`)
-    .replace('<div id="root"></div>', `<div id="root"><main id="main" class="page-header"><h1>${escapeHTML(name)}</h1><p>${escapeHTML(description)}</p><nav aria-label="Site navigation"><a href="/">Home</a> · <a href="/projects/">Projects</a> · <a href="/recipes/">Recipes</a></nav></main></div>`)
+    .replace('<div id="root"></div>', () => `<div id="root"><main id="main" class="page-header"><h1>${escapeHTML(name)}</h1><p>${escapeHTML(description)}</p><nav aria-label="Site navigation"><a href="/">Home</a> · <a href="/projects/">Projects</a> · <a href="/recipes/">Recipes</a> · <a href="/travel/">Travel</a></nav>${tripText(canonical)}</main></div>`)
   if (route === '/404') await writeFile('dist/404.html', html)
   else {
     const dir = `dist${route}`

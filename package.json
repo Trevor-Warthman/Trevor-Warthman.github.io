@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "postbuild": "node scripts/static-pages.mjs",
     "preview": "vite preview",
-    "typecheck": "tsc -b --pretty false"
+    "typecheck": "tsc -b --pretty false",
+    "test": "node --test test/*.mjs",
+    "trip": "node scripts/add-trip.mjs"
   },
   "dependencies": {
     "react": "latest",

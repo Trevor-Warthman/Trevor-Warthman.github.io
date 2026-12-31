@@ -1,0 +1,14 @@
+/* What stands under the globe: blocks of color with black words. Shared by every way to show them; the one in use has its own file. */
+#under-globe :is(section,ul){color:#111}
+.hx-in{display:block;padding:6px 0}
+.hx-in b{display:block;font-weight:700;font-size:18px;line-height:1.22;letter-spacing:-.01em}
+.hx-in span{display:block;font-size:15px;line-height:1.3;font-weight:500;margin-top:1px}
+.hx-in:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+#under-globe li :focus-visible{outline-color:#111}
+#under-globe h2,#under-globe h3{font:inherit;letter-spacing:0;color:inherit}
+#under-globe .hx-go{font-weight:700;font-size:16px;border:0}#under-globe .hx-go:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+#under-globe h2{font:800 clamp(48px,6.4vw,96px)/.9 var(--utility)!important;letter-spacing:-.065em!important}
+@media(max-width:899px){
+.hx-in{padding:8px 0;min-height:44px;box-sizing:border-box}
+#under-globe h2{font-size:52px!important}
+}

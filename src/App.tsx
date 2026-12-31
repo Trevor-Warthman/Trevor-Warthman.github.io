@@ -1,8 +1,12 @@
-import { ReactNode, useEffect, useState } from 'react'
+import { lazy, ReactNode, Suspense, useEffect, useState } from 'react'
+import { travelPages } from 'virtual:travel-pages'
 import { earlierProjects, projects } from './projects'
 import { SiteGraph } from './SiteGraph'
-import { navigate, SiteLink, useLocation } from './router'
+import { LocationState, SiteLink, useLocation } from './router'
 import { HealthDashboard } from './health/HealthDashboard'
+
+// Its own download, so the rest of the site doesn't carry the trips and maps.
+const TravelSection = lazy(() => import('./travel/TravelSection'))
 
 const Arrow = () => <span aria-hidden="true">↗</span>
 
@@ -115,10 +119,26 @@ function InternalLayout({ pathname, hash, children }: { pathname: string; hash: 
   )
 }
 
-function SiteFooter() {
+// Travel pages have their own menu in place of the site graph.
+function TravelLayout({ pathname, hash, how }: LocationState) {
+  return (
+    <div className="internal-layout">
+      <SiteHeader />
+      <main id="main" className="page-content travel">
+        <Suspense fallback={<div className="travel-loading" role="status">Loading…</div>}>
+          <TravelSection pathname={pathname} hash={how === 'back' ? '' : hash} notFound={<div className="travel-missing"><NotFoundPage travel /></div>} />
+        </Suspense>
+      </main>
+      <section className="map-credit" aria-label="Map credits">Maps drawn from <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noreferrer">Terrain Tiles</a> by Mapzen, with data from the U.S. Geological Survey and NOAA. Places and roads © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a> and <a href="https://overturemaps.org" target="_blank" rel="noreferrer">Overture Maps Foundation</a>.</section>
+      <SiteFooter homeLink />
+    </div>
+  )
+}
+
+function SiteFooter({ homeLink = false }: { homeLink?: boolean }) {
   return (
     <footer className="site-footer">
-      <span>Trevor Warthman</span>
+      {homeLink ? <SiteLink href="/">Trevor Warthman, home</SiteLink> : <span>Trevor Warthman</span>}
       <div>
         <a href="https://www.linkedin.com/in/trevor-warthman" target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
         <a href="https://github.com/Trevor-Warthman" target="_blank" rel="noreferrer">GitHub <Arrow /></a>
@@ -281,6 +301,7 @@ function AboutPage() {
         <SiteLink href="/projects/jarvis"><div><h3>Tools I use</h3><p>A tour of projects I build around my own routines.</p></div><span>Jarvis →</span></SiteLink>
         <SiteLink href="/recipes"><div><h3>In the kitchen</h3><p>Recipes I’ve kept and chosen to share.</p></div><span>Recipes →</span></SiteLink>
         <SiteLink href="/music"><div><h3>Music</h3><p>Playing with The Mighty Kites, trumpet, and writing at the piano.</p></div><span>Music →</span></SiteLink>
+        <SiteLink href="/travel"><div><h3>Travel</h3><p>Trips worth copying, day by day and on a map.</p></div><span>Travel →</span></SiteLink>
       </section>
       <section className="content-section about-grid">
         <div className="portrait-frame"><img src="/portrait.jpg" alt="Trevor Warthman outdoors with a black Labrador" /></div>
@@ -521,8 +542,8 @@ function RecipesPage() {
   )
 }
 
-function NotFoundPage() {
-  return <section className="not-found"><p className="eyebrow">404</p><h1>Page not found</h1><p>The requested page does not exist.</p><SiteLink className="button button--solid" href="/">Return home</SiteLink></section>
+function NotFoundPage({ travel = false }: { travel?: boolean }) {
+  return <section className="not-found"><p className="eyebrow">404</p><h1>Page not found</h1><p>The requested page does not exist.</p><div className="button-row"><SiteLink className="button button--solid" href="/">Return home</SiteLink>{travel && <SiteLink className="button" href="/travel">All our travels</SiteLink>}</div></section>
 }
 
 function routeTitle(pathname: string) {
@@ -539,6 +560,8 @@ function routeTitle(pathname: string) {
   if (pathname === '/music') return 'Music — Trevor Warthman'
   const music = musicPages.find((page) => pathname === `/music/${page.slug}`)
   if (music) return `${music.title} — Trevor Warthman`
+  const travel = travelPages.find((page) => page.path === pathname)
+  if (travel) return `${travel.title} — Trevor Warthman`
   if (pathname === '/fitness') return 'Fitness — Trevor Warthman'
   if (pathname === '/fitness/calories') return 'Calories — Trevor Warthman'
   if (pathname === '/fitness/freereps') return 'FreeReps Dashboard — Trevor Warthman'
@@ -555,6 +578,8 @@ function App() {
     if (legacyTarget) window.history.replaceState({}, '', legacyTarget)
   }, [legacyTarget, pathname])
   if (pathname === '/') return <HomePage {...effectiveLocation} />
+
+  if (pathname === '/travel' || pathname.startsWith('/travel/')) return <TravelLayout {...effectiveLocation} />
 
   let page: ReactNode
   if (pathname === '/resume') page = <ResumePage />

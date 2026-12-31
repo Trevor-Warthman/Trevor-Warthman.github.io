@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap');
+@import './fonts/fonts.css';
 
 :root {
   color: #1a2029;
@@ -392,3 +392,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; }
 .favorite-arrow { margin-top: auto; padding-top: .75rem; font-size: .7rem; font-weight: 600; letter-spacing: .04em; color: var(--rust); }
 .favorites-footer { margin: 0; color: var(--muted); font-size: .85rem; }
 .favorites-footer a { color: var(--rust); }
+
+/* Travel */
+.travel-loading { display: grid; place-items: center; min-height: 100svh; color: var(--graph-muted); background: #111b1f; }
+.travel-missing { background: var(--white); }
+.map-credit { margin: 0; padding: .9rem clamp(1.1rem, 4vw, 4rem); color: #5a5e61; background: var(--white); font-size: .75rem; }

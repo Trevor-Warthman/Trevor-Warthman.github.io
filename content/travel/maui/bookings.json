@@ -1,0 +1,290 @@
+{
+ "checked": "2026-12-30",
+ "bookings": [
+  {
+   "id": "book-car",
+   "name": "Rental car",
+   "items": [
+    "rental-car"
+   ],
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "date": "2026-11-04",
+   "how": "Expedia, with Hertz",
+   "line": "A Jeep Wrangler 4x4 with unlimited miles, December 12 to 19. We drove 397 miles.",
+   "cancel": "Free until 6 hours before pickup",
+   "paid": {
+    "usd": 307.42,
+    "for": "two people"
+   },
+   "posted": []
+  },
+  {
+   "id": "book-kula-lodge",
+   "name": "Kula Lodge",
+   "items": [
+    "hotel-kula"
+   ],
+   "days": [
+    4,
+    5,
+    6
+   ],
+   "date": "2026-11-04",
+   "how": "Direct with the lodge",
+   "line": "Two nights, December 15 to 17, paid in full when we booked.",
+   "paid": {
+    "usd": 485.42,
+    "for": "two people"
+   },
+   "posted": []
+  },
+  {
+   "id": "book-hana-hotel",
+   "name": "Hāna-Maui Resort",
+   "items": [
+    "hotel-hana"
+   ],
+   "days": [
+    6,
+    7,
+    8
+   ],
+   "date": "2026-11-04",
+   "how": "Expedia",
+   "line": "Two nights, December 17 to 19. King room with a garden view.",
+   "cancel": "Non-refundable",
+   "paid": {
+    "usd": 1025.9,
+    "for": "two people"
+   },
+   "posted": []
+  },
+  {
+   "id": "book-boat",
+   "name": "Pride of Maui snorkel boat",
+   "items": [
+    "boat",
+    "molokini-snorkel",
+    "turtles",
+    "whales"
+   ],
+   "days": [
+    2
+   ],
+   "date": "2026-11-04",
+   "how": "Online with Pride of Maui",
+   "line": "The five-hour Molokini and Turtle Town trip, 8 AM on December 13. Breakfast, lunch and snorkel gear included.",
+   "cancel": "Free until 24 hours before",
+   "paid": {
+    "usd": 396.01,
+    "for": "two people"
+   },
+   "posted": []
+  },
+  {
+   "id": "book-kihei-hotel",
+   "name": "Maui Coast Hotel",
+   "items": [
+    "hotel-kihei"
+   ],
+   "days": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "date": "2026-11-04",
+   "how": "Expedia",
+   "line": "Three nights, December 12 to 15.",
+   "cancel": "Free until December 9",
+   "paid": {
+    "usd": 899,
+    "for": "two people",
+    "about": true
+   },
+   "posted": []
+  },
+  {
+   "id": "book-flights",
+   "name": "Flights",
+   "items": [
+    "landed",
+    "flew-home"
+   ],
+   "days": [
+    1,
+    8
+   ],
+   "date": "2026-11-04",
+   "how": "Expedia",
+   "line": "American, Columbus to Kahului through Phoenix and back. Basic fare, carry-on included.",
+   "cancel": "Non-refundable",
+   "paid": {
+    "usd": 1267.6,
+    "for": "two people"
+   },
+   "posted": []
+  },
+  {
+   "id": "book-iao",
+   "name": "ʻĪao Valley entry and parking",
+   "items": [
+    "iao-walk"
+   ],
+   "days": [
+    3
+   ],
+   "date": "2026-11-14",
+   "how": "The state parks site",
+   "line": "Two entries and parking, 9:45 AM on December 14.",
+   "paid": {
+    "usd": 21.53,
+    "for": "two people"
+   },
+   "posted": []
+  },
+  {
+   "id": "book-waianapanapa",
+   "name": "Waiʻānapanapa entry and parking",
+   "items": [
+    "waianapanapa-beach"
+   ],
+   "days": [
+    6
+   ],
+   "date": "2026-11-17",
+   "how": "The state parks site",
+   "line": "Two entries and parking, 3 to 6 PM on December 17.",
+   "paid": {
+    "usd": 21.53,
+    "for": "two people"
+   },
+   "posted": []
+  },
+  {
+   "id": "book-sunrise",
+   "name": "Haleakalā sunrise pass",
+   "items": [
+    "sunrise-pass",
+    "sunrise"
+   ],
+   "days": [
+    3,
+    5
+   ],
+   "date": "2026-12-14",
+   "time": "07:03",
+   "how": "Recreation.gov",
+   "line": "One car, for sunrise on December 16.",
+   "paid": {
+    "usd": 1,
+    "for": "one car"
+   },
+   "posted": []
+  },
+  {
+   "id": "book-dinner",
+   "name": "Dinner at Hāna Ranch Restaurant",
+   "items": [
+    "friday-dinner"
+   ],
+   "days": [
+    7
+   ],
+   "line": "7:30 PM on December 18.",
+   "posted": []
+  }
+ ],
+ "stays": [
+  {
+   "id": "hotel-kihei",
+   "checkIn": "4 PM",
+   "checkOut": "11 AM",
+   "line": "We stayed here for the beaches and the boat. It's a few minutes' walk to Kamaʻole Beach.",
+   "has": [
+    "Pool and pool bar, with live music while we were there",
+    "Bikes, included in the resort fee"
+   ],
+   "from": [
+    "boat",
+    "bike-ride",
+    "iao-morning",
+    "west-side-lap",
+    "kihei-morning"
+   ],
+   "fees": [
+    {
+     "what": "self-parking, a night, before tax, posted",
+     "usd": 25
+    }
+   ],
+   "link": {
+    "label": "Hotel questions",
+    "href": "https://www.mauicoasthotel.com/faq"
+   }
+  },
+  {
+   "id": "hotel-kula",
+   "line": "We stayed here to be close to Haleakalā for the sunrise. It's at 3,200 feet, on the road up the mountain.",
+   "note": "The restaurant was closed after a fire.",
+   "has": [
+    "Five chalets",
+    "A food truck and a general store"
+   ],
+   "from": [
+    "hosmer-loop",
+    "sunrise-morning",
+    "down-the-mountain"
+   ],
+   "fees": [],
+   "link": {
+    "label": "Kula Lodge",
+    "href": "https://kulalodge.com/contact/"
+   }
+  },
+  {
+   "id": "hotel-hana",
+   "checkIn": "4 PM",
+   "checkOut": "11 AM",
+   "line": "Two nights gave us a full day in Hāna between the drive in and the drive back.",
+   "room": "King room, garden view",
+   "has": [
+    "Pool",
+    "A small pitch and putt course",
+    "Hāna Ranch Restaurant across the street"
+   ],
+   "from": [
+    "waianapanapa-beach",
+    "slow-morning",
+    "kipahulu-day",
+    "hana-evening",
+    "hana-morning"
+   ],
+   "fees": [
+    {
+     "what": "parking, a night, posted",
+     "usd": 20
+    }
+   ],
+   "link": {
+    "label": "Resort questions",
+    "href": "https://www.hanamauiresort.com/our-resort/faqs/"
+   }
+  }
+ ],
+ "favorites": [
+  "turtles",
+  "whales",
+  "sunrise",
+  "goats"
+ ]
+}
