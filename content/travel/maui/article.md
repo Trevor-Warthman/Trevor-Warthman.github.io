@@ -44,7 +44,7 @@ The posted price for Haleakalā National Park is [$30 a car, cards only](https:/
 
 We [landed in Kahului](#landed) at 3:44 PM, had [the Jeep](#rental-car) we'd [reserved](#book-car) by 4:07, and went straight to [the beach right outside the airport](#kanaha-stop). In our first half hour on Maui we saw a colony of 85 feral cats, some roosters, a crab, a rainbow and a sea turtle resting on the sand.
 
-We also had [the best fish ever](#first-dinner), and ube ice cream. Then we checked in at the [Maui Coast Hotel](#hotel-kihei) in Kīhei, where we had [three nights booked](#book-kihei-hotel).
+Then we drove to [Pāʻia](#paia-stop) for dinner at the [Paia Fish Market](#first-dinner): mahi over Cajun rice and ono tacos. It was the best fish ever. We got [ube ice cream](#ube-ice-cream) at a shop across the street. After that we checked in at the [Maui Coast Hotel](#hotel-kihei) in Kīhei, where we had [three nights booked](#book-kihei-hotel).
 
 ## Day 2: Out on the boat {#day-2}
 
@@ -66,11 +66,11 @@ We had planned to go straight west to Kapalua and Kāʻanapali that afternoon. W
 
 The road goes through [Kahakuloa](#kahakuloa-village), a tiny village on the north coast. Parts of it between Waiheʻe and Honolua Bay are narrow, with steep drops, and the Maui visitors bureau [advises against driving it](https://media.gohawaii.com/maui/media-support/media-tips), especially in rain. You can also get to Honolua Bay, and everything after it, from the Lahaina side.
 
-We had [amazing banana bread](#banana-bread), walked a few trails and stopped at the [Nākālele Blowhole](#nakalele-stop). It isn't safe to stand close to it. That night we were back in [the hotel pool and the hot tub](#hotel-tubs).
+We walked a few trails and stopped at the [Nākālele Blowhole](#nakalele-stop), where we got [amazing banana bread](#banana-bread). The blowhole was alright, but the drive around was awesome. It isn't safe to stand close to the blowhole. That night we were back in [the hotel pool and the hot tub](#hotel-tubs).
 
-## Day 4: 102 turtles, then up to Kula {#day-4}
+## Day 4: A cove full of turtles, then up to Kula {#day-4}
 
-We went for [a run](#morning-run) in the morning and then found [102 turtles](#turtle-cove) in a cove by the park in Kīhei. A man we met there pointed some of them out. There were [snails](#snails) too. It's one of my favorite spots on the island.
+We went for [a run](#morning-run) in the morning and then found [a lot of turtles](#turtle-cove) in a cove by the park in Kīhei. A man we met there pointed some of them out. There were [snails](#snails) too. It's one of my favorite spots on the island.
 
 We spent the middle of the day in South Maui, at [Big Beach](#big-beach-stop), and then drove up the side of Haleakalā.
 

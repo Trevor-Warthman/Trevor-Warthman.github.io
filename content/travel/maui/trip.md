@@ -18,11 +18,16 @@ Columbus to Phoenix to Kahului, then a rental car.
   - A Wrangler 4x4 from Hertz, at the airport. We kept it the whole trip and drove 397 miles.
 
 ## First evening | route: first-evening
-Straight to the beach outside the airport, then food, then Kīhei.
+Straight to the beach outside the airport, then Pāʻia for dinner, then Kīhei.
 
 - The beach outside the airport | beach | @ kanaha ^kanaha-stop
   - 85 feral cats, some roosters, a crab, a rainbow and a sea turtle resting on the sand.
-- The best fish ever, and ube ice cream | dinner | dish: Fish and ube ice cream ^first-dinner
+- Pāʻia | town | @ Pāʻia ^paia-stop
+  - Fish for dinner, then ice cream across the street.
+- Dinner at Paia Fish Market | dinner | @ Paia Fish Market | dish: Mahi over Cajun rice and ono tacos ^first-dinner
+  - The best fish ever.
+- Ube ice cream | snack | @ Pāʻia | dish: Ube ice cream
+  - From a shop across the street from the fish market.
 - Checked in at Maui Coast Hotel | stay | @ Maui Coast Hotel ^hotel-kihei
   - Our first three nights.
 
@@ -78,21 +83,22 @@ The first plan was to head west to Kapalua and Kāʻanapali. We went north inste
 
 From ʻĪao Valley back to Kīhei the long way is about 65 miles, before any stops.
 
-- Banana bread | snack | dish: Banana bread
-  - Amazing.
 - Drove through Kahakuloa | drive | @ Kahakuloa ^kahakuloa-village
   - A tiny village on the north coast.
 - Nākālele Blowhole | view | @ nakalele ^nakalele-stop
+  - The blowhole was alright, but the drive around was awesome.
+- Banana bread | snack | @ nakalele | dish: Banana bread
+  - Amazing. We got it at the blowhole.
 - Hotel pool and hot tub | water | @ Maui Coast Hotel ^hotel-tubs
 
-# Day 4: 102 turtles, then up to Kula
+# Day 4: A cove full of turtles, then up to Kula
 Bed 9 PM, slept at Kula Lodge
 
 ## Last morning in Kīhei ^kihei-morning
-A run, and then a cove with 102 turtles.
+A run, and then a cove full of turtles.
 
 - Morning run | hike
-- 102 turtles in a cove | wildlife ^turtle-cove
+- A cove full of turtles | wildlife ^turtle-cove
   - By the park in Kīhei. A man we met pointed some of them out.
 - Snails in the turtle cove | wildlife ^snails
 
@@ -254,9 +260,11 @@ parts: road-to-hana, slow-morning, kipahulu-day, hana-evening, hana-morning, bac
 
 # Places
 
-## Kahului (20.9075, -156.4165) ^north-shore
+## Kahului and Pāʻia (20.9075, -156.4165) ^north-shore
 - Kahului Airport (20.8986, -156.4306) | maps: Kahului Airport ^airport
 - Kanahā Beach Park (20.9004, -156.44) | maps: Kanaha Beach Park Maui ^kanaha
+- Paia Fish Market (20.9159, -156.3813) | maps: Paia Fish Market, 100 Hana Hwy, Paia, Maui
+- Pāʻia (20.9161, -156.3811) | maps: Paia Maui
 
 ## ʻĪao Valley (20.8804, -156.5467) ^iao
 - ʻĪao Valley State Monument (20.8804, -156.5467) | maps: Iao Valley State Monument ^iao-valley
