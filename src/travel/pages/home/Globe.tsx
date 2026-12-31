@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SiteLink } from '../../../router'
 import large from './globe-4096.webp'
 import small from './globe-2048.webp'
@@ -24,6 +24,8 @@ vec3 o=texture2D(t,u).rgb*(.42+.58*clamp(-.35*p.x+.45*p.y+.82*z,0.,1.))*1.25+vec
  */
 export function Globe({ pins, on, onHover }: { pins: Pin[]; on: string; onHover: (id: string) => void }) {
   const box = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null)
+  /* a phone can take the drawing away while another app is open. It starts over when it's given back */
+  const [again, setAgain] = useState(0)
   const state = useRef({ c: [...still] as [number, number], goal: [...still] as [number, number], frame: 0, ready: false, draw: () => {} })
   /* trips close together, like Ohio and Virginia, are nudged apart just enough that each square can be seen and pressed */
   const place = () => {
@@ -45,7 +47,7 @@ export function Globe({ pins, on, onHover }: { pins: Pin[]; on: string; onHover:
       const wide = (el.lastElementChild as HTMLElement).offsetWidth || 110, left = half + x * half + Math.min(0, (window.innerWidth - size) / 2), room = Math.min(size, window.innerWidth)
       const sides: [string, number, number, number, number][] = [['', 18, 18 + wide, -24, 24], ['at-left', -18 - wide, -18, -24, 24], ['at-top', -wide / 2, wide / 2, -78, -32], ['at-under', -wide / 2, wide / 2, 32, 78]]
       for (const far of [30, 60, 90]) sides.push(['at-top', -wide / 2, wide / 2, -78 - far, -32 - far], ['at-under', -wide / 2, wide / 2, 32 + far, 78 + far], ['', 18 + far, 18 + far + wide, -24, 24], ['at-left', -18 - far - wide, -18 - far, -24, 24])
-      const free = sides.find(([, a, b, c, d]) => left + a > 4 && left + b < room - 4 && !others.some(([dx, dy]) => dx > a - 10 && dx < b + 10 && dy > c - 6 && dy < d + 6)) ?? sides[left > room * .6 ? 1 : 0]
+      const free = sides.find(([, a, b, c, d]) => left + a > 4 && left + b < room - 4 && !others.some(([dx, dy]) => dx > a - 10 && dx < b + 10 && dy > c - 6 && dy < d + 6)) ?? sides.find(([, a, b]) => left + a > 4 && left + b < room - 4) ?? sides[left > room * .6 ? 1 : 0]
       for (const [side] of sides) if (side) el.classList.toggle(side, side === free[0])
       el.style.setProperty('--off', `${free[0] === 'at-top' ? -32 - free[4] : free[0] === 'at-under' ? free[3] - 32 : free[0] ? -18 - free[2] : free[1] - 18}px`)
     }
@@ -87,9 +89,10 @@ export function Globe({ pins, on, onHover }: { pins: Pin[]; on: string; onHover:
     const size = () => { const n = Math.min(2000, Math.round(el.clientWidth * Math.min(2, window.devicePixelRatio || 1))); if (n && n !== el.width) { el.width = el.height = n; s.draw() } }
     const watch = new ResizeObserver(size); watch.observe(el); size()
     const lost = (event: Event) => { event.preventDefault(); s.ready = false; delete el.dataset.ready; s.c = [...still]; place() }
-    el.addEventListener('webglcontextlost', lost)
-    return () => { s.ready = false; cancelAnimationFrame(s.frame); watch.disconnect(); el.removeEventListener('webglcontextlost', lost) }
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+    const found = () => setAgain((n) => n + 1)
+    el.addEventListener('webglcontextlost', lost); el.addEventListener('webglcontextrestored', found)
+    return () => { s.ready = false; cancelAnimationFrame(s.frame); watch.disconnect(); el.removeEventListener('webglcontextlost', lost); el.removeEventListener('webglcontextrestored', found) }
+  }, [again]) // eslint-disable-line react-hooks/exhaustive-deps
   /* turn to the trip that's lit, keeping it a little left of the middle so its name has room */
   useEffect(() => {
     const pin = pins.find((x) => x.id === on)

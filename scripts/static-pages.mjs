@@ -56,7 +56,7 @@ for (const [route, canonical] of [...Object.keys(pages).map((route) => [route, r
     image ? `<meta property="og:image" content="${origin}${image}">` : '',
     wide ? '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">' : '',
   ].join('\n    ')
-  const html = template.replace(/<title>[^<]*<\/title>/, `<title>${escapeHTML(title)}</title>\n    ${metadata}`)
+  const html = template.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHTML(title)}</title>\n    ${metadata}`)
     .replace(/(<meta name="description" content=")[^"]*(")/, (_match, start, end) => `${start}${escapeHTML(description)}${end}`)
     .replace('<div id="root"></div>', () => `<div id="root"><main id="main" class="page-header"><h1>${escapeHTML(name)}</h1><p>${escapeHTML(description)}</p><nav aria-label="Site navigation"><a href="/">Home</a> · <a href="/projects/">Projects</a> · <a href="/recipes/">Recipes</a> · <a href="/travel/">Travel</a></nav>${tripText(canonical)}</main></div>`)
   if (route === '/404') await writeFile('dist/404.html', html)

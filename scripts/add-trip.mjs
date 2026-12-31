@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { basename, dirname, extname, join, resolve } from 'node:path'
 import { addArticle, withoutPrivate } from '../src/travel/article.ts'
 import { addPlan, publicPlan } from '../src/travel/bookings.ts'
+import { publicDetails } from '../src/travel/details.ts'
 import { readNote, slug, writeNote } from '../src/travel/note.ts'
 import { check, counted, publicTrip, rows } from '../src/travel/trip-model.ts'
 import { cleanJpeg, smaller, turned } from './photo.mjs'
@@ -82,6 +83,9 @@ if (article) {
   const ids = new Set([...(plan ? publicPlan(plan).bookings.map((booking) => booking.id) : []), ...rows(open).flatMap((row) => [row.id, row.stop]), ...open.days.flatMap((day) => [`day-${day.n}`, ...day.segments.map((part) => part.id)]), ...open.pages.map((page) => page.id), ...[...article.matchAll(/\{#([\w-]+)\}/g)].map((m) => m[1])])
   writeFileSync(join(out, 'article.md'), article.replace(/\[([^\]]+)\]\(#([\w-]+)\)/g, (all, words, to) => (ids.has(to) ? all : words)))
 }
+const detailsFile = join(folder, 'stops.json')
+rmSync(join(out, 'stops.json'), { force: true })
+if (existsSync(detailsFile)) writeFileSync(join(out, 'stops.json'), JSON.stringify(publicDetails(JSON.parse(readFileSync(detailsFile, 'utf8')), new Set(rows(open).map((row) => row.id)))) + '\n')
 rmSync(join(out, 'bookings.json'), { force: true })
 if (plan) writeFileSync(join(out, 'bookings.json'), JSON.stringify(publicPlan(plan), null, 1) + '\n')
 rmSync(join(out, 'routes.json'), { force: true })

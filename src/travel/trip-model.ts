@@ -95,6 +95,11 @@ export type Booking = { id: Id; name: string; /** ids of things or parts of a da
 export type Paid = { usd: number; for?: string; about?: boolean }
 /** A price an official page listed, never what we paid */
 export type Price = { what: string; usd: number }
+/** A walk: numbers from the page in `source`, and its real line on the ground. `part` when we did some of it: the line is the trail, not how far we got */
+export type Trail = { name?: string; miles?: number; climbFeet?: number; minutes?: number; timeText?: string; shape?: string; level?: string; part?: boolean; source?: Link; lines?: LngLat[][] }
+type Had = { what: string; note?: string; usd?: number }
+/** What a stop's own page shows beyond its line in the note. Every part is optional and shows only when it's there */
+export type StopInfo = { did?: string; trail?: Trail; ate?: Had[]; bought?: Had[]; paid?: Paid; posted?: (Price & { for?: string })[]; know?: { label: string; text: string }[]; address?: string; /** search words for a maps link */ maps?: string; links?: Link[]; noDrive?: boolean }
 /** More on one stay. `id` is the check in it belongs to */
 export type StayInfo = { id: Id; checkIn?: string; checkOut?: string; line?: string; note?: string; room?: string; has: string[]; /** things or parts of a day done from here */ from: Id[]; fees: Price[]; link?: Link }
 
@@ -113,6 +118,10 @@ export type Trip = {
   planning?: { id: Id; title: string; story: string }
   bookings?: Booking[]
   stays?: StayInfo[]
+  /** more on single things, by thing id. From stops.json */
+  details?: Record<Id, StopInfo>
+  /** the day the facts in there were read, "2026-12-31" */
+  detailsOn?: string
   /** the best things in no order, for as long as there's no real ranking */
   favorites?: Id[]
   /** the day the listed prices were read, "2026-12-30" */
@@ -171,7 +180,7 @@ export function publicTrip(t: Trip): Trip {
   const bookings = t.bookings?.map(b => ({ ...b, items: only(b.items) })).filter(b => b.items.length)
   const ids = new Set([...here, ...pages.map(p => p.id), t.closing?.id ?? "", t.planning?.id ?? "", ...(bookings ?? []).map(b => b.id), ...days.flatMap(d => ["day-" + d.n, ...d.segments.flatMap(s => s.things.map(x => x.stop ?? ""))])])
   const said = (text: string) => text.replace(/\[([^\]]+)\]\(#([\w-]+)\)/g, (all, words, to) => ids.has(to) ? all : words)
-  const plan = { ...(bookings ? { bookings } : {}), ...(t.stays ? { stays: t.stays.filter(s => here.has(s.id)).map(s => ({ ...s, from: only(s.from) })) } : {}), ...(t.favorites ? { favorites: only(t.favorites) } : {}), ...(t.planning ? { planning: { ...t.planning, story: said(t.planning.story) } } : {}) }
+  const plan = { ...(bookings ? { bookings } : {}), ...(t.stays ? { stays: t.stays.filter(s => here.has(s.id)).map(s => ({ ...s, from: only(s.from) })) } : {}), ...(t.details ? { details: Object.fromEntries(Object.entries(t.details).filter(([id]) => here.has(id))) } : {}), ...(t.favorites ? { favorites: only(t.favorites) } : {}), ...(t.planning ? { planning: { ...t.planning, story: said(t.planning.story) } } : {}) }
   return { ...rest, ...plan, ...(t.opening ? { opening: said(t.opening) } : {}), ...(t.closing ? { closing: { ...t.closing, story: said(t.closing.story) } } : {}), loose: [], pages, days: days.map(d => d.story ? { ...d, story: said(d.story) } : d) }
 }
 export function rows(t: Trip): Row[] {
@@ -201,15 +210,17 @@ export function check(t: Trip): string[] {
   const bad: string[] = [], seen = new Set<string>(), rank = new Map<number, string>(), stop = new Set(t.stops.map(s => s.id)), area = new Set(t.areas.map(a => a.id)), seg = new Set<string>()
   const id = (x: string, what: string) => { if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(x)) bad.push(`${what} id "${x}" needs lowercase words and dashes`); if (seen.has(x)) bad.push(`id "${x}" is used twice`); seen.add(x) }
   const time = (x: Time | undefined, w: string) => { if (x && !/^[0-2]\d:[0-5]\d$/.test(x)) bad.push(`${w}: time "${x}" should look like 07:30`) }
-  t.stops.forEach(s => { if (!area.has(s.area)) bad.push(`stop "${s.id}" is in an unknown area "${s.area}"`); if (s.at[0] > 0 && s.at[1] < 0) bad.push(`stop "${s.id}" may have its numbers swapped`) })
+  const order = (x: { start?: Time; end?: Time }, w: string) => { if (x.start && x.end && x.end < x.start) bad.push(`${w} ends before it starts`) }
+  t.stops.forEach(s => { if (!area.has(s.area)) bad.push(`stop "${s.id}" is in an unknown area "${s.area}"`); if (Math.abs(s.at[1]) > 90 || Math.abs(s.at[0]) > 180) bad.push(`stop "${s.id}" may have its numbers swapped`) })
   const thing = (x: Thing) => {
-    id(x.id, "thing"); time(x.start, x.id); time(x.end, x.id)
+    id(x.id, "thing"); time(x.start, x.id); time(x.end, x.id); order(x, `"${x.id}"`)
+    if (["food", "activities", "ranked", "stays", "copy"].includes(x.id)) bad.push(`thing "${x.id}" has the name of one of the trip's own pages. Give it another, like ^our-${x.id}`)
     if (x.stop && !stop.has(x.stop)) bad.push(`thing "${x.id}" is at an unknown stop "${x.stop}"`)
     if (x.kind === "meal" && !x.meal) bad.push(`meal "${x.id}" needs ${mealWords.join(", ")}`)
     if (x.kind === "activity" && !x.activity) bad.push(`activity "${x.id}" needs a type`)
     if (x.rank) { const o = rank.get(x.rank); if (o) bad.push(`"${x.id}" and "${o}" are both number ${x.rank}`); rank.set(x.rank, x.id) }
   }
-  t.days.forEach(d => { time(d.wake, "day " + d.n); time(d.bed, "day " + d.n); if (d.sleep && !stop.has(d.sleep)) bad.push(`day ${d.n} sleeps at an unknown stop`); d.segments.forEach(s => { id(s.id, "segment"); seg.add(s.id); time(s.start, s.id); time(s.end, s.id); if (s.route && !t.routes[s.route]) bad.push(`segment "${s.id}" has an unknown route`); s.things.forEach(thing) }) })
+  t.days.forEach(d => { time(d.wake, "day " + d.n); time(d.bed, "day " + d.n); if (d.sleep && !stop.has(d.sleep)) bad.push(`day ${d.n} sleeps at an unknown stop`); d.segments.forEach(s => { id(s.id, "segment"); seg.add(s.id); time(s.start, s.id); time(s.end, s.id); order(s, `"${s.id}"`); if (s.route && !t.routes[s.route]) bad.push(`segment "${s.id}" has an unknown route`); s.things.forEach(thing) }) })
   t.loose.forEach(thing)
   t.pages.forEach(p => { id(p.id, "page"); p.segments.forEach(s => { if (!seg.has(s)) bad.push(`page "${p.id}" points at an unknown segment "${s}"`) }) })
   if (t.closing) id(t.closing.id, "closing")
@@ -220,5 +231,7 @@ export function check(t: Trip): string[] {
   t.stays?.forEach(s => need([s.id, ...s.from], `stay "${s.id}"`)); need(t.favorites, "favorites")
   const all = new Set([...seen, ...stop, ...t.days.map(d => "day-" + d.n)])
   paragraphs(t).forEach(p => bits(p).forEach(b => { if (b.id && !all.has(b.id)) bad.push(`"${b.text}" links to "#${b.id}", which isn't in the trip`) }))
+  // a link that didn't read as one would show its brackets on the page
+  paragraphs(t).forEach(p => bits(p).forEach(b => { if (/\]\(|\*\*/.test(b.text)) bad.push(`"${b.text.slice(0, 60)}" has a link or bold text that doesn't close, or one inside the other`) }))
   return bad
 }

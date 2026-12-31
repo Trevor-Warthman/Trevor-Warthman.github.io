@@ -8,6 +8,7 @@ import { base, dayCount, find, gather, kinds, monthYear, subWord, type Kind, typ
 import { Home } from './home'
 import { hasPhotos } from './routes'
 import './travel.css'
+import './phone.css'
 
 const Pic = ({ photo, sizes }: { photo: Photo; sizes?: string }) => <img src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} loading="lazy" sizes={sizes} />
 const span = (trip: Trip) => `${monthYear(trip.start)}, ${dayCount(trip)} days`
@@ -101,7 +102,7 @@ function Areas({ travel, trip, more }: { travel: Travel; trip: string; more: Thi
   return (
     <ul className="tv-places">
       {areas.map((place) => <li key={place.id}><h3>{place.name}</h3>{place.name === place.region ? null : <p>{place.region}</p>}<ul>{place.things.map((thing) => <li key={thing.id}><SiteLink href={thing.href}>{thing.name}</SiteLink></li>)}</ul></li>)}
-      {walks.filter((thing) => !areas.some((place) => place.things.some((x) => thing.href === `${base}/${place.trip}#${x.id}`))).map((thing) => <li key={thing.id}><h3>{thing.name}</h3><p>{thing.region}</p></li>)}
+      {walks.filter((thing) => !areas.some((place) => place.things.some((x) => thing.href === `${base}/${place.trip}/${x.id}`))).map((thing) => <li key={thing.id}><h3>{thing.name}</h3><p>{thing.region}</p></li>)}
     </ul>
   )
 }
@@ -183,8 +184,10 @@ function page(travel: Travel, path: string): { title: string; node: ReactNode } 
 }
 
 /** Every travel page that isn't inside one trip. `path` is what follows /travel, with no slash at the end. */
-export function TravelPages({ trips, path }: { trips: TripFile[]; drafts?: boolean; path: string; hash?: string }) {
+export function TravelPages({ trips, path, hash = '' }: { trips: TripFile[]; drafts?: boolean; path: string; hash?: string }) {
   const travel = useTravel(trips)
+  /* on a slow line this page arrives after the router looked for the spot, so /travel/outdoors#beaches looks again here */
+  useEffect(() => { if (/^#[\w-]+$/.test(hash)) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' }) }, [path, hash])
   if (!path) return <Home travel={travel} />
   const found = page(travel, path)
   return <div className="tv"><Menu travel={travel} here={path} />{found?.node ?? <div className="tv-page"><h1 tabIndex={-1}>Nothing here yet</h1></div>}</div>

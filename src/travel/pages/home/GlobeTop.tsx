@@ -9,7 +9,7 @@ export function GlobeTop({ travel }: HomeProps) {
   const next = () => { const i = travel.trips.findIndex((trip) => trip.id === on); setOn(travel.trips[(i + 1) % travel.trips.length].id) }
   return (
     <section className="hx-top">
-      <div className="hx-say"><h1 tabIndex={-1}>Our travels</h1><p>Every gold square is a trip. {window.matchMedia('(hover: hover)').matches ? 'Click' : 'Tap'} one to open it.</p>{pins.length > 1 ? /* half the trips sit on the far side, where nobody would find them */ <button type="button" onClick={next}>Turn to the next trip<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4.5h-4.5" /></svg></button> : null}</div>
+      <div className="hx-say"><h1 tabIndex={-1}>Our travels</h1><p>Every gold square is a trip. {window.matchMedia('(hover: hover)').matches ? 'Click one to open it.' : 'Tap one, then its name, to open it.'}</p>{pins.length > 1 ? /* half the trips sit on the far side, where nobody would find them */ <button type="button" onClick={next}>Turn to the next trip<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4.5h-4.5" /></svg></button> : null}</div>
       <Globe pins={pins} on={on} onHover={setOn} />
       <Find />
     </section>

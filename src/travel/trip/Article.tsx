@@ -17,6 +17,8 @@ function Words({ text, day, money }: { text: string; day?: Day; /** prices stand
     if (to || trip.closing?.id === b.id || trip.planning?.id === b.id) return <SiteLink key={i} href={href("", b.id)} onClick={() => reveal(b.id!)}>{b.text}</SiteLink>
     const s = trip.days.flatMap(d => d.segments).find(s => s.id === b.id), own = s ? rows.filter(r => r.segment.id === s.id) : [], r = s ? own[0] : rowFor(rows, b.id, day?.n, seen)
     if (!s && !r) return b.text
+    // a stop has its own page. A part of a day shows on the map
+    if (r && !s) { const here = day && r.day.n === day.n && told.things.has(r.id) && !seen.has(r.id); seen.add(r.id); return <SiteLink key={i} id={here ? r.id : undefined} className="mt-w" style={{ ["--c" as string]: dayColor(r.day.n) }} href={href(r.id)}>{money ? <b>{b.text}</b> : b.text}</SiteLink> }
     const id = s?.id ?? r!.id, at = s ? own.some(x => x.at) : !!r!.at, on = s ? pick.kind === "group" && pick.id === s.id : at && pick.kind === "stop" && pick.id === r!.stop
     const here = r && !s && day && r.day.n === day.n && told.things.has(r.id) && !seen.has(r.id)
     if (r && !s) seen.add(r.id)
@@ -29,7 +31,7 @@ const Para = ({ text, day, anchor, at }: { text: string; day?: Day; anchor?: str
   : text.startsWith("### ") ? <h3 id={anchor}>{text.slice(4)}</h3> : <p className="mt-p" id={anchor} data-at={at}><Words text={text} day={day} /></p>
 
 /** Photos side by side at one height, two or three to a row. Words someone wrote for one sit under it; a stop's own name was just read above. */
-function Shots({ photos, plain }: { photos: Photo[]; plain?: string[] }) {
+export function Shots({ photos, plain }: { photos: Photo[]; plain?: string[] }) {
   if (!photos.length) return null
   const per = photos.length === 1 ? 1 : photos.length === 2 || photos.length === 4 ? 2 : 3, rows = Array.from({ length: Math.ceil(photos.length / per) }, (_, i) => photos.slice(i * per, i * per + per))
   return <div className="mt-shots">{rows.map(l => <div key={l[0].src}>{l.map(p => { const r = p.w / p.h || 1.5; return <figure key={p.src} style={{ flex: `${r} 1 0`, ...(l.length === 1 && r < 1 ? { maxWidth: `min(100%, ${Math.round(74 * r)}vh)` } : {}) }}>
@@ -53,7 +55,7 @@ export function ToPlanning() {
 function Booked({ text }: { text: string }) {
   const { trip, rows, href } = useTrip(), [first] = bits(text), own = first?.id ? trip.bookings?.find(b => b.items.includes(first.id!)) : undefined
   if (!own || !first.id) return <li><p><Words text={text} money /></p></li>
-  const r = rows.find(x => x.id === first.id), stay = r?.kind === "stay", at = text.slice(text.indexOf(")") + 1).replace(/^:\s*/, "").replace(/(?<=\.)\s+\[day \d+\]\(#day-\d+\)(?:(?:, | and | to )\[day \d+\]\(#day-\d+\))*\.\s*$/i, "")
+  const r = rows.find(x => x.id === first.id), stay = r?.kind === "stay", at = text.slice(text.indexOf(")") + 1).replace(/^:\s*/, "").replace(/(\.)\s+\[day \d+\]\(#day-\d+\)(?:(?:, | and | to )\[day \d+\]\(#day-\d+\))*\.\s*$/i, "$1") /* no (?<=): iPhones before iOS 16.4 refuse the whole page over it */
   return <li id={own.id}><h4><SiteLink href={href(stay ? "stays" : "", first.id)} onClick={() => { if (!stay) reveal(first.id!) }}>{first.text}</SiteLink><Days days={own.days} /></h4><p><Words text={at} money /></p></li>
 }
 /** The best things, and which of them were booked. Real ranks show their numbers here by themselves. */
@@ -98,5 +100,5 @@ function Part({ s, d }: { s: Segment; d: Day }) {
   const { rows, told, pick, setPick } = useTrip(), L = rows.filter(r => r.segment.id === s.id && r.known !== "slot"), on = pick.kind === "group" && pick.id === s.id
   return <div id={told.parts.has(s.id) ? undefined : s.id} data-seg={s.id}><h3><i style={{ background: dayColor(d.n) }} /><span>{s.name}</span><small>{span(s.start, s.end)}</small><Sure k={s.known} than={dayKnown(d)} />{L.filter(r => r.at).length > 1 && <button type="button" className="mt-find" aria-pressed={on} aria-label={s.name + ", show on the map"} title="All of it on the map" onClick={() => setPick(on ? { kind: "all" } : { kind: "group", id: s.id })}><Icon n="pin" /></button>}</h3>
     <ul>{L.map(r => { const t = [r.start && r.start !== s.start && clock(r.start), r.dish && !r.name.toLowerCase().includes(r.dish.toLowerCase()) && r.dish, r.price].filter(Boolean).join(", ")
-      return <li key={r.id} id={told.things.has(r.id) ? undefined : r.id}><ToLine id={r.id} name={r.name}>{r.name}</ToLine><Rank r={r} />{t && <small>{t}</small>}<ToBooking r={r} /><Sure k={r.known} than={s.known} /></li> })}</ul></div>
+      return <li key={r.id} id={told.things.has(r.id) ? undefined : r.id}><ToThing r={r}>{r.name}</ToThing><Rank r={r} />{t && <small>{t}</small>}<ToBooking r={r} /><Sure k={r.known} than={s.known} /></li> })}</ul></div>
 }

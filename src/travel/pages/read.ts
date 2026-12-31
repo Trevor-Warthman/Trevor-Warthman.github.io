@@ -60,7 +60,7 @@ export function readTrip(trip: TripFile): Trip {
     const kind = kindOf(sub)
     const place = [row.at && row.name.includes(row.at.name) ? undefined : row.at?.name, apart(row.area?.name)[0]].filter((x, i, a) => x && !(i && a[0]?.includes(x)))
     return [{
-      id: `${trip.id}/${row.id}`, name: sub === 'stay' ? row.at?.name ?? row.name : row.name, kind, sub: home(sub), place: place.join(', ') || `Day ${row.day.n}`, trip: trip.id, tripName: trip.place.split(',')[0], href: `${href}${sub === 'stay' ? '/stays' : ''}#${row.id}`,
+      id: `${trip.id}/${row.id}`, name: sub === 'stay' ? row.at?.name ?? row.name : row.name, kind, sub: home(sub), place: place.join(', ') || `Day ${row.day.n}`, trip: trip.id, tripName: trip.place.split(',')[0], href: `${href}/${row.id}`,
       region: !row.area ? (named ? trip.title : `${trip.place.split(',')[0]} trip`) : state(row.area.name), sure: unsure[row.known],
       line: row.line, rank: row.rank, photo: row.photos?.[0], price: row.price,
       words: [row.dish, row.meal, row.kind === 'stay' && 'hotel stay slept', row.segment.name, row.area?.name, trip.title, trip.place, row.line].filter(Boolean).join(' '),
@@ -73,7 +73,7 @@ export function readTrip(trip: TripFile): Trip {
   const town = trip.place.split(',')[0]
   const places = trip.areas.flatMap((area): Place[] => {
     const here = all.filter((row) => row.area?.id === area.id && row.kind !== 'travel').sort((a, b) => (a.rank ?? 1e6 + a.n) - (b.rank ?? 1e6 + b.n))
-    return here.length ? [{ id: `${trip.id}/${area.id}`, name: apart(area.name)[0], trip: trip.id, tripName: town, region: state(area.name), href: `${href}#${here[0].id}`, things: here.map((row) => ({ id: row.id, name: row.name, href: `${href}#${row.id}`, rank: row.rank })) }] : []
+    return here.length ? [{ id: `${trip.id}/${area.id}`, name: apart(area.name)[0], trip: trip.id, tripName: town, region: state(area.name), href: `${href}/${here[0].id}`, things: here.map((row) => ({ id: row.id, name: row.name, href: `${href}/${row.id}`, rank: row.rank })) }] : []
   }).sort((a, b) => (a.things[0].rank ?? 1e6) - (b.things[0].rank ?? 1e6))
   const parts = [
     ...trip.pages.map((page) => ({ id: page.id, name: page.title, under: `${town}, its own page`, href: `${href}/${page.id}`, words: `${page.line} ${page.tips.filter((tip) => tip.known !== 'slot').map((tip) => `${tip.t} ${tip.d}`).join(' ')}` })),
@@ -115,7 +115,7 @@ const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 export const monthYear = (iso: string) => `${months[+iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}`
 export const dayCount = (trip: Trip) => Math.round((Date.parse(trip.end) - Date.parse(trip.start)) / 86400000) + 1
 
-const plain = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036fʻʼ’']/g, '').toLowerCase()
+const plain = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036fʻʼ‘’'`]/g, '').toLowerCase()
 function distance(a: string, b: string) {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i)
   for (let i = 1; i <= a.length; i++) {

@@ -7,7 +7,7 @@ const activities: readonly string[] = activityWords
 const knownWord: Record<string, Known> = { booked: 'booked', noted: 'noted', planned: 'planned', maybe: 'lead', gap: 'slot' }
 const wordFor: Partial<Record<Known, string>> = { booked: 'booked', noted: 'noted', planned: 'planned', lead: 'maybe', slot: 'gap' }
 
-export const slug = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f'’‘ʻ`]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+export const slug = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f'’‘ʻʼ`]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 // ---- times ----
 const T = String.raw`\d{1,2}(?::\d{2})?\s*(?:[ap]\.?m\.?)?`
@@ -25,7 +25,13 @@ const isTime = (text: string) => /:|[ap]\.?m/i.test(text)
 /** "8 AM to 1 PM Boat" gives the two times and "Boat". A bare number like "4 harbors" is not a time. */
 function leadTime(text: string): { start?: string; end?: string; rest: string } {
   const range = new RegExp(`^(${T})\\s*(?:-|–|to)\\s*(${T})(?:\\s+|$)(.*)$`, 'i').exec(text)
-  if (range && isTime(range[2])) return { start: readTime(range[1], /([ap])\.?m/i.exec(range[2])?.[1]), end: readTime(range[2]), rest: range[3] }
+  if (range && isTime(range[2])) {
+    const end = readTime(range[2]), half = /([ap])\.?m/i.exec(range[2])?.[1]
+    let start = readTime(range[1], half)
+    // "11 to 1 PM" starts in the morning
+    if (start && end && start > end && !/[ap]\.?m/i.test(range[1])) start = readTime(range[1], /p/i.test(half ?? '') ? 'a' : 'p')
+    return { start, end, rest: range[3] }
+  }
   const until = new RegExp(`^until\\s+(${T})(?:\\s+|$)(.*)$`, 'i').exec(text)
   if (until && isTime(until[1])) return { end: readTime(until[1]), rest: until[2] }
   const single = new RegExp(`^(${T})(?:\\s+|$)(.*)$`, 'i').exec(text)
@@ -65,6 +71,17 @@ const plusDays = (date: string, days: number) => new Date(Date.parse(`${date}T00
 
 /** Lines that stand alone, so nobody has to remember a blank line around them. */
 const solo = /^\s*(?:parts:|\?\s|!\[|(?:up|wake|woke(?: up)?|bed|date)\s+(?:at\s+)?\d|slept at\s)/i
+
+const late = (time: string) => `${Number(time.slice(0, 2)) + 24}${time.slice(2)}`
+/** "10 PM to 1 AM" ends the next day, and so does 12:30 AM in a part that began in the evening. Such a time keeps counting past 24. */
+function pastMidnight(part: Segment) {
+  const first = part.start ?? part.things.find((thing) => thing.start)?.start
+  const evening = !!first && first >= '17:00'
+  for (const x of [part, ...part.things]) {
+    if (evening && x.start && x.start < '06:00') x.start = late(x.start)
+    if (x.end && x.end < '12:00' && ((x.start && x.end < x.start) || (evening && x.end < '06:00'))) x.end = late(x.end)
+  }
+}
 
 type Block = { line: number; text: string; children: string[] }
 /** Bullets with what's indented under them, and loose paragraphs, in order. */
@@ -256,6 +273,7 @@ export function readNote(source: string, fallbackId = '', routes: Record<string,
         if (photos) problems.push(`Line ${part.line}: put the photos under one of the things in "${segment.name}"`)
         Object.assign(segment, said)
         segment.things = all.filter((b) => b.bullet).map((block) => readThing(block, n))
+        pastMidnight(segment)
         day.segments.push(segment)
       }
       trip.days.push(day)

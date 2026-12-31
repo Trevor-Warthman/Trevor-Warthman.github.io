@@ -1,4 +1,4 @@
-import { lazy, ReactNode, Suspense, useEffect, useState } from 'react'
+import { Component, lazy, ReactNode, Suspense, useEffect, useState } from 'react'
 import { travelPages } from 'virtual:travel-pages'
 import { earlierProjects, projects } from './projects'
 import { SiteGraph } from './SiteGraph'
@@ -6,7 +6,29 @@ import { LocationState, SiteLink, useLocation } from './router'
 import { HealthDashboard } from './health/HealthDashboard'
 
 // Its own download, so the rest of the site doesn't carry the trips and maps.
-const TravelSection = lazy(() => import('./travel/TravelSection'))
+const TravelSection = lazy(() => import('./travel/TravelSection').catch(() => new Promise((resolve) => setTimeout(resolve, 1500)).then(() => import('./travel/TravelSection'))))
+
+/** Without this, a part that can't load (no signal, or a new version went up since) leaves a blank page. */
+class Caught extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  again = () => window.location.reload()
+  componentDidCatch() {
+    window.addEventListener('online', this.again)
+    // Once by itself: a new version of the site has new file names, and a fresh page knows them.
+    try {
+      const last = Number(window.sessionStorage.getItem('tw.reloaded') ?? 0)
+      if (navigator.onLine === false || Date.now() - last < 60000) return
+      window.sessionStorage.setItem('tw.reloaded', String(Date.now()))
+      this.again()
+    } catch { /* the button is still there */ }
+  }
+  componentWillUnmount() { window.removeEventListener('online', this.again) }
+  render() {
+    if (!this.state.failed) return this.props.children
+    return <div className="travel-missing"><section className="not-found"><h1>This page didn’t load</h1><p>Check your connection, then try again.</p><div className="button-row"><button type="button" className="button button--solid" onClick={this.again}>Try again</button><a className="button" href="/">Return home</a></div></section></div>
+  }
+}
 
 const Arrow = () => <span aria-hidden="true">↗</span>
 
@@ -125,9 +147,9 @@ function TravelLayout({ pathname, hash, how }: LocationState) {
     <div className="internal-layout">
       <SiteHeader />
       <main id="main" className="page-content travel">
-        <Suspense fallback={<div className="travel-loading" role="status">Loading…</div>}>
+        <Caught><Suspense fallback={<div className="travel-loading" role="status">Loading…</div>}>
           <TravelSection pathname={pathname} hash={how === 'back' ? '' : hash} notFound={<div className="travel-missing"><NotFoundPage travel /></div>} />
-        </Suspense>
+        </Suspense></Caught>
       </main>
       <section className="map-credit" aria-label="Map credits">Maps drawn from <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noreferrer">Terrain Tiles</a> by Mapzen, with data from the U.S. Geological Survey and NOAA. Places and roads © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a> and <a href="https://overturemaps.org" target="_blank" rel="noreferrer">Overture Maps Foundation</a>.</section>
       <SiteFooter homeLink />

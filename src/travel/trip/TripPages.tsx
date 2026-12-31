@@ -5,6 +5,10 @@ import { DayNo, Icon, Miss, TripCtx, dayColor, inPick, lineId, reveal, toldIn, u
 import { Article, Closing, Opening, Planning, ToPlanning } from "./Article"
 import { Activities, Food, Ranked, Stays } from "./Lists"
 import { SegmentBlock, Story } from "./Story"
+import { SpotMap } from "./SpotMap"
+import { spotFor } from "./spots"
+import { StopPage, StopTop } from "./Stop"
+import { hasPage } from "./stops"
 import { Timeline } from "./Timeline"
 import { TripMap } from "./TripMap"
 import { pictureFor } from "./maps"
@@ -55,12 +59,13 @@ export function TripPages({ trip, drafts: draft = false, base, path, hash = "" }
     let id = 0; const f = () => { cancelAnimationFrame(id); id = requestAnimationFrame(() => { const y = innerHeight * (innerWidth < 900 ? .6 : .42); let s = ""; document.querySelectorAll<HTMLElement>("[data-seg], [data-at]").forEach(e => { const r = e.getBoundingClientRect(); if (r.top < y && r.height) s = e.dataset.seg ?? "," + e.dataset.at }); const l = s ? rows.filter(r => r.at && (r.segment.id === s || s.split(",").includes(r.id))).map(r => r.id) : [], first = document.querySelector("[data-seg], [data-at]"), above = !first || first.getBoundingClientRect().top > y; setFocus(o => above || s === "," ? (o.length ? [] : o) : !l.length || o.join() === l.join() ? o : l) }) }
     f(); addEventListener("scroll", f, { passive: true }); return () => { cancelAnimationFrame(id); removeEventListener("scroll", f) }
   }, [rows, page])
-  const list = page === "food" ? meals(rows) : page === "activities" ? activities(rows) : page === "ranked" ? counted(rows) : page === "stays" ? rows.filter(r => r.kind === "stay") : sub ? rows.filter(r => sub.segments.includes(r.segment.id)) : rows
+  const stop = page ? rows.find(r => r.id === page && hasPage(r)) : undefined, close = stop && spotFor(trip, stop)
+  const list = stop ? [stop] : page === "food" ? meals(rows) : page === "activities" ? activities(rows) : page === "ranked" ? counted(rows) : page === "stays" ? rows.filter(r => r.kind === "stay") : sub ? rows.filter(r => sub.segments.includes(r.segment.id)) : rows
   const spots = list.some(r => r.at)
   return <TripCtx.Provider value={{ told, trip, rows, total: Math.max(counted(rows).length, ...rows.map(r => r.rank ?? 0)), draft, href: link, pick, setPick, open, setOpen, onLine, here: page }}>
-    <div className={"mt" + (spots ? "" : " solo")} data-page={page || "trip"}><div className="mt-l"><Top title={meta.title} line={trip.opening && !page ? "" : meta.line} />
-      {page === "food" ? <Food /> : page === "activities" ? <Activities /> : page === "ranked" ? <Ranked /> : page === "stays" ? <Stays /> : sub ? <Sub p={sub} /> : trip.opening ? <><Timeline /><Planning /><Article /><Closing /></> : <><Timeline /><Story /></>}<More /></div>
-      {spots && <aside className="mt-r"><TripMap key={page} routes={!page || !!sub} pic={map} list={list} by={page === "ranked" ? "rank" : "day"} focus={focus}>{!page || sub ? <DayKey list={list.length} now={focus[0]} /> : null}</TripMap></aside>}</div></TripCtx.Provider>
+    <div className={"mt" + (spots ? "" : " solo") + (stop ? " one" : "")} data-page={stop ? "stop" : page || "trip"}><div className="mt-l">{stop ? <StopTop r={stop} /> : <Top title={meta.title} line={trip.opening && !page ? "" : meta.line} />}
+      {stop ? <StopPage key={page} r={stop} mapped={!!close} /> : page === "food" ? <Food /> : page === "activities" ? <Activities /> : page === "ranked" ? <Ranked /> : page === "stays" ? <Stays /> : sub ? <Sub p={sub} /> : trip.opening ? <><Timeline /><Planning /><Article /><Closing /></> : <><Timeline /><Story /></>}<More /></div>
+      {spots && <aside className="mt-r">{stop && close ? <SpotMap key={page} r={stop} spot={close} /> : <TripMap key={page} routes={!page || !!sub} pic={map} list={list} by={page === "ranked" ? "rank" : "day"} focus={focus}>{!page || sub ? <DayKey list={list.length} now={focus[0]} /> : null}</TripMap>}</aside>}</div></TripCtx.Provider>
 }
 function Top({ title, line }: { title: string; line: string }) {
   const { trip, rows, draft, href, here } = useTrip(), plans = counted(rows).filter(r => r.known === "planned").length, a = when(trip.start), b = when(trip.end), n = counted(rows).length, places = new Set(rows.filter(r => r.kind !== "travel" && r.known !== "lead").map(r => r.stop).filter(Boolean)).size, m = counted(meals(rows)).length, one = ranked(rows)[0]

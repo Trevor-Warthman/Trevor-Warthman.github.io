@@ -1,0 +1,58 @@
+/* Phones and tablets. Loaded last, so it wins over the other travel files. */
+
+/* Safari makes some text bigger when a phone is turned on its side */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* two quick taps on a button press it twice, they don't zoom the page */
+.mt :is(a,button),.hx :is(a,button),.tv :is(a,button){touch-action:manipulation}
+/* scrolling to the end of the map's card doesn't scroll the page behind it */
+.mt-map .mt-card{overscroll-behavior:contain}
+/* Timeline.tsx keeps the pressed day in its place, so the browser shouldn't do it too */
+.mt-tl{overflow-anchor:none}
+/* one long name in a title breaks before it widens the page */
+.mt h1,.mt h2,.tv h1{overflow-wrap:break-word}
+
+/* A finger doesn't hover. On an iPhone, a name that shows on hover can swallow the first tap, and the look stays after the tap. */
+@media(hover:none){
+.mt .mt-pin.tight:hover:not(:focus-visible) b{display:none}
+.mt .mt-pin:hover:not(.sel)>span{box-shadow:0 0 0 2px var(--sea)}
+.mt .mt-key button:hover:not([aria-pressed=true]){background:none}
+.hx .hx-ball a:hover:not(.is-on,:focus-visible) b{visibility:hidden}
+.hx .hx-ball a:hover b{background:var(--gold)}
+}
+
+@media(max-width:899px){
+/* the map that stays on top leaves more room to read on a short phone */
+.mt>.mt-r{height:min(224px,36svh)}
+/* zoomed in on the small map with nothing picked, this is the only way back out */
+.mt .mt-map:not(.full) .mt-whole .w:only-child{display:inline-flex!important;min-height:40px;padding:0 12px;font-size:15px}
+}
+
+/* The travel menu on a phone: its name and search on one row, every page on the next, so none is out of sight.
+   On the pages above the trips, only the second row stays on top while you scroll. */
+@media(max-width:559px){
+.tv .tv-menu{height:auto}
+.tv:not(.tv--over) .tv-menu{top:-44px}
+.tv .tv-nav{flex-wrap:wrap;justify-content:space-between;gap:0 8px;padding:0 var(--g);overflow:visible;font-size:15px}
+.tv .tv-nav .tv-mark{flex:1 0 100%;font-size:24px;line-height:44px}
+.tv .tv-nav .tv-lead{padding:0;background:none}.tv .tv-nav .tv-lead::before{content:none}
+.tv .tv-menu .tv-search{position:absolute;top:0;right:0;height:44px;border:0}
+}
+
+/* A phone on its side: the words on the left and the map beside them, as on a computer. Stacked, the map would take most of the screen. */
+@media(min-width:560px) and (max-width:899px) and (max-height:500px) and (orientation:landscape){
+.mt:not(.solo){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42vw);padding-bottom:0}
+.mt:not(.solo)>.mt-l{display:block;padding:0 0 60px}
+.mt:not(.solo)>.mt-r{order:0;height:100svh;margin:0}
+.mt.mt:not(.solo) :is(.mt-day,.mt-sg,.mt-bl,.mt-tl,.mt-tl li,.mt-asks,.mt-bks>li,.mt-stays>li,.mt-th,.mt-w,.mt-p,.mt-lt>div,.mt-lt li,.mt-art div>span[id],.mt-cp-day,a,button){scroll-margin-top:16px}
+/* a stop's own page: its map stays beside the words too */
+.mt.one.one>.mt-r{position:sticky;top:0}.mt.one.one .sp{height:100%}.mt.one.one .sp-b{flex:1;height:auto}
+.mt.mt .mt-map:not(.full) .mt-card{position:absolute;bottom:44px;max-height:calc(100% - 44px);border-top:0;padding-bottom:0}
+.hx .hx-top{height:calc(100svh - 58px);min-height:270px;max-height:340px;padding:0}
+.hx .hx-top .hx-say{position:absolute;left:var(--g);bottom:18px;width:44%;padding:0}
+.hx .hx-say h1{font-size:40px}
+.hx .hx-top .hx-ball{position:absolute;left:73%;top:8px;width:max(250px,min(48vw,calc(100svh - 74px)));margin:0;transform:translateX(-50%)}
+}
+@media(max-width:559px){
+/* "Zaleski with Mia" fits beside its square */
+.hx .hx-ball a b{font-size:17px;padding:0 11px;gap:6px}.hx .hx-ball a b svg{width:17px;height:17px}
+}

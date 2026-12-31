@@ -37,7 +37,7 @@ export function useLocation(): LocationState {
     const { hash, how, samePage } = location
     const behavior = samePage ? 'auto' : 'instant'
     const frame = window.requestAnimationFrame(() => {
-      const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
+      const target = spotFor(hash)
       if (how === 'back') {
         // Return to where the page was left.
         const kept: unknown = window.history.state?.scroll
@@ -50,6 +50,17 @@ export function useLocation(): LocationState {
   }, [location])
 
   return location
+}
+
+/** What a # points at. A broken one, like #%, points at nothing instead of stopping the page. */
+export function spotFor(hash: string) {
+  try { return hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null }
+  catch { return null }
+}
+
+/** Safari refuses more than 100 history changes in half a minute. Losing one is fine, losing the page isn't. */
+export function rewriteHistory(state: unknown, href = '') {
+  try { window.history.replaceState(state, '', href || undefined) } catch { /* not kept */ }
 }
 
 function normalizePath(pathname: string) {
@@ -69,8 +80,15 @@ function focusHeading() {
 }
 
 export function navigate(href: string) {
-  window.history.replaceState({ ...window.history.state, scroll: window.scrollY }, '')
-  window.history.pushState({}, '', href)
+  const to = new URL(href, window.location.href), here = window.location
+  // The page we're already on takes no second place in the history, so one Back is enough after a double click.
+  if (normalizePath(to.pathname) === normalizePath(here.pathname) && to.search === here.search && to.hash === here.hash) {
+    rewriteHistory({ ...window.history.state, scroll: undefined })
+  } else {
+    rewriteHistory({ ...window.history.state, scroll: window.scrollY })
+    try { window.history.pushState({}, '', href) }
+    catch { window.location.assign(href); return }
+  }
   followed = true
   window.dispatchEvent(new PopStateEvent('popstate'))
 }

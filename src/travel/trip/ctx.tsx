@@ -54,10 +54,9 @@ export const Sure = ({ k, than }: { k?: Known; than?: Known }) => (useTrip().dra
 export function reveal(id: string, jump = false) {
   setTimeout(() => { const e = document.getElementById(id); if (!e) return; e.scrollIntoView({ block: e.matches("li, .mt-w, .mt-p") && e.offsetHeight < innerHeight * .4 ? "center" : "start", behavior: jump || calm() ? "instant" : "smooth" }); const m = (e.matches(".mt-day") && e.querySelector("header")) || e; m.classList.remove("mt-found"); void m.offsetWidth; m.classList.add("mt-found"); setTimeout(() => m.classList.remove("mt-found"), 2600) }, 60)
 }
-/** Link to a thing's spot in the write-up */
+/** Link to a thing's own page */
 export function ToThing({ r, className, children, onClick }: { r: Row; className?: string; children: ReactNode; onClick?: () => void }) {
-  const { href, here } = useTrip(), own = !!here && r.page?.id === here  // a sub-page has the longer version, so stay on it
-  return <SiteLink className={className} href={href(own ? here : "", r.id)} onClick={() => { onClick?.(); if (!here || own) reveal(r.id) }}>{children}</SiteLink>
+  return <SiteLink className={className} href={useTrip().href(r.id)} onClick={onClick}>{children}</SiteLink>
 }
 export const usd = (n: number) => "$" + n.toLocaleString("en-US", n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {})
 /** What something cost: what we paid when we know it, else what its page listed */

@@ -24,6 +24,8 @@ export function TripMap({ pic, list, by = "day", focus, routes = true, children 
   const keyed = !!children && !page, wide = typeof innerWidth === "number" && innerWidth >= 900
   const box = useRef<HTMLDivElement>(null), [[w, h], size] = useState<Pt>([0, 0]), [v, setV] = useState<View>({ x: 0, y: 0, k: .3 }), [glide, setGlide] = useState(false), [full, setFull] = useState(false), [roam, setRoam] = useState(false), [bunch, setBunch] = useState<Stop[]>([])
   const px = useMemo(() => { const n = my(pic.north), s = my(pic.south); return (c: LngLat): Pt => [(c[0] - pic.west) / (pic.east - pic.west) * pic.w, (n - my(c[1])) / (n - s) * pic.h] }, [pic])
+  /* the small map, and a phone on its side: little height, so less room is kept free above and below */
+  const tiny = h < 320 || (!wide && h < 480)
   const vr = useRef(v); vr.current = v
   useLayoutEffect(() => { const e = box.current!, f = () => size([e.clientWidth, e.clientHeight]); f(); const o = new ResizeObserver(f); o.observe(e); return () => o.disconnect() }, [])
 
@@ -35,8 +37,8 @@ export function TripMap({ pic, list, by = "day", focus, routes = true, children 
   const move = (n: View, soft: boolean) => { setGlide(soft && !calm()); setV(hold(n)) }
   const fit = (pts: LngLat[], soft = true, cap = 1.5) => {
     if (!w || !pts.length) return
-    const p = pts.map(px), xs = p.map(a => a[0]), ys = p.map(a => a[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), sm = h < 320
-    const low = sm || w < 700, t = sm ? 24 : keyed && wide && !full ? 165 : low ? 125 : 165, b = sm ? 62 : low ? 120 : 90, sx = Math.min(70, w * .14), k = Math.min(cap, (w - sx * 2) / Math.max(1, x1 - x0), (h - t - b) / Math.max(1, y1 - y0))
+    const p = pts.map(px), xs = p.map(a => a[0]), ys = p.map(a => a[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), sm = tiny
+    const low = sm || w < 700, t = sm ? (keyed && wide && !full ? 78 : 24) : keyed && wide && !full ? 165 : low ? 125 : 165, b = sm ? (keyed && wide && !full ? 36 : 62) : low ? 120 : 90, sx = Math.min(70, w * .14), k = Math.min(cap, (w - sx * 2) / Math.max(1, x1 - x0), (h - t - b) / Math.max(1, y1 - y0))
     move({ k, x: w / 2 - (x0 + x1) / 2 * k, y: t + (h - t - b) / 2 - (y0 + y1) / 2 * k }, soft)
   }
   const zoom = (f: number, cx = w / 2, cy = h / 2, soft = true) => { const o = vr.current, k = Math.min(max, Math.max(min, o.k * f)), s = k / o.k; setRoam(true); move({ k, x: cx - (cx - o.x) * s, y: cy - (cy - o.y) * s }, soft) }
@@ -58,19 +60,23 @@ export function TripMap({ pic, list, by = "day", focus, routes = true, children 
   const pins = useMemo(() => {
     const at = (s: Stop): Pt => { const [x, y] = px(s.at); return [x * v.k + v.x, y * v.k + v.y] }, by = new Map<string, Row[]>(), ph = lit.some(r => r.photos?.length), dx = ph ? 66 : 40, dy = ph ? 62 : 40
     lit.forEach(r => by.set(r.stop!, [...(by.get(r.stop!) ?? []), r]))
-    return trip.areas.flatMap(a => {
+    const all: Pin[] = trip.areas.flatMap((a): Pin[] => {
       const S = trip.stops.filter(s => s.area === a.id && by.has(s.id)), P = S.map(at), out: Pin[] = []
       if (S.length && !few && far) return [{ key: "a-" + a.id, at: [P.reduce((q, p) => q + p[0], 0) / P.length, P.reduce((q, p) => q + p[1], 0) / P.length] as Pt, stops: S, rows: S.flatMap(s => by.get(s.id)!), whole: a.name }]
       S.forEach((s, i) => { const p = P[i], o = out.find(x => Math.abs(x.at[0] - p[0]) < dx && Math.abs(x.at[1] - p[1]) < dy); if (o) { o.stops.push(s); o.rows.push(...by.get(s.id)!) } else out.push({ key: s.id, at: p, stops: [s], rows: [...by.get(s.id)!] }) })
       return out
     })
-  }, [lit, few, far, v, trip, px])
+    // Areas that would sit on top of each other are nudged apart just enough that each can be seen and pressed
+    const W = all.filter(p => p.whole), gap = tiny ? 30 : 42
+    for (let n = 0; n < 24; n++) W.forEach((a, i) => W.slice(i + 1).forEach(b => { const x = b.at[0] - a.at[0], y = b.at[1] - a.at[1], d = Math.hypot(x, y); if (d >= gap) return; const q = (gap - d) / 2, ux = d > .1 ? x / d : 1, uy = d > .1 ? y / d : 0; a.at = [a.at[0] - ux * q, a.at[1] - uy * q]; b.at = [b.at[0] + ux * q, b.at[1] + uy * q] }))
+    return all
+  }, [lit, few, far, v, trip, px, tiny])
   const dots = few ? [...new Map(placed.filter(r => !lit.some(x => x.stop === r.stop)).map(r => [r.stop!, r])).values()].map(r => { const [x, y] = px(r.at!.at); return { r, p: [x * v.k + v.x, y * v.k + v.y] as Pt } }) : []
   // Names go where there's room: under the pin, over it, then beside it. One that fits nowhere stays off until hover or tap.
   const seen = pins.filter(p => p.at[0] > 0 && p.at[0] < w && p.at[1] > 0 && p.at[1] < h).length, names = seen < 9 && (few || !far), mute = h < 320 && !few && pins.length > 7
   const ui = pick.kind !== "all" || roam, topKey = keyed && !full && wide
   const { spots, towns } = useMemo(() => {
-    const strip = h < 320, taken: Box[] = [[w - (strip ? 48 : 64), topKey ? 64 : 0, w, (topKey ? 64 : 0) + (strip ? 48 : 160)]], mt = mute
+    const strip = tiny, taken: Box[] = [[w - (strip ? 48 : 64), topKey ? 64 : 0, w, (topKey ? 64 : 0) + (strip ? 48 : 160)]], mt = mute
     if (keyed) taken.push(topKey ? [0, 0, w, 54] : [0, h - (strip ? 44 : 54), w, h])
     if (ui) taken.push([0, topKey ? 64 : 0, strip ? 150 : 268, (topKey ? 64 : 0) + (strip ? 44 : 64)])
     const half = (p: Pin) => p.rows.some(r => r.photos?.length) ? 32 : p.stops.length > 1 ? (strip ? 16 : 20) : strip ? 14 : 16
@@ -102,7 +108,7 @@ export function TripMap({ pic, list, by = "day", focus, routes = true, children 
   const mid = (): { c: Pt; d: number } => { const p = [...live.current.values()]; return p.length > 1 ? { c: [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2], d: near(p[0], p[1]) } : { c: p[0], d: 1 } }
   const local = (e: PE): Pt => { const r = box.current!.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] }
   const free = full || h > 420
-  const down = (e: PE) => { if (e.button || (e.target as Element).closest(".mt-map-ui")) return; live.current.set(e.pointerId, local(e)); mode.current = { v: vr.current, ...mid(), moved: false } }
+  const down = (e: PE) => { if (e.button || (e.target as Element).closest(".mt-map-ui")) return; if (e.isPrimary) live.current.clear() /* a finger that left the small map may never have said so */; live.current.set(e.pointerId, local(e)); mode.current = { v: vr.current, ...mid(), moved: false } }
   const drag = (e: PE) => {
     if (!live.current.has(e.pointerId) || !mode.current) return
     live.current.set(e.pointerId, local(e)); const m = mode.current, n = mid(); if (!m.moved && live.current.size < 2 && near(n.c, m.c) < 6) return

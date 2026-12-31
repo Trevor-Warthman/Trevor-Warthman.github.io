@@ -1,12 +1,12 @@
 # Our first Maui trip
 
-We spent eight days on Maui in December, our first time there, and we wouldn't change a thing.
+We spent eight days on Maui in December, our first time there. We had an amazing time, and we wouldn't change a thing.
 
 We stayed in three places instead of one: three nights in Kīhei for the beaches and the boat, two in Kula to be close to Haleakalā for the sunrise, and two in Hāna so the drive there and the drive back were on different days.
 
 ## What we booked ahead {#booked}
 
-We booked the car, the hotels, the boat and the flights in one day, the two state parks on the first day we could, and the sunrise pass two days before we used it. Two of our favorites needed a booking: the [turtles](#turtles) came with the boat, and the [sunrise](#sunrise) took the pass.
+We booked the car, the hotels, the boat and the flights in one day, the two state parks on the first day we could, and the sunrise pass two days before we used it. Two of our favorites had to be booked: the [turtles](#turtles) came with the boat, and the [sunrise](#sunrise) needed the pass.
 
 Prices are what we paid for the two of us. "Posted" means the price on the official page in late December 2026.
 
@@ -22,7 +22,7 @@ Prices are what we paid for the two of us. "Posted" means the price on the offic
 ### 30 days ahead
 
 - [ʻĪao Valley](#iao-walk): Two entries and parking for 9:45 AM on December 14, booked November 14 on the [state parks site](https://dlnr.hawaii.gov/dsp/parks/maui/iao-valley-state-monument/). $21.53. [Day 3](#day-3).
-- [Waiʻānapanapa](#waianapanapa-beach): Two entries and parking for 3 to 6 PM on December 17, booked November 17 on the [state parks site](https://gostateparks.hawaii.gov/waianapanapa/faq). $21.53. Reservations open at midnight Hawaiʻi time, and visitors without one are turned away. The east parking lot is [closed during construction](https://dlnr.hawaii.gov/blog/2026/06/03/nr26-73/) that runs into early 2027, and the way to the beach is from the west end. [Day 6](#day-6).
+- [Waiʻānapanapa](#waianapanapa-beach): Two entries and parking for 3 to 6 PM on December 17, booked November 17 on the [state parks site](https://gostateparks.hawaii.gov/waianapanapa/faq). $21.53. Reservations open at midnight Hawaiʻi time, and visitors without one are turned away. The east parking lot is [closed for construction](https://dlnr.hawaii.gov/blog/2026/06/03/nr26-73/) into early 2027, so the way to the beach is from the west end. [Day 6](#day-6).
 
 ### Two days ahead
 
@@ -36,7 +36,7 @@ Prices are what we paid for the two of us. "Posted" means the price on the offic
 
 Everything above with a price adds up to about $4,425 for the two of us. Food, gas, hotel parking, bikes and the park entries below are extra.
 
-The posted price for Haleakalā National Park is [$30 a car, cards only](https://www.nps.gov/hale/planyourvisit/fees.htm), on top of the sunrise pass. It's good for three days at both ends of the park. The three days start at the first visit, and [Hosmer Grove](#hosmer-loop) is past the gate too. We paid $21.55 at [Mākena State Park](https://dlnr.hawaii.gov/dsp/parks/maui/makena-state-park/), where [Big Beach](#big-beach-stop) is, for two people and the car. The posted price at the [Garden of Eden](#garden-of-eden-stop) on the Hāna road is [$20 an adult](https://mauigardenofeden.com/).
+The posted price for Haleakalā National Park is [$30 a car, cards only](https://www.nps.gov/hale/planyourvisit/fees.htm), on top of the sunrise pass. It's good at both ends of the park for three days, starting the first time you drive in. That includes [Hosmer Grove](#hosmer-loop), which is past the gate too. We paid $21.55 at [Mākena State Park](https://dlnr.hawaii.gov/dsp/parks/maui/makena-state-park/), where [Big Beach](#big-beach-stop) is, for two people and the car. The posted price at the [Garden of Eden](#garden-of-eden-stop) on the Hāna road is [$20 an adult](https://mauigardenofeden.com/).
 
 ## Day 1: Land on Maui {#day-1}
 
@@ -50,7 +50,7 @@ It was dark by the time we drove down to Kīhei and checked in at the [Maui Coas
 
 The [snorkel boat we booked](#book-boat) left Māʻalaea Harbor at 8 AM. We stopped at [Molokini](#molokini-snorkel), a crater that sticks out of the water off the south coast, and then at Turtle Town, where we [swam with turtles](#turtles). That was one of our favorite things from the whole trip. There were [whales](#whales) too.
 
-On a rough day the captain can pick different spots. In the water, the [federal guideline is 10 feet from turtles, and the law is 100 yards from humpback whales](https://www.fisheries.noaa.gov/pacific-islands/marine-life-viewing-guidelines/viewing-marine-wildlife-hawaii).
+On a rough day the captain can pick different spots. The law is to stay [100 yards from humpback whales, and the guideline for turtles is 10 feet](https://www.fisheries.noaa.gov/pacific-islands/marine-life-viewing-guidelines/viewing-marine-wildlife-hawaii).
 
 The boat was back by 1. Later that afternoon we took [bikes down South Kīhei Road](#kihei-bikes). After dark we walked to [Kamaʻole Beach](#kamaole-stars), a few minutes from the hotel, to look at the stars, and ended the night with [live music at the hotel's pool bar](#pool-bar).
 
@@ -86,7 +86,7 @@ Lower down we hiked part of the [Halemauʻu Trail](#halemauu-hike) into the crat
 
 We left Kula in the morning and took the whole day for the [Road to Hāna](#road-to-hana). The only fixed time was our [3 PM entry at Waiʻānapanapa](#book-waianapanapa), so we fit everything else in before it.
 
-The first stop was [Twin Falls](#twin-falls-stop), at mile marker 2. A Hawaiʻi guide lists [parking at $10, and the first Saturday of the month as residents only](https://hawaiibulletin.com/road-to-hana/). Then came two gardens, the [Garden of Eden](#garden-of-eden-stop) and the [Keʻanae Arboretum](#keanae-stop), and [lunch at the Nāhiku Marketplace](#nahiku-lunch), a group of food stands not far from Hāna.
+The first stop was [Twin Falls](#twin-falls-stop), at mile marker 2. One guide says [parking is $10, and the first Saturday of the month is for residents only](https://hawaiibulletin.com/road-to-hana/). Then came two gardens, the [Garden of Eden](#garden-of-eden-stop) and the [Keʻanae Arboretum](#keanae-stop), and [lunch at the Nāhiku Marketplace](#nahiku-lunch), a group of food stands not far from Hāna.
 
 Then we went to Waiʻānapanapa for the [black sand beach](#waianapanapa-beach). The [Hāna-Maui Resort](#hotel-hana) is a few minutes further on, and we checked in there for [two nights](#book-hana-hotel). Dinner was across the street at the [Hāna Ranch Restaurant](#thursday-dinner).
 

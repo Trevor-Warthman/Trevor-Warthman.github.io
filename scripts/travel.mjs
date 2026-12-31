@@ -4,10 +4,12 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { addArticle } from '../src/travel/article.ts'
 import { addPlan } from '../src/travel/bookings.ts'
+import { addDetails } from '../src/travel/details.ts'
 import { readNote } from '../src/travel/note.ts'
 import { kinds } from '../src/travel/pages/read.ts'
 import { travelRoutes } from '../src/travel/pages/routes.ts'
 import { tripPages } from '../src/travel/trip/pages.ts'
+import { stopPages } from '../src/travel/trip/stops.ts'
 import { phoneData, smaller } from './photo.mjs'
 import { check, publicTrip, rows } from '../src/travel/trip-model.ts'
 
@@ -87,6 +89,8 @@ export function readTrip(dir, id) {
   if (existsSync(article)) problems.push(...addArticle(trip, readFileSync(article, 'utf8')))
   const plan = join(dir, 'bookings.json')
   if (existsSync(plan)) addPlan(trip, JSON.parse(readFileSync(plan, 'utf8')))
+  const details = join(dir, 'stops.json')
+  if (existsSync(details)) addDetails(trip, JSON.parse(readFileSync(details, 'utf8')))
   problems.push(...check(trip))
   if (reservedIds.has(trip.id)) problems.push(`A trip can't be called "${trip.id}", because that's one of the site's own pages`)
   for (const photo of photosOf(trip)) {
@@ -104,7 +108,7 @@ export function loadTrips({ dir = contentDir, draft = drafts } = {}) {
   if (!existsSync(dir)) return []
   const trips = readdirSync(dir, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => {
     const { trip, problems, file } = readTrip(join(dir, entry.name), entry.name)
-    if (dir === repoDir) problems.push(...privateParts(readFileSync(file, 'utf8')), ...(existsSync(join(dir, entry.name, 'article.md')) && /%%|<!--/.test(readFileSync(join(dir, entry.name, 'article.md'), 'utf8')) ? ['article.md holds private text'] : []), ...(existsSync(join(dir, entry.name, 'bookings.json')) && /"private"/.test(readFileSync(join(dir, entry.name, 'bookings.json'), 'utf8')) ? ['bookings.json holds private text. Bring it in with npm run trip'] : []))
+    if (dir === repoDir) problems.push(...privateParts(readFileSync(file, 'utf8')), ...(existsSync(join(dir, entry.name, 'article.md')) && /%%|<!--/.test(readFileSync(join(dir, entry.name, 'article.md'), 'utf8')) ? ['article.md holds private text'] : []), ...(existsSync(join(dir, entry.name, 'bookings.json')) && /"private"/.test(readFileSync(join(dir, entry.name, 'bookings.json'), 'utf8')) ? ['bookings.json holds private text. Bring it in with npm run trip'] : []), ...(existsSync(join(dir, entry.name, 'stops.json')) && /"private"/.test(readFileSync(join(dir, entry.name, 'stops.json'), 'utf8')) ? ['stops.json holds private text. Bring it in with npm run trip'] : []))
     if (problems.length) throw new Error(`Trip "${entry.name}" has something to fix:\n  - ${problems.join('\n  - ')}`)
     return { ...(draft ? trip : tidy(publicTrip(trip))), folder: join(dir, entry.name) }
   })
@@ -121,7 +125,7 @@ export function travelPages(trips, draft = drafts) {
       title: page.title,
       description: page.line || `${trip.place}, day by day.`,
       trip: trip.id,
-    }))
+    })).concat(stopPages(trip).map((page) => ({ path: `/travel/${trip.id}/${page.id}`, title: page.title, description: page.line, trip: trip.id })))
   })]
 }
 

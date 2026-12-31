@@ -38,5 +38,5 @@ export function Stays() {
       {(more?.line ?? r.line) && <p>{more?.line ?? r.line}</p>}
       {facts.length > 0 && <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
       {from.length > 0 && <p className="mt-from">From here: {from.map((x, i) => <span key={x.id}>{i > 0 && ", "}<SiteLink href={href("", x.id)}>{x.name}</SiteLink></span>)}</p>}
-      <p className="mt-stay-go"><ToThing r={r}>Where it is in the trip</ToThing><ToBooking r={r}>How we booked it</ToBooking>{more?.link && <a href={more.link.href} target="_blank" rel="noopener">The hotel’s page</a>}</p></li> })}</ul>
+      <p className="mt-stay-go"><ToThing r={r}>Map and details</ToThing><ToBooking r={r}>How we booked it</ToBooking>{more?.link && <a href={more.link.href} target="_blank" rel="noopener">The hotel’s page</a>}</p></li> })}</ul>
 }

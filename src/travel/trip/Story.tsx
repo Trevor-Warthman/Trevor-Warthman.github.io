@@ -1,6 +1,6 @@
 import { SiteLink } from "../../router"
 import { clock, type Day, type Row, type Segment } from "../trip-model"
-import { DayNo, Icon, Miss, OnMap, Rank, Sure, ToBooking, ToLine, dayColor, dayKnown, span, useTrip, when } from "./ctx"
+import { DayNo, Icon, Miss, OnMap, Rank, Sure, ToBooking, ToLine, ToThing, dayColor, dayKnown, span, useTrip, when } from "./ctx"
 const Paras = ({ t }: { t?: string }) => t ? <>{t.split(/\n\s*\n/).map((p, i) => <p key={i}>{p}</p>)}</> : null
 
 /** One thing. The better it ranks, the more room its photo gets. */
@@ -10,7 +10,7 @@ export function ThingItem({ r, deep }: { r: Row; deep?: boolean }) {
   const beds = trip.days.filter(d => d.n === r.day.n || d.n === r.day.n - 1).map(d => d.sleep), far = r.at && !beds.includes(r.stop) && !r.name.includes(r.at.name.split(" ")[0]) ? r.at.name : ""
   return <li id={r.id} className={"mt-th" + (big ? " big" : ph.length ? " pic" : "") + (r.at ? " at" : "")}>
     {ph.length > 0 && <div className="mt-ph">{(big ? ph : ph.slice(0, 1)).map(p => <img key={p.src} src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" />)}</div>}
-    <div><h4><Rank r={r} big={big} />{r.name} <Sure k={r.known} than={r.segment.known} /><ToBooking r={r} /></h4>
+    <div><h4><Rank r={r} big={big} /><ToThing r={r}>{r.name}</ToThing> <Sure k={r.known} than={r.segment.known} /><ToBooking r={r} /></h4>
       {(far || t) && <p className="mt-meta">{far}{far && t && ", "}{t}</p>}
       {r.line && <p>{r.line}</p>}{(deep || !r.page) && <Paras t={r.story} />}{r.link && <p><a href={r.link.href} target="_blank" rel="noopener">{r.link.label}</a></p>}</div><div className="mt-go2"><ToLine id={r.id} name={r.name} className="mt-find" />{r.at && <OnMap r={r} />}</div></li>
 }
