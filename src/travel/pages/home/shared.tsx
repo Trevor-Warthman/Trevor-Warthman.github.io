@@ -22,8 +22,8 @@ export type Part = { id: Sub; word: string; href: string; color: string; items: 
 export type Group = { id: Kind; word: string; href: string; color: string; count: number; parts: Part[] }
 
 /* The colors of the Maui map. The four outdoor ones keep the four they had; the rest sit close to their big kind's own. */
-const colors: Record<Kind, string> = { places: '#2fa9cc', food: '#e8703a', outdoors: '#86aa28', sights: '#a878ea', fun: '#e8628f' }
-const own: Partial<Record<Sub, string>> = {
+export const colors: Record<Kind, string> = { places: '#2fa9cc', food: '#e8703a', outdoors: '#86aa28', sights: '#a878ea', fun: '#e8628f' }
+export const own: Partial<Record<Sub, string>> = {
   hike: '#86aa28', beach: '#d9a441', water: '#4f8ff0', wildlife: '#1fae8c',
   area: '#2fa9cc', stay: '#6fc3dd', breakfast: '#f2a06f', lunch: '#e8703a', dinner: '#ee8a55', snack: '#f4b48c', drinks: '#f2a06f',
   view: '#a878ea', landmark: '#bd97f0', museum: '#d0b3f5', garden: '#b388ec', drive: '#c5a4f2', sight: '#d0b3f5',
@@ -34,7 +34,7 @@ const area = (place: string) => /^Day \d+$/.test(place) ? '' : place.split(', ')
 /* the area, then the trip, unless one already says the other */
 const where = (thing: Thing) => { const spot = area(thing.place); return [spot && !thing.region.startsWith(spot) && !spot.startsWith(thing.region) && spot !== title(thing) ? spot : '', thing.name === thing.region ? '' : thing.region].filter(Boolean).join(', ') }
 /* "Dinner at The Corner Cafe" is The Corner Cafe here, so somewhere we ate twice is listed once */
-const title = (thing: Thing) => thing.kind === 'food' ? thing.name.replace(/^(Breakfast|Brunch|Lunch|Dinner|Snack|Coffee) at /, '') : thing.name
+const title = (thing: Thing) => thing.kind === 'food' ? thing.name.replace(/^(Breakfast|Brunch|Lunch|Dinner|Snack|Coffee) at (?!an? )/, '') : thing.name
 /* time at the hotel, errands and quick breaks go last, never at the top of a list */
 const minor = (thing: Thing) => thing.sub === 'stay' ? 0 : /\b(hotel|resort|pool)\b/i.test(thing.name) ? 2 : Number(/\b(hotel|resort|lodge)\b/i.test(thing.place) || /\brun$|^Break at|^Walked around|\bstore$/i.test(thing.name) || /\bairport\b/i.test(thing.line ?? ''))
 /* lines that lean on the rest of the trip make no sense on their own here */

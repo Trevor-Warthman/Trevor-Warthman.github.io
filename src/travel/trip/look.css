@@ -1,0 +1,28 @@
+/* The home page's blocks of color inside a trip: every day opens with a band of its own map color. Loads after trip.css. */
+.mt-day:is(#day-1,#day-9,#day-17,#day-25)>header{--c:var(--d1)}.mt-day:is(#day-2,#day-10,#day-18,#day-26)>header{--c:var(--d2)}.mt-day:is(#day-3,#day-11,#day-19)>header{--c:var(--d3)}.mt-day:is(#day-4,#day-12,#day-20)>header{--c:var(--d4)}.mt-day:is(#day-5,#day-13,#day-21)>header{--c:var(--d5)}.mt-day:is(#day-6,#day-14,#day-22)>header{--c:var(--d6)}.mt-day:is(#day-7,#day-15,#day-23)>header{--c:var(--d7)}.mt-day:is(#day-8,#day-16,#day-24)>header{--c:var(--d8)}
+.mt-day[id^=day-]>header{background:var(--c);border-top:0;padding:14px 20px 16px 16px;gap:16px;color:#111}
+.mt .mt-day>header h2{font:800 clamp(30px,2.9vw,44px)/1.02 var(--mf);letter-spacing:-.05em}
+.mt .mt-day[id^=day-]>header .mt-meta{color:#111;margin-top:5px}
+.mt-day[id^=day-]>header .mt-no.big{font:800 52px/1 var(--mf);letter-spacing:-.06em;width:auto;min-width:46px;height:54px}
+.mt .mt-day[id^=day-]>header .mt-sure{color:#111}
+.mt .mt-top h1{font:800 clamp(48px,5.8vw,92px)/.92 var(--mf);letter-spacing:-.065em}
+.mt .mt-num dd{font:800 42px/1 var(--mf);letter-spacing:-.05em}
+.mt .mt-sg h3{font:700 24px/1.15 var(--mf);letter-spacing:-.035em}
+.mt .mt-bl h2,.mt .mt-tips h2,.mt .mt-on h2{font:800 clamp(28px,2.4vw,36px)/1.05 var(--mf);letter-spacing:-.045em}
+.mt .mt-more b{font:700 21px/1.2 var(--mf);letter-spacing:-.03em}
+.mt .mt-end>header h2{font:800 clamp(30px,2.9vw,44px)/1.02 var(--mf);letter-spacing:-.05em}
+.mt .mt-tl-o>p b{font:700 21px/1.2 var(--mf);letter-spacing:-.03em}
+/* what was booked and the closing part: the dark block of the home page, since they belong to no day */
+.mt-day:is(.mt-plan,.mt-end)>header{background:var(--mt-dark,#111a1f);color:#fff;border-top:0;padding:14px 20px 16px}
+.mt .mt-day:is(.mt-plan,.mt-end)>header h2{color:#fff}
+.mt .mt-best h3,.mt .mt-plan>h3{font-weight:700;letter-spacing:-.015em}
+/* stays */
+.mt .mt-stays h2{font:800 clamp(28px,2.6vw,38px)/1.05 var(--mf);letter-spacing:-.045em}
+@media(max-width:899px){
+.mt-day:is(.mt-plan,.mt-end)>header{margin:0 -16px;padding:12px 16px 14px}
+.mt .mt-top h1{font-size:50px}
+.mt-day[id^=day-]>header{margin:0 -16px;padding:12px 16px 14px;gap:12px}
+.mt .mt-day>header h2{font-size:28px}
+.mt-day[id^=day-]>header .mt-no.big{font-size:44px;min-width:36px;height:46px}
+.mt .mt-num dd{font-size:36px}
+}

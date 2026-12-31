@@ -1,0 +1,65 @@
+/* The home page's blocks of color, carried through the lists, trips and search. Loads after travel.css. */
+.tv-page{max-width:1440px;margin:0 auto}
+.tv .tv-page h1{font:800 clamp(56px,8vw,120px)/.9 var(--utility,sans-serif);letter-spacing:-.065em}
+.tv .tv-page h2{font:800 clamp(32px,3.2vw,44px)/1 var(--utility,sans-serif);letter-spacing:-.05em}
+.tv h2 small{margin-left:9px;font:700 18px/1 var(--utility,sans-serif);letter-spacing:0;text-transform:none;color:inherit}
+/* one kind: its color across the top, then a bar of color for each smaller kind */
+.tv .tv-kind{padding-top:0;max-width:none}
+.tv-kind>header{background:var(--c);color:#111;margin:0 calc(var(--g)*-1);padding:44px var(--g) 22px}
+.tv-kind>header .tv-choices{gap:0 26px}
+.tv .tv-kind>header .tv-choices button{color:#111}
+.tv .tv-kind>header .tv-choices [aria-pressed=true]{border-color:#111}
+.tv-kind>header :focus-visible{outline-color:#111}
+.tv-kind .tv-part{margin-top:52px}
+.tv-kind .tv-part>h2{background:var(--c);color:#111;padding:14px 18px 15px}
+.tv-kind .tv-part>h2+.tv-list{margin-top:0!important}
+.tv-list b,.tv .tv-what b{font:700 22px/1.2 var(--utility,sans-serif);letter-spacing:-.025em}
+.tv-what{gap:3px}
+.tv-line{margin-top:3px}
+.tv-list a{padding:18px 0}
+.tv-list--ranked .tv-what b{font-size:26px}
+.tv-sure{border-bottom:0;font-weight:500;font-size:inherit;color:inherit}
+.tv-sure::before{content:"("}.tv-sure::after{content:")"}
+.tv-places>li{border-top:6px solid var(--c,#111);padding-top:12px}
+.tv-places h3{font:700 24px/1.15 var(--utility,sans-serif);letter-spacing:-.035em}
+.tv-places a{min-height:40px}
+.tv-kind .tv-part>h2+.tv-places{margin-top:22px!important}
+/* trips: each one a block of its own color, with its photo on top when there is one */
+.tv-triplist{gap:4px;display:flex;flex-wrap:wrap}
+.tv-triplist li{display:flex;flex:1 1 290px}
+.tv .tv-triplist a,.tv .tv-triplist a:has(img){flex:1;display:flex;flex-direction:column;border:0;background:var(--c);color:#111;padding:20px 22px 24px;min-height:210px;box-sizing:border-box;transition:filter .15s}
+.tv-triplist img{width:calc(100% + 44px);max-width:none!important;margin:-20px -22px 18px}
+.tv .tv-triplist b{font:800 34px/1 var(--utility,sans-serif);letter-spacing:-.05em;margin-bottom:auto;padding-bottom:26px}
+.tv-triplist span{color:#111;font-weight:500}
+.tv-triplist :focus-visible{outline-color:#111;outline-offset:-7px}
+.tv .tv-year h2{font-size:26px}
+/* search */
+.tv .tv-box{font:700 clamp(30px,3.6vw,48px)/1.1 var(--utility,sans-serif)!important;letter-spacing:-.045em}
+.tv-hits b{font:700 20px/1.25 var(--utility,sans-serif);letter-spacing:-.02em}
+.tv-hits a{align-items:center}
+.tv-hits i{flex:none;width:14px;height:14px;background:var(--c)}
+@media(hover:hover){.tv-triplist a:hover{filter:brightness(1.07)}}
+@media(min-width:900px){
+.tv-kind .tv-list{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.tv-kind .tv-list li:first-child,.tv-kind .tv-list li:first-child+li{border-top:0}
+.tv-hits{columns:2;column-gap:40px}.tv-hits li{break-inside:avoid}
+}
+@media(min-width:1300px){.tv-kind .tv-list:not(:has(img)):not(.tv-list--ranked){grid-template-columns:1fr 1fr 1fr}.tv-kind .tv-list:not(:has(img)):not(.tv-list--ranked) li:nth-child(3){border-top:0}}
+@media(max-width:899px){
+.tv-kind>header{padding:22px var(--g) 12px}
+.tv .tv-page h1{font-size:56px}
+.tv .tv-page h2{font-size:28px}
+.tv-kind .tv-part{margin-top:34px}
+.tv-kind .tv-part>h2{margin:0 calc(var(--g)*-1);padding:12px var(--g) 13px}
+.tv-kind .tv-list li:first-child{border-top:0}
+.tv-list a{padding:13px 0 15px}
+.tv-list b,.tv .tv-what b{font-size:20px}
+.tv .tv-triplist{margin:0 calc(var(--g)*-1)!important}
+.tv .tv-triplist a,.tv .tv-triplist a:has(img){min-height:124px;padding:16px var(--g) 18px}
+.tv-triplist img{width:calc(100% + var(--g)*2);margin:-16px calc(var(--g)*-1) 14px}
+.tv .tv-triplist b{font-size:30px;padding-bottom:16px}
+.tv .tv-year h2{margin-bottom:12px}
+.tv-year{margin-top:30px}
+.tv-places{gap:26px}
+.tv .tv-hits a{display:grid;grid-template-columns:14px minmax(0,1fr);gap:2px 12px}.tv-hits a span{grid-column:2}
+}

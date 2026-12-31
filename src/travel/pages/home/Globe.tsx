@@ -26,7 +26,7 @@ export function Globe({ pins, on, onHover }: { pins: Pin[]; on: string; onHover:
   const box = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null)
   /* a phone can take the drawing away while another app is open. It starts over when it's given back */
   const [again, setAgain] = useState(0)
-  const state = useRef({ c: [...still] as [number, number], goal: [...still] as [number, number], frame: 0, ready: false, draw: () => {} })
+  const state = useRef({ c: [...still] as [number, number], goal: [...still] as [number, number], frame: 0, ready: false, draw: () => {}, load: () => {} })
   /* trips close together, like Ohio and Virginia, are nudged apart just enough that each square can be seen and pressed */
   const place = () => {
     const size = box.current?.clientWidth || 600, half = size / 2, gap = 34 / half
@@ -85,18 +85,25 @@ export function Globe({ pins, on, onHover }: { pins: Pin[]; on: string; onHover:
       for (const [key, value] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, key, value)
       s.ready = true; s.draw(); el.dataset.ready = 'true'; run()
     }
-    picture.src = gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096 && window.innerWidth > 700 ? large : small
+    /* the picture is already a globe, so the one that turns waits until the rest of the page is in. With data saving on, or hardly any signal, it waits until someone wants to turn it */
+    s.load = () => { if (!picture.src) picture.src = gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096 && window.innerWidth > 700 ? large : small }
+    const net = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection, soon = () => s.load(), ball = box.current!
+    if (net?.saveData || /2g/.test(net?.effectiveType ?? '')) ball.addEventListener('pointerdown', soon, { once: true })
+    else if (document.readyState === 'complete') soon()
+    else window.addEventListener('load', soon, { once: true })
     const size = () => { const n = Math.min(2000, Math.round(el.clientWidth * Math.min(2, window.devicePixelRatio || 1))); if (n && n !== el.width) { el.width = el.height = n; s.draw() } }
     const watch = new ResizeObserver(size); watch.observe(el); size()
     const lost = (event: Event) => { event.preventDefault(); s.ready = false; delete el.dataset.ready; s.c = [...still]; place() }
     const found = () => setAgain((n) => n + 1)
     el.addEventListener('webglcontextlost', lost); el.addEventListener('webglcontextrestored', found)
-    return () => { s.ready = false; cancelAnimationFrame(s.frame); watch.disconnect(); el.removeEventListener('webglcontextlost', lost); el.removeEventListener('webglcontextrestored', found) }
+    return () => { window.removeEventListener('load', soon); ball.removeEventListener('pointerdown', soon); s.load = () => {}; s.ready = false; cancelAnimationFrame(s.frame); watch.disconnect(); el.removeEventListener('webglcontextlost', lost); el.removeEventListener('webglcontextrestored', found) }
   }, [again]) // eslint-disable-line react-hooks/exhaustive-deps
   /* turn to the trip that's lit, keeping it a little left of the middle so its name has room */
+  const first = useRef(on)
   useEffect(() => {
     const pin = pins.find((x) => x.id === on)
     if (!pin) return
+    if (on !== first.current) state.current.load()
     state.current.goal = pin.id === 'maui' ? [...still] : [pin.at[0] + 10, Math.max(-35, Math.min(45, pin.at[1] - 6))]
     if (state.current.ready && window.matchMedia('(prefers-reduced-motion: reduce)').matches) state.current.c = [...state.current.goal]
     run()

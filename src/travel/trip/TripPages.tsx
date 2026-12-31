@@ -14,6 +14,7 @@ import { TripMap } from "./TripMap"
 import { pictureFor } from "./maps"
 import { tripPages } from "./pages"
 import "./trip.css"
+import "./look.css"
 
 export type TripPagesProps = {
   /** already through publicTrip() unless drafts is on */

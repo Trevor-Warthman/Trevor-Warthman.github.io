@@ -43,7 +43,7 @@ export function useLocation(): LocationState {
         const kept: unknown = window.history.state?.scroll
         if (typeof kept === 'number') window.scrollTo({ top: kept, behavior: 'instant' })
       } else if (target) target.scrollIntoView({ behavior })
-      else if (!hash || !samePage) window.scrollTo({ top: 0, behavior })
+      else if (how !== 'load' && (!hash || !samePage)) window.scrollTo({ top: 0, behavior })
       if (how !== 'load' && !hash) focusHeading()
     })
     return () => window.cancelAnimationFrame(frame)

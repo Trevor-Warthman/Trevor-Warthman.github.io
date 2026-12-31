@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { SiteLink } from '../../router'
 import type { Trip as TripFile } from '../trip-model'
 import { tripTabs } from '../trip'
@@ -7,7 +7,9 @@ import { favorites } from './favorites'
 import { base, dayCount, find, gather, kinds, monthYear, subWord, type Kind, type Photo, type Thing, type Travel, type Trip } from './read'
 import { Home } from './home'
 import { hasPhotos } from './routes'
+import { colors, own } from './home/shared'
 import './travel.css'
+import './look.css'
 import './phone.css'
 
 const Pic = ({ photo, sizes }: { photo: Photo; sizes?: string }) => <img src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} loading="lazy" sizes={sizes} />
@@ -59,7 +61,10 @@ function Menu({ travel, trip, here, drafts }: { travel: Travel; trip?: TripFile;
 
 /* ---- trips ---- */
 
-const TripList = ({ trips }: { trips: Trip[] }) => <ul className="tv-triplist">{trips.map((trip) => <li key={trip.id}><SiteLink href={trip.href}>{trip.cover ? <Pic photo={trip.cover} /> : null}<b>{trip.name}</b><span>{span(trip)}</span></SiteLink></li>)}</ul>
+/* the colors of the map's days, one trip after the other */
+const paint = ['#e8703a', '#2fa9cc', '#86aa28', '#a878ea', '#d9a441', '#1fae8c', '#e8628f', '#4f8ff0']
+const c = (color: string) => ({ '--c': color }) as CSSProperties
+const TripList = ({ trips, from = 0 }: { trips: Trip[]; from?: number }) => <ul className="tv-triplist">{trips.map((trip, i) => <li key={trip.id} style={c(paint[(from + i) % paint.length])}><SiteLink href={trip.href}>{trip.cover ? <Pic photo={trip.cover} /> : null}<b>{trip.name}</b><span>{span(trip)}</span></SiteLink></li>)}</ul>
 
 /* ---- one kind of thing, best first ---- */
 
@@ -87,11 +92,11 @@ function List({ travel, kind }: { travel: Travel; kind: Kind }) {
   const best = ranked >= 3 ? things.slice(0, Math.min(ranked, 10)) : []
   const parts = subs.map((sub) => ({ ...sub, things: show(travel.list(kind, sub.id).things) })).filter((sub) => sub.things.length)
   return (
-    <div className="tv-page">
-      <h1 tabIndex={-1}>{word}</h1>
-      {with_.length > 1 ? <Choices label="Trip" all="Every trip" value={trip} set={setTrip} options={with_.map((t) => [t.id, t.short])} /> : null}
+    <div className="tv-page tv-kind" style={c(colors[kind])}>
+      <header><h1 tabIndex={-1}>{word}</h1>
+      {with_.length > 1 ? <Choices label="Trip" all="Every trip" value={trip} set={setTrip} options={with_.map((t) => [t.id, t.short])} /> : null}</header>
       {show(best).length ? <section className="tv-part"><h2>Top {best.length} {many}</h2><ol className="tv-list tv-list--ranked">{show(best).map((thing) => <Entry key={thing.id} thing={thing} n={best.indexOf(thing) + 1} />)}</ol></section> : null}
-      {parts.map((sub) => <section key={sub.id} className="tv-part" id={sub.path}>{parts.length > 1 || best.length ? <h2>{sub.word}</h2> : null}{sub.id === 'area' ? <Areas travel={travel} trip={trip} more={sub.things} /> : <ul className="tv-list">{sub.things.map((thing) => <Entry key={thing.id} thing={thing} />)}</ul>}</section>)}
+      {parts.map((sub) => <section key={sub.id} className="tv-part" id={sub.path} style={c(own[sub.id] ?? colors[kind])}>{parts.length > 1 || best.length ? <h2>{sub.word}<small>{sub.things.length}</small></h2> : null}{sub.id === 'area' ? <Areas travel={travel} trip={trip} more={sub.things} /> : <ul className="tv-list">{sub.things.map((thing) => <Entry key={thing.id} thing={thing} />)}</ul>}</section>)}
     </div>
   )
 }
@@ -112,7 +117,7 @@ function Trips({ travel }: { travel: Travel }) {
   return (
     <div className="tv-page">
       <h1 tabIndex={-1}>Trips</h1>
-      {years.map((year) => <section key={year} className="tv-year"><h2>{year}</h2><TripList trips={travel.trips.filter((trip) => trip.start.startsWith(year))} /></section>)}
+      {years.map((year) => <section key={year} className="tv-year"><h2>{year}</h2><TripList from={travel.trips.findIndex((trip) => trip.start.startsWith(year))} trips={travel.trips.filter((trip) => trip.start.startsWith(year))} /></section>)}
     </div>
   )
 }
@@ -166,7 +171,7 @@ function Search({ travel }: { travel: Travel }) {
       <Choices label="Kind" all="Everything" value={kind} set={setKind} options={travel.shown.map((k) => [k.id, k.word])} />
       {travel.trips.length > 1 ? <Choices label="Trip" all="Every trip" value={trip} set={setTrip} options={travel.trips.map((t) => [t.id, t.short])} /> : null}
       <p className="tv-count" aria-live="polite">{!asking ? '' : found.length ? `${found.length} found` : 'Nothing found. Try another word, or pick Everything.'}</p>
-      {<ul className="tv-hits">{(asking ? found : start).map((hit) => <li key={hit.key}><SiteLink href={hit.href}><b>{hit.name}</b><span>{hit.under}</span></SiteLink></li>)}</ul>}
+      {<ul className="tv-hits">{(asking ? found : start).map((hit) => <li key={hit.key}><SiteLink href={hit.href}><i style={c(hit.kind ? colors[hit.kind] : 'var(--gold)')} aria-hidden="true" /><b>{hit.name}</b><span>{hit.under}</span></SiteLink></li>)}</ul>}
     </div>
   )
 }

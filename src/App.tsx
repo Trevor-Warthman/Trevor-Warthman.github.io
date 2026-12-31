@@ -4,9 +4,10 @@ import { earlierProjects, projects } from './projects'
 import { SiteGraph } from './SiteGraph'
 import { LocationState, SiteLink, useLocation } from './router'
 import { HealthDashboard } from './health/HealthDashboard'
+import { fetchTravel, readyTravel } from './travel/load'
 
 // Its own download, so the rest of the site doesn't carry the trips and maps.
-const TravelSection = lazy(() => import('./travel/TravelSection').catch(() => new Promise((resolve) => setTimeout(resolve, 1500)).then(() => import('./travel/TravelSection'))))
+const LaterTravel = lazy(fetchTravel)
 
 /** Without this, a part that can't load (no signal, or a new version went up since) leaves a blank page. */
 class Caught extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -143,6 +144,7 @@ function InternalLayout({ pathname, hash, children }: { pathname: string; hash: 
 
 // Travel pages have their own menu in place of the site graph.
 function TravelLayout({ pathname, hash, how }: LocationState) {
+  const TravelSection = readyTravel() ?? LaterTravel
   return (
     <div className="internal-layout">
       <SiteHeader />

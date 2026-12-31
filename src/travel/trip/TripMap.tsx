@@ -3,6 +3,7 @@ import { counted, type LngLat, type Row, type Stop } from "../trip-model"
 import { Icon, Rank, Sure, ToBooking, ToLine, ToThing, calm, dayColor, inPick, reveal, some, useTrip, type Pick } from "./ctx"
 
 import { SiteLink } from "../../router"
+import { MapPicture } from "./MapPicture"
 import type { Picture } from "./maps"
 type View = { x: number; y: number; k: number }
 type Pt = [number, number]
@@ -58,6 +59,7 @@ export function TripMap({ pic, list, by = "day", focus, routes = true, children 
   const picked = pick.kind === "day" || pick.kind === "group", lit = picked ? chosen : pick.kind === "all" && reading.length ? reading : placed, few = lit !== placed
   // Far out an area is one pin. Closer in it splits into its stops, joined only while they'd overlap.
   const pins = useMemo(() => {
+    if (!w) return [] // not measured yet, or a page written ahead of time: nothing has its place
     const at = (s: Stop): Pt => { const [x, y] = px(s.at); return [x * v.k + v.x, y * v.k + v.y] }, by = new Map<string, Row[]>(), ph = lit.some(r => r.photos?.length), dx = ph ? 66 : 40, dy = ph ? 62 : 40
     lit.forEach(r => by.set(r.stop!, [...(by.get(r.stop!) ?? []), r]))
     const all: Pin[] = trip.areas.flatMap((a): Pin[] => {
@@ -71,7 +73,7 @@ export function TripMap({ pic, list, by = "day", focus, routes = true, children 
     for (let n = 0; n < 24; n++) W.forEach((a, i) => W.slice(i + 1).forEach(b => { const x = b.at[0] - a.at[0], y = b.at[1] - a.at[1], d = Math.hypot(x, y); if (d >= gap) return; const q = (gap - d) / 2, ux = d > .1 ? x / d : 1, uy = d > .1 ? y / d : 0; a.at = [a.at[0] - ux * q, a.at[1] - uy * q]; b.at = [b.at[0] + ux * q, b.at[1] + uy * q] }))
     return all
   }, [lit, few, far, v, trip, px, tiny])
-  const dots = few ? [...new Map(placed.filter(r => !lit.some(x => x.stop === r.stop)).map(r => [r.stop!, r])).values()].map(r => { const [x, y] = px(r.at!.at); return { r, p: [x * v.k + v.x, y * v.k + v.y] as Pt } }) : []
+  const dots = few && w ? [...new Map(placed.filter(r => !lit.some(x => x.stop === r.stop)).map(r => [r.stop!, r])).values()].map(r => { const [x, y] = px(r.at!.at); return { r, p: [x * v.k + v.x, y * v.k + v.y] as Pt } }) : []
   // Names go where there's room: under the pin, over it, then beside it. One that fits nowhere stays off until hover or tap.
   const seen = pins.filter(p => p.at[0] > 0 && p.at[0] < w && p.at[1] > 0 && p.at[1] < h).length, names = seen < 9 && (few || !far), mute = h < 320 && !few && pins.length > 7
   const ui = pick.kind !== "all" || roam, topKey = keyed && !full && wide
@@ -93,7 +95,7 @@ export function TripMap({ pic, list, by = "day", focus, routes = true, children 
         for (const [way, b, d] of L) if (free(b, p)) { taken.push(b); spots.set(p.key, { way, dx: d, small }); break find }
       }
     }
-    const towns = mt ? [] : trip.areas.flatMap(a => {
+    const towns = mt || !w ? [] : trip.areas.flatMap(a => {
       if (pins.some(p => p.whole === a.name)) return []
       const [cx, cy] = px(a.at), x = cx * v.k + v.x, y = cy * v.k + v.y, tw = wide14(a.name) + 2
       if (pins.some(p => p.stops.length === 1 && p.stops[0].name.startsWith(a.name) && spots.has(p.key))) return []
@@ -122,21 +124,21 @@ export function TripMap({ pic, list, by = "day", focus, routes = true, children 
 
   const group = (p: Pin) => { const g = p.rows[0].segment.id; setPick({ kind: "group", id: g }) }
   const tap = (p: Pin) => { if (held.current) { held.current = false; return } if (mode.current?.moved) return; if (p.stops.length === 1) setPick(pick.kind === "stop" && pick.id === p.stops[0].id ? { kind: "all" } : { kind: "stop", id: p.stops[0].id }); else if (vr.current.k > 1.5 * dens(p.stops.map(s => s.at)) && !p.whole) setBunch(p.stops); else { setRoam(true); fit(p.stops.map(s => s.at), true, max) } }
-  const lines = !routes ? [] : [...new Map(list.filter(r => r.segment.route).map(r => [r.segment.id, r])).values()].reverse()
+  const lines = !routes || !w ? [] : [...new Map(list.filter(r => r.segment.route).map(r => [r.segment.id, r])).values()].reverse()
   const stop = pick.kind === "stop" ? trip.stops.find(s => s.id === pick.id) : undefined, at = stop ? [stop] : bunch, here = rows.filter(r => at.some(s => s.id === r.stop))
 
   return <div className={"mt-map" + (full ? " full" : "") + (free ? " free" : "")} >
     <div ref={box} className={"mt-map-b" + (glide ? " glide" : "")} role="group" aria-label={`Map of ${trip.place}`} onPointerDown={down} onPointerMove={drag} onPointerUp={up} onPointerCancel={up} onContextMenu={e => { if ((e.target as Element).closest(".mt-pin")) e.preventDefault() }} onClick={e => { if (!(e.target as Element).closest("button,a") && !mode.current?.moved && pick.kind !== "all") setPick({ kind: "all" }) }}>
-      <div className="mt-map-p" style={{ width: pic.w, height: pic.h, transform: `translate(${v.x}px,${v.y}px) scale(${v.k})`, ...(v.k > 10 ? { display: "none" } : {}) }}>{pic.src && <img src={pic.src} alt="" width={pic.w} height={pic.h} draggable={false} />}
+      <div className="mt-map-p" style={{ width: pic.w, height: pic.h, transform: `translate(${v.x}px,${v.y}px) scale(${v.k})`, ...(v.k > 10 ? { display: "none" } : {}) }}>{pic.src && w > 0 && <MapPicture pic={pic} k={v.k} />}
         <svg viewBox={`0 0 ${pic.w} ${pic.h}`} aria-hidden="true">{lines.map(r => { const on = pick.kind === "all" ? reading.some(x => x.segment.id === r.segment.id) : pick.kind === "stop" ? false : inPick(pick, r); return <polyline key={r.segment.id} points={trip.routes[r.segment.route!].map(c => px(c).join()).join(" ")} fill="none" stroke={dayColor(r.day.n)} strokeWidth={on ? 4.5 : 2.5} opacity={(few || pick.kind === "stop") && !on ? .3 : 1} vectorEffect="non-scaling-stroke" strokeLinejoin="round" /> })}</svg></div>
-      {closer.map(n => <img key={n.src} className={"mt-near" + ((n.b[0] - n.a[0]) * v.k > w * .7 ? " in" : "")} src={n.src} alt="" width={n.w} height={n.h} draggable={false} style={{ transform: `translate(${n.a[0] * v.k + v.x}px,${n.a[1] * v.k + v.y}px) scale(${v.k / n.dens})` }} />)}
+      {closer.filter(n => w > 0 && (n.b[0] - n.a[0]) * v.k > w * .3) /* fetched once it is nearly in view */.map(n => <img key={n.src} className={"mt-near" + ((n.b[0] - n.a[0]) * v.k > w * .7 ? " in" : "")} src={n.src} alt="" width={n.w} height={n.h} draggable={false} style={{ transform: `translate(${n.a[0] * v.k + v.x}px,${n.a[1] * v.k + v.y}px) scale(${v.k / n.dens})` }} />)}
       {towns.map(a => <span key={a.id} className="mt-town" style={{ transform: `translate(${a.p[0]}px,${a.p[1]}px) translate(-50%,-50%)` }}>{a.name}</span>)}
       {dots.map(({ r, p }) => <i key={"d-" + r.stop} className="mt-dot" style={{ transform: `translate(${p[0]}px,${p[1]}px) translate(-50%,-50%)`, background: dayColor(r.day.n) }} />)}
       {pins.map(p => { const ds = [...new Set(p.rows.map(r => r.day.n))], sel = pick.kind === "stop" && p.stops.some(s => s.id === pick.id), best = Math.min(...p.rows.map(r => r.rank ?? 1e9)), ph = p.rows.filter(r => r.photos?.length).sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9))[0]?.photos?.[0], name = pinName(p), spot = spots.get(p.key)
         const bg = ds.length > 1 ? `linear-gradient(90deg, ${ds.slice(0, 3).map((d, i, a) => `${dayColor(d)} ${i / a.length * 100}% ${(i + 1) / a.length * 100}%`).join()})` : dayColor(ds[0])
         return <button key={p.key} type="button" className={"mt-pin" + (ph ? " ph" : "") + (spot ? " named " + spot.way : " tight") + (sel ? " sel" : "") + (p.stops.length > 1 ? " many" : "")} style={{ transform: `translate(${p.at[0]}px,${p.at[1]}px) translate(-50%,-50%)`, zIndex: sel ? 9 : 5 }}
           aria-label={`${name}, day ${ds.join(" and ")}, ${some(counted(p.rows).length, "thing")}${p.stops.length > 1 ? ", zoom in" : ""}`} onPointerDown={() => { held.current = false; clearTimeout(timer.current); timer.current = window.setTimeout(() => { held.current = true; group(p) }, 450) }} onPointerUp={() => clearTimeout(timer.current)} onPointerLeave={() => clearTimeout(timer.current)} onClick={() => tap(p)}>
-          <span style={ph ? { borderImage: "none", borderColor: dayColor(ds[0]) } : { background: bg }}>{ph ? <img src={ph.src} alt="" draggable={false} /> : null}{by === "rank" && best < 1e9 ? <em>{best}</em> : ph ? <em className={ds.length > 2 ? "bars" : ""} style={{ background: bg }}>{ds.length > 2 ? "" : ds.join(" ")}</em> : <em className={ds.length > 2 ? "bars" : ""}>{ds.length > 2 ? "" : ds.join(" ")}</em>}</span>
+          <span style={ph ? { borderImage: "none", borderColor: dayColor(ds[0]) } : { background: bg }}>{ph ? <img src={ph.small ?? ph.src} alt="" draggable={false} /> : null}{by === "rank" && best < 1e9 ? <em>{best}</em> : ph ? <em className={ds.length > 2 ? "bars" : ""} style={{ background: bg }}>{ds.length > 2 ? "" : ds.join(" ")}</em> : <em className={ds.length > 2 ? "bars" : ""}>{ds.length > 2 ? "" : ds.join(" ")}</em>}</span>
           <b style={spot?.dx ? { ["--dx" as string]: spot.dx + "px" } : undefined}>{name}{(spot ? spot.small : p.stops.length > 1 && counted(p.rows).length > 0) && <small>{some(counted(p.rows).length, "thing")}</small>}</b></button> })}
     </div>
     <div className="mt-map-ui"><div className="mt-zoom"><button type="button" className="mt-grow" onClick={() => setFull(!full)} aria-label={full ? "Close the big map" : "Open the big map"}><Icon n={full ? "x" : "grow"} /></button><button type="button" className="z" aria-label="Zoom in" onClick={() => zoom(1.7)}><Icon n="plus" /></button><button type="button" className="z" aria-label="Zoom out" onClick={() => zoom(1 / 1.7)}><Icon n="minus" /></button></div>

@@ -49,7 +49,7 @@ export function ToPlanning() {
   const { trip, href } = useTrip(), c = trip.planning ?? trip.closing
   if (!c) return null
   const l = lines(c.story).map(x => bits(x)[0]).filter(b => b.id || b.strong).map(b => b.text.replace(/:$/, ""))
-  return <SiteLink className="mt-more mt-jump-end" href={href("", c.id)} onClick={() => reveal(c.id)}><b>{c.title}</b>{l.length > 0 && <span>{l.join(", ")}</span>}<Icon n="down" /></SiteLink>
+  return <SiteLink className="mt-more mt-jump-end" href={href("", c.id)} onClick={() => reveal(c.id)}><b>{c.title}</b>{l.length > 0 && <span>{l.length > 3 ? `${l.length} things: when, how and for how much` : l.join(", ")}</span>}<Icon n="down" /></SiteLink>
 }
 /** One line of the list of bookings. It starts with a link to what was booked, and that says which booking it is. A last sentence that only names its days becomes squares. */
 function Booked({ text }: { text: string }) {
