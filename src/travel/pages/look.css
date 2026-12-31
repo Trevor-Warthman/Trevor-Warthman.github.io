@@ -9,6 +9,7 @@
 .tv-kind>header .tv-choices{gap:0 26px}
 .tv .tv-kind>header .tv-choices button{color:#111}
 .tv .tv-kind>header .tv-choices [aria-pressed=true]{border-color:#111}
+.tv .tv-kind>header select{background:transparent;color:#111;border:2px solid #111}
 .tv-kind>header :focus-visible{outline-color:#111}
 .tv-kind .tv-part{margin-top:52px}
 .tv-kind .tv-part>h2{background:var(--c);color:#111;padding:14px 18px 15px}

@@ -8,7 +8,7 @@ import { addPlan, publicPlan } from '../src/travel/bookings.ts'
 import { publicDetails } from '../src/travel/details.ts'
 import { readNote, slug, writeNote } from '../src/travel/note.ts'
 import { check, counted, publicTrip, rows } from '../src/travel/trip-model.ts'
-import { cleanJpeg, smaller, turned } from './photo.mjs'
+import { cleanJpeg, smaller, tiniest, turned } from './photo.mjs'
 import { imageSize, photosOf, reservedIds, tidy } from './travel.mjs'
 
 const say = (text) => console.log(text)
@@ -58,8 +58,7 @@ for (const name of names) {
   const path = found.get(name), clean = ready(path)
   if (clean) {
     writeFileSync(join(made, file), clean)
-    const little = existsSync(smaller(path)) && ready(smaller(path))
-    if (little) writeFileSync(join(made, smaller(file)), little)
+    for (const size of [smaller, tiniest]) { const little = existsSync(size(path)) && ready(size(path)); if (little) writeFileSync(join(made, size(file)), little) }
     const share = join(dirname(path), 'share.jpg')
     if (open.cover?.src === name && existsSync(share)) writeFileSync(join(made, '.share.jpg'), ready(share))
   } else try {
@@ -72,7 +71,7 @@ for (const name of names) {
 rmSync(join(out, 'photos'), { recursive: true, force: true })
 rmSync(join(out, 'share.jpg'), { force: true })
 mkdirSync(join(out, 'photos'), { recursive: true })
-for (const file of [...renamed.values()].flatMap((name) => [name, smaller(name)])) if (existsSync(join(made, file))) copyFileSync(join(made, file), join(out, 'photos', file))
+for (const file of [...renamed.values()].flatMap((name) => [name, smaller(name), tiniest(name)])) if (existsSync(join(made, file))) copyFileSync(join(made, file), join(out, 'photos', file))
 if (existsSync(join(made, '.share.jpg'))) copyFileSync(join(made, '.share.jpg'), join(out, 'share.jpg'))
 rmSync(made, { recursive: true, force: true })
 for (const photo of photosOf(open)) photo.src = renamed.get(photo.src) ?? photo.src

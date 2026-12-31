@@ -21,6 +21,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 
 @media(max-width:899px){
+/* the big map fills the screen on a stop's own page too */
+.mt.one.one .mt-map.full{height:100dvh}
 /* the map that stays on top leaves more room to read on a short phone */
 .mt>.mt-r{height:min(224px,36svh)}
 /* zoomed in on the small map with nothing picked, this is the only way back out */
@@ -45,7 +47,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .mt:not(.solo)>.mt-r{order:0;height:100svh;margin:0}
 .mt.mt:not(.solo) :is(.mt-day,.mt-sg,.mt-bl,.mt-tl,.mt-tl li,.mt-asks,.mt-bks>li,.mt-stays>li,.mt-th,.mt-w,.mt-p,.mt-lt>div,.mt-lt li,.mt-art div>span[id],.mt-cp-day,a,button){scroll-margin-top:16px}
 /* a stop's own page: its map stays beside the words too */
-.mt.one.one>.mt-r{position:sticky;top:0}.mt.one.one .sp{height:100%}.mt.one.one .sp-b{flex:1;height:auto}
+.mt.one.one>.mt-r{position:sticky;top:0}.mt.one.one .sp{height:100%}.mt.one.one .sp-b{flex:1;height:auto}.mt.one.one .mt-map:not(.full){height:100%}
 .mt.mt .mt-map:not(.full) .mt-card{position:absolute;bottom:44px;max-height:calc(100% - 44px);border-top:0;padding-bottom:0}
 .hx .hx-top{height:calc(100svh - 58px);min-height:270px;max-height:340px;padding:0}
 .hx .hx-top .hx-say{position:absolute;left:var(--g);bottom:18px;width:44%;padding:0}

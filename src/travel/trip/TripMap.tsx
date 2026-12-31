@@ -1,8 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as PE, type ReactNode } from "react"
 import { counted, type LngLat, type Row, type Stop } from "../trip-model"
 import { Icon, Rank, Sure, ToBooking, ToLine, ToThing, calm, dayColor, inPick, reveal, some, useTrip, type Pick } from "./ctx"
+import { StopShots, tiny as stamp } from "./Photos"
 
 import { SiteLink } from "../../router"
+import { useAlone, useKeepPlace } from "./focus"
 import { MapPicture } from "./MapPicture"
 import type { Picture } from "./maps"
 type View = { x: number; y: number; k: number }
@@ -127,7 +129,11 @@ export function TripMap({ pic, list, by = "day", focus, routes = true, children 
   const lines = !routes || !w ? [] : [...new Map(list.filter(r => r.segment.route).map(r => [r.segment.id, r])).values()].reverse()
   const stop = pick.kind === "stop" ? trip.stops.find(s => s.id === pick.id) : undefined, at = stop ? [stop] : bunch, here = rows.filter(r => at.some(s => s.id === r.stop))
 
-  return <div className={"mt-map" + (full ? " full" : "") + (free ? " free" : "")} >
+  // For the keyboard and screen readers: what the map shows now, said once, and a place to stand when a pin or a card goes away
+  const root = useRef<HTMLDivElement>(null), shown = pick.kind === "all" ? "the whole trip" : pick.kind === "day" ? "day " + pick.n : pick.kind === "group" ? rows.find(r => r.segment.id === pick.id)?.segment.name : stop?.name
+  useKeepPlace(root, at.map(s => s.id).join(" ")); useAlone(root, full)
+  const shut = () => { setBunch([]); if (stop) setPick({ kind: "all" }) }
+  return <div ref={root} id="trip-map" tabIndex={-1} onKeyDown={e => { if (e.key === "Escape" && at.length) { e.stopPropagation(); shut() } }} className={"mt-map" + (full ? " full" : "") + (free ? " free" : "")}><p className="mt-sr" role="status">Map shows {shown}</p>
     <div ref={box} className={"mt-map-b" + (glide ? " glide" : "")} role="group" aria-label={`Map of ${trip.place}`} onPointerDown={down} onPointerMove={drag} onPointerUp={up} onPointerCancel={up} onContextMenu={e => { if ((e.target as Element).closest(".mt-pin")) e.preventDefault() }} onClick={e => { if (!(e.target as Element).closest("button,a") && !mode.current?.moved && pick.kind !== "all") setPick({ kind: "all" }) }}>
       <div className="mt-map-p" style={{ width: pic.w, height: pic.h, transform: `translate(${v.x}px,${v.y}px) scale(${v.k})`, ...(v.k > 10 ? { display: "none" } : {}) }}>{pic.src && w > 0 && <MapPicture pic={pic} k={v.k} />}
         <svg viewBox={`0 0 ${pic.w} ${pic.h}`} aria-hidden="true">{lines.map(r => { const on = pick.kind === "all" ? reading.some(x => x.segment.id === r.segment.id) : pick.kind === "stop" ? false : inPick(pick, r); return <polyline key={r.segment.id} points={trip.routes[r.segment.route!].map(c => px(c).join()).join(" ")} fill="none" stroke={dayColor(r.day.n)} strokeWidth={on ? 4.5 : 2.5} opacity={(few || pick.kind === "stop") && !on ? .3 : 1} vectorEffect="non-scaling-stroke" strokeLinejoin="round" /> })}</svg></div>
@@ -136,9 +142,9 @@ export function TripMap({ pic, list, by = "day", focus, routes = true, children 
       {dots.map(({ r, p }) => <i key={"d-" + r.stop} className="mt-dot" style={{ transform: `translate(${p[0]}px,${p[1]}px) translate(-50%,-50%)`, background: dayColor(r.day.n) }} />)}
       {pins.map(p => { const ds = [...new Set(p.rows.map(r => r.day.n))], sel = pick.kind === "stop" && p.stops.some(s => s.id === pick.id), best = Math.min(...p.rows.map(r => r.rank ?? 1e9)), ph = p.rows.filter(r => r.photos?.length).sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9))[0]?.photos?.[0], name = pinName(p), spot = spots.get(p.key)
         const bg = ds.length > 1 ? `linear-gradient(90deg, ${ds.slice(0, 3).map((d, i, a) => `${dayColor(d)} ${i / a.length * 100}% ${(i + 1) / a.length * 100}%`).join()})` : dayColor(ds[0])
-        return <button key={p.key} type="button" className={"mt-pin" + (ph ? " ph" : "") + (spot ? " named " + spot.way : " tight") + (sel ? " sel" : "") + (p.stops.length > 1 ? " many" : "")} style={{ transform: `translate(${p.at[0]}px,${p.at[1]}px) translate(-50%,-50%)`, zIndex: sel ? 9 : 5 }}
+        return <button key={p.key} type="button" data-stops={p.stops.map(s => s.id).join(" ")} onFocus={e => { if (e.currentTarget.matches(":focus-visible") && (p.at[0] < 24 || p.at[0] > w - 24 || p.at[1] < 24 || p.at[1] > h - 24)) { setRoam(true); move({ k: v.k, x: v.x + w / 2 - p.at[0], y: v.y + h / 2 - p.at[1] }, true) } }} className={"mt-pin" + (ph ? " ph" : "") + (spot ? " named " + spot.way : " tight") + (sel ? " sel" : "") + (p.stops.length > 1 ? " many" : "")} style={{ transform: `translate(${p.at[0]}px,${p.at[1]}px) translate(-50%,-50%)`, zIndex: sel ? 9 : 5 }}
           aria-label={`${name}, day ${ds.join(" and ")}, ${some(counted(p.rows).length, "thing")}${p.stops.length > 1 ? ", zoom in" : ""}`} onPointerDown={() => { held.current = false; clearTimeout(timer.current); timer.current = window.setTimeout(() => { held.current = true; group(p) }, 450) }} onPointerUp={() => clearTimeout(timer.current)} onPointerLeave={() => clearTimeout(timer.current)} onClick={() => tap(p)}>
-          <span style={ph ? { borderImage: "none", borderColor: dayColor(ds[0]) } : { background: bg }}>{ph ? <img src={ph.small ?? ph.src} alt="" draggable={false} /> : null}{by === "rank" && best < 1e9 ? <em>{best}</em> : ph ? <em className={ds.length > 2 ? "bars" : ""} style={{ background: bg }}>{ds.length > 2 ? "" : ds.join(" ")}</em> : <em className={ds.length > 2 ? "bars" : ""}>{ds.length > 2 ? "" : ds.join(" ")}</em>}</span>
+          <span style={ph ? { borderImage: "none", borderColor: dayColor(ds[0]) } : { background: bg }}>{ph ? <img src={stamp(ph)} alt="" draggable={false} /> : null}{by === "rank" && best < 1e9 ? <em>{best}</em> : ph ? <em className={ds.length > 2 ? "bars" : ""} style={{ background: bg }}>{ds.length > 2 ? "" : ds.join(" ")}</em> : <em className={ds.length > 2 ? "bars" : ""}>{ds.length > 2 ? "" : ds.join(" ")}</em>}</span>
           <b style={spot?.dx ? { ["--dx" as string]: spot.dx + "px" } : undefined}>{name}{(spot ? spot.small : p.stops.length > 1 && counted(p.rows).length > 0) && <small>{some(counted(p.rows).length, "thing")}</small>}</b></button> })}
     </div>
     <div className="mt-map-ui"><div className="mt-zoom"><button type="button" className="mt-grow" onClick={() => setFull(!full)} aria-label={full ? "Close the big map" : "Open the big map"}><Icon n={full ? "x" : "grow"} /></button><button type="button" className="z" aria-label="Zoom in" onClick={() => zoom(1.7)}><Icon n="plus" /></button><button type="button" className="z" aria-label="Zoom out" onClick={() => zoom(1 / 1.7)}><Icon n="minus" /></button></div>
@@ -148,7 +154,8 @@ export function TripMap({ pic, list, by = "day", focus, routes = true, children 
 }
 function StopCard({ at, here, close, leave, setPick }: { at: Stop[]; here: Row[]; close: () => void; leave: () => void; setPick: (p: Pick) => void }) {
   const { rows } = useTrip(), one = at.length === 1 ? at[0] : undefined, title = one?.name ?? some(at.length, "stop") + " close together", g = [...new Map(here.map(r => [r.segment.id, r])).values()]
-  return <section className="mt-card" aria-label={title}><header><h3>{title}</h3><button type="button" onClick={close} aria-label="Close"><Icon n="x" /></button></header>
+  return <section className="mt-card" aria-label={title}><header><h3 tabIndex={-1}>{title}</h3><button type="button" onClick={close} aria-label="Close"><Icon n="x" /></button></header>
+    <StopShots rows={here} />
     <ul>{here.map(r => <li key={r.id}><ToThing r={r} onClick={leave}><span><b>{r.name}</b><small>{one ? "" : r.at!.name + ", "}{one ? "Day" : "day"} {r.day.n}, {r.segment.name} <Sure k={r.known} /></small></span><Rank r={r} /></ToThing><ToBooking r={r} /><ToLine id={r.id} name={r.name} className="mt-find" onClick={leave} /></li>)}</ul>
     <footer>{g.filter(r => rows.filter(x => x.segment.id === r.segment.id && !at.some(s => s.id === x.stop) && x.at).length).map(r => <button key={r.segment.id} type="button" onClick={() => setPick({ kind: "group", id: r.segment.id })}>Show all of {r.segment.name}{g.length > 1 ? `, day ${r.day.n}` : ""}</button>)}
       {one?.maps && <a href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(one.maps)} target="_blank" rel="noopener">Google Maps<Icon n="out" /></a>}</footer></section>

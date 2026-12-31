@@ -42,7 +42,10 @@ export function useLocation(): LocationState {
         // Return to where the page was left.
         const kept: unknown = window.history.state?.scroll
         if (typeof kept === 'number') window.scrollTo({ top: kept, behavior: 'instant' })
-      } else if (target) target.scrollIntoView({ behavior })
+      } else if (target) {
+        target.scrollIntoView({ behavior })
+        if (how === 'link') focusHeading(target.matches('a, button') ? target : target.querySelector<HTMLElement>('h2, h3') ?? target)
+      }
       else if (how !== 'load' && (!hash || !samePage)) window.scrollTo({ top: 0, behavior })
       if (how !== 'load' && !hash) focusHeading()
     })
@@ -72,10 +75,13 @@ function normalizePath(pathname: string) {
 let followed = false
 
 /** Tells a screen reader which page this is, without moving the page. */
-function focusHeading() {
-  const heading = document.querySelector<HTMLElement>('#main h1')
-  if (!heading) return
-  if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1
+function focusHeading(heading = document.querySelector<HTMLElement>('#main h1'), tries = 60) {
+  if (!heading) {
+    // The travel part is its own download, so its heading can come a moment later.
+    if (tries && document.activeElement === document.body) setTimeout(() => focusHeading(undefined, tries - 1), 50)
+    return
+  }
+  if (!heading.matches('a, button') && !heading.hasAttribute('tabindex')) heading.tabIndex = -1
   heading.focus({ preventScroll: true })
 }
 

@@ -1,0 +1,307 @@
+{
+ "whole": {
+  "file": "spain-whole.webp",
+  "w": 360,
+  "h": 324,
+  "west": -8.03685,
+  "east": 4.22565,
+  "north": 43.63695,
+  "south": 35.13235
+ },
+ "spots": {
+  "albaicin": {
+   "file": "spain-albaicin.webp",
+   "size": 1200,
+   "west": -3.601589,
+   "east": -3.583811,
+   "north": 37.188082,
+   "south": 37.173918,
+   "box": [
+    -3.596933,
+    37.177627,
+    -3.588467,
+    37.184372
+   ]
+  },
+  "alcazar": {
+   "file": "spain-alcazar.webp",
+   "size": 1200,
+   "west": -6.000313,
+   "east": -5.982487,
+   "north": 37.390982,
+   "south": 37.376818,
+   "box": [
+    -5.995644,
+    37.380527,
+    -5.987156,
+    37.387272
+   ]
+  },
+  "alhambra": {
+   "file": "spain-alhambra.webp",
+   "size": 1200,
+   "west": -3.598889,
+   "east": -3.581111,
+   "north": 37.184582,
+   "south": 37.170418,
+   "box": [
+    -3.594233,
+    37.174127,
+    -3.585767,
+    37.180872
+   ]
+  },
+  "barcelona-airport": {
+   "file": "spain-barcelona-airport.webp",
+   "size": 1200,
+   "west": 2.059447,
+   "east": 2.097153,
+   "north": 41.311063,
+   "south": 41.282734,
+   "box": [
+    2.069322,
+    41.290155,
+    2.087278,
+    41.303645
+   ]
+  },
+  "barcelona-cathedral": {
+   "file": "spain-barcelona-cathedral.webp",
+   "size": 1200,
+   "west": 2.166961,
+   "east": 2.185839,
+   "north": 41.390982,
+   "south": 41.376817,
+   "box": [
+    2.171905,
+    41.380527,
+    2.180895,
+    41.387272
+   ]
+  },
+  "casa-batllo": {
+   "file": "spain-casa-batllo.webp",
+   "size": 1200,
+   "west": 2.15546,
+   "east": 2.17434,
+   "north": 41.398682,
+   "south": 41.384517,
+   "box": [
+    2.160405,
+    41.388227,
+    2.169395,
+    41.394972
+   ]
+  },
+  "casa-mila": {
+   "file": "spain-casa-mila.webp",
+   "size": 1200,
+   "west": 2.152259,
+   "east": 2.171141,
+   "north": 41.402382,
+   "south": 41.388217,
+   "box": [
+    2.157204,
+    41.391927,
+    2.166196,
+    41.398672
+   ]
+  },
+  "granada-cathedral": {
+   "file": "spain-granada-cathedral.webp",
+   "size": 1200,
+   "west": -3.607788,
+   "east": -3.590012,
+   "north": 37.183182,
+   "south": 37.169018,
+   "box": [
+    -3.603133,
+    37.172727,
+    -3.594667,
+    37.179472
+   ]
+  },
+  "la-rambla": {
+   "file": "spain-la-rambla.webp",
+   "size": 1200,
+   "west": 2.163661,
+   "east": 2.182539,
+   "north": 41.388482,
+   "south": 41.374317,
+   "box": [
+    2.168605,
+    41.378027,
+    2.177595,
+    41.384772
+   ]
+  },
+  "maria-luisa-park": {
+   "file": "spain-maria-luisa-park.webp",
+   "size": 1200,
+   "west": -5.997512,
+   "east": -5.979688,
+   "north": 37.381882,
+   "south": 37.367718,
+   "box": [
+    -5.992844,
+    37.371427,
+    -5.984356,
+    37.378172
+   ]
+  },
+  "metropol-parasol": {
+   "file": "spain-metropol-parasol.webp",
+   "size": 1200,
+   "west": -6.000814,
+   "east": -5.982986,
+   "north": 37.400382,
+   "south": 37.386218,
+   "box": [
+    -5.996145,
+    37.389927,
+    -5.987655,
+    37.396672
+   ]
+  },
+  "montjuic-castle": {
+   "file": "spain-montjuic-castle.webp",
+   "size": 1200,
+   "west": 2.155264,
+   "east": 2.174136,
+   "north": 41.370082,
+   "south": 41.355917,
+   "box": [
+    2.160207,
+    41.359627,
+    2.169193,
+    41.366372
+   ]
+  },
+  "montserrat": {
+   "file": "spain-montserrat.webp",
+   "size": 1200,
+   "west": 1.818161,
+   "east": 1.856039,
+   "north": 41.607363,
+   "south": 41.579034,
+   "box": [
+    1.828081,
+    41.586455,
+    1.846119,
+    41.599945
+   ]
+  },
+  "palau-de-la-musica": {
+   "file": "spain-palau-de-la-musica.webp",
+   "size": 1200,
+   "west": 2.16616,
+   "east": 2.18504,
+   "north": 41.394582,
+   "south": 41.380417,
+   "box": [
+    2.171105,
+    41.384127,
+    2.180095,
+    41.390872
+   ]
+  },
+  "park-guell": {
+   "file": "spain-park-guell.webp",
+   "size": 1200,
+   "west": 2.143357,
+   "east": 2.162243,
+   "north": 41.420682,
+   "south": 41.406517,
+   "box": [
+    2.148303,
+    41.410227,
+    2.157297,
+    41.416972
+   ]
+  },
+  "picasso-museum": {
+   "file": "spain-picasso-museum.webp",
+   "size": 1200,
+   "west": 2.171461,
+   "east": 2.190339,
+   "north": 41.392282,
+   "south": 41.378117,
+   "box": [
+    2.176405,
+    41.381827,
+    2.185395,
+    41.388572
+   ]
+  },
+  "plaza-de-espana": {
+   "file": "spain-plaza-de-espana.webp",
+   "size": 1200,
+   "west": -5.995812,
+   "east": -5.977988,
+   "north": 37.384182,
+   "south": 37.370018,
+   "box": [
+    -5.991144,
+    37.373727,
+    -5.982656,
+    37.380472
+   ]
+  },
+  "sagrada-familia": {
+   "file": "spain-sagrada-familia.webp",
+   "size": 1200,
+   "west": 2.164858,
+   "east": 2.183742,
+   "north": 41.410782,
+   "south": 41.396617,
+   "box": [
+    2.169804,
+    41.400327,
+    2.178796,
+    41.407072
+   ]
+  },
+  "santa-maria-del-mar": {
+   "file": "spain-santa-maria-del-mar.webp",
+   "size": 1200,
+   "west": 2.172461,
+   "east": 2.191339,
+   "north": 41.390682,
+   "south": 41.376517,
+   "box": [
+    2.177405,
+    41.380227,
+    2.186395,
+    41.386972
+   ]
+  },
+  "seville-cathedral": {
+   "file": "spain-seville-cathedral.webp",
+   "size": 1200,
+   "west": -6.002013,
+   "east": -5.984187,
+   "north": 37.392882,
+   "south": 37.378718,
+   "box": [
+    -5.997344,
+    37.382427,
+    -5.988856,
+    37.389172
+   ]
+  },
+  "seville-city": {
+   "file": "spain-seville-city.webp",
+   "size": 1200,
+   "west": -6.009016,
+   "east": -5.970984,
+   "north": 37.405107,
+   "south": 37.37489,
+   "box": [
+    -5.999055,
+    37.382805,
+    -5.980945,
+    37.397194
+   ]
+  }
+ }
+}

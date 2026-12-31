@@ -1,10 +1,10 @@
 import type { ReactNode } from "react"
 import { SiteLink } from "../../router"
 import { bits, clock, type Paid, type Row } from "../trip-model"
-import { Shots } from "./Article"
 import { DayNo, Icon, Miss, Rank, Sure, lineId, rowFor, some, span, useTrip, when } from "./ctx"
+import { Shots, ofRow } from "./Photos"
 import { Ways } from "./SpotMap"
-import { hasPage, infoOf, lead } from "./stops"
+import { hasPage, infoOf, lead, titleOf } from "./stops"
 import "./stop.css"
 
 const usd = (n: number) => "$" + n.toLocaleString("en-US", n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {})
@@ -44,12 +44,12 @@ export function StopPage({ r, mapped }: { r: Row; /** its map stands beside this
   return <article className="st">
     {(first || r.link) && <div className="st-w"><p><Say text={first} r={r} />{r.link && !info.links?.some(l => l.href === r.link!.href) && <> <a href={r.link.href} target="_blank" rel="noopener">{r.link.label}</a></>}</p></div>}
     <p className="st-go"><SiteLink href={href("", trip.opening && !told.things.has(r.id) ? "day-" + r.day.n : r.id)}>{trip.opening ? told.things.has(r.id) ? "Read it in the post" : `Read day ${r.day.n}` : `See it in day ${r.day.n}`}</SiteLink><SiteLink href={href("", lineId(r.id))}>On the timeline</SiteLink>{!mapped && <Ways r={r} />}</p>
-    <Shots photos={r.photos ?? []} plain={[r.name]} />
+    <Shots photos={ofRow(r)} />
     {t && (t.miles !== undefined || t.climbFeet !== undefined || t.minutes || t.timeText || t.level) && <section className="st-t"><h2>{t.name ?? "The walk"}</h2>
       <dl>{([t.miles !== undefined && [t.miles, `${t.miles === 1 ? "mile" : "miles"}${t.shape ? `, ${t.shape}` : ""}`], t.climbFeet !== undefined && [t.climbFeet.toLocaleString("en-US"), "feet of climbing"], t.minutes && !t.timeText && long(t.minutes)].filter(Boolean) as [string | number, string][]).map(([n, k]) => <div key={k}><dt>{k}</dt><dd>{n}</dd></div>)}</dl>
-      <p>{[t.level && `${end(t.level)}`, t.timeText && `${end(t.timeText)}`, t.part && `We walked part of it${t.lines ? ". The line on the map is the trail itself" : ""}.`].filter(Boolean).join(" ")}{t.source && <> <a href={t.source.href} target="_blank" rel="noopener">{t.source.label}</a></>}</p></section>}
+      <p>{[t.level && `${end(t.level)}`, t.timeText && `${end(t.timeText)}`, t.note ?? (t.part && `We walked part of it${t.lines ? ". The line on the map is the trail itself" : ""}.`)].filter(Boolean).join(" ")}{t.source && <> <a href={t.source.href} target="_blank" rel="noopener">{t.source.label}</a></>}</p></section>}
     <Things title="What we ate" l={ate} /><Things title="What we bought" l={info.bought ?? []} />
-    {b ? <Facts title={r.kind === "stay" || b.items.length < 2 ? "How we booked it" : `Booked: ${b.name}`} list={[b.line ? ["What", b.line] : undefined, b.date && ["Booked", date(b.date)], b.how && ["Through", b.how], paid && ["Paid", cost(paid)], b.cancel && ["Cancelling", b.cancel]]}>{trip.planning && <SiteLink className="st-all" href={href("", b.id)}>Everything we booked ahead</SiteLink>}</Facts>
+    {b ? <Facts title={r.kind === "stay" || b.items.length < 2 ? "How we booked it" : `Booked: ${b.name}`} list={[b.line ? ["What", b.line] : undefined, b.date && ["Booked", date(b.date)], b.how && ["Through", b.how], paid ? ["Paid", cost(paid)] : b.posted.length > 0 && ["Posted price", b.posted.map(p => end(`${usd(p.usd)} ${p.what}`)).join(" ")], b.cancel && ["Cancelling", b.cancel]]}>{trip.planning && <SiteLink className="st-all" href={href("", b.id)}>Everything we booked ahead</SiteLink>}</Facts>
       : <Facts title="What it cost" list={[paid ? ["Paid", cost(paid)] : r.price ? ["Paid", r.price] : undefined, !paid && !r.price && info.posted && ["Posted price", info.posted.map(p => end(`${cap(p.what)} ${usd(p.usd)}${p.for ? " " + p.for : ""}`)).join(" ") + (read && " " + read)]]} />}
     {(stay || nights.length > 0) && <Facts title="The stay" list={[nights.length > 0 && ["Nights", some(nights.length, "night") + ", " + nights.map(d => when(d.date).md).join(" and ").replace(/ and (?=.* and )/g, ", ")], stay?.checkIn && ["Check in", [stay.checkIn, stay.checkOut && "out by " + stay.checkOut].filter(Boolean).join(", ")], stay && stay.has.length > 0 && ["What it has", stay.has.map(end).join(" ")], stay && stay.fees.length > 0 && ["Posted fees", stay.fees.map(f => { const [n, ...rest] = f.what.replace(/, posted$/, "").split(", "); return end(`${cap(n)} ${usd(f.usd)} ${rest.join(", ")}`.trim()) }).join(" ")], stay?.note && ["While we were there", stay.note], from.length > 0 && ["From here", from.map((x, n) => <span key={x.name}>{n > 0 && ", "}<SiteLink href={x.to}>{x.name}</SiteLink></span>)]]} />}
     <Facts title="About the place" list={[...(info.know ?? []).map((k): Fact => [k.label, k.text]), info.address && ["Address", info.address]]} />
@@ -62,7 +62,7 @@ export function StopPage({ r, mapped }: { r: Row; /** its map stands beside this
 /** The title sits apart, because on a phone the map comes between it and the words */
 export function StopTop({ r }: { r: Row }) {
   const { trip, href } = useTrip(), s = r.segment, w = when(r.day.date), time = r.start || r.end ? span(r.start, r.end) : s.start && s.end ? `between ${clock(s.start)} and ${clock(s.end)}` : "", what = cap(r.meal ?? r.activity ?? r.kind)
-  const place = [r.at && !r.name.includes(r.at.name) ? r.at.name : "", r.area && r.area.name !== r.at?.name && !r.name.includes(r.area.name) ? r.area.name : ""].filter(Boolean).join(", ")
+  const place = [r.at && !titleOf(r).includes(r.at.name) ? r.at.name : "", r.area && r.area.name !== r.at?.name && !r.name.includes(r.area.name) ? r.area.name : ""].filter(Boolean).join(", ")
   return <header className="mt-top st-top"><p className="st-up"><SiteLink href={href("", "day-" + r.day.n)}><DayNo d={r.day} />{w.dow}, {w.md}</SiteLink>{time && <span>{time}</span>}</p>
-    <h1>{r.name} <Rank r={r} big /></h1><p className="mt-meta">{[what, place, trip.favorites?.includes(r.id) && !trip.ranksFinal && "One of our favorites"].filter(Boolean).join(". ")} <Sure k={r.known} /></p></header>
+    <h1>{titleOf(r)} <Rank r={r} big /></h1><p className="mt-meta">{[what, place, trip.favorites?.includes(r.id) && !trip.ranksFinal && "One of our favorites"].filter(Boolean).join(". ")} <Sure k={r.known} /></p></header>
 }

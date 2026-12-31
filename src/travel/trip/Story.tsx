@@ -1,6 +1,7 @@
 import { SiteLink } from "../../router"
 import { clock, type Day, type Row, type Segment } from "../trip-model"
 import { DayNo, Icon, Miss, OnMap, Rank, Sure, ToBooking, ToLine, ToThing, dayColor, dayKnown, span, useTrip, when } from "./ctx"
+import { Shots, Thumb, ofDay, ofRow } from "./Photos"
 const Paras = ({ t }: { t?: string }) => t ? <>{t.split(/\n\s*\n/).map((p, i) => <p key={i}>{p}</p>)}</> : null
 
 /** One thing. The better it ranks, the more room its photo gets. */
@@ -9,7 +10,7 @@ export function ThingItem({ r, deep }: { r: Row; deep?: boolean }) {
   // the place, unless the name already says it or it's where they slept that night or the night before
   const beds = trip.days.filter(d => d.n === r.day.n || d.n === r.day.n - 1).map(d => d.sleep), far = r.at && !beds.includes(r.stop) && !r.name.includes(r.at.name.split(" ")[0]) ? r.at.name : ""
   return <li id={r.id} className={"mt-th" + (big ? " big" : ph.length ? " pic" : "") + (r.at ? " at" : "")}>
-    {ph.length > 0 && <div className="mt-ph">{(big ? ph : ph.slice(0, 1)).map(p => <img key={p.src} src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" />)}</div>}
+    {big ? <Shots photos={ofRow(r)} /> : <Thumb r={r} />}
     <div><h4><Rank r={r} big={big} /><ToThing r={r}>{r.name}</ToThing> <Sure k={r.known} than={r.segment.known} /><ToBooking r={r} /></h4>
       {(far || t) && <p className="mt-meta">{far}{far && t && ", "}{t}</p>}
       {r.line && <p>{r.line}</p>}{(deep || !r.page) && <Paras t={r.story} />}{r.link && <p><a href={r.link.href} target="_blank" rel="noopener">{r.link.label}</a></p>}</div><div className="mt-go2"><ToLine id={r.id} name={r.name} className="mt-find" />{r.at && <OnMap r={r} />}</div></li>
@@ -28,7 +29,7 @@ export function Story() {
     const blank = d.segments.every(s => s.known === "slot")
     if (d.open) return <section key={d.n} className="mt-day slim" id={"day-" + d.n}><DayNo d={d} /><b>{w.dow}, {w.md}</b><Miss what={d.segments.map(s => s.ask)} /></section>
     return <section key={d.n} className="mt-day" id={"day-" + d.n}><header><ToLine id={"day-" + d.n} name={"Day " + d.n} className="mt-no-a"><DayNo d={d} big /></ToLine><div><h2>{d.title}</h2><p className="mt-meta">{w.dow}, {w.md}{bits && ". " + bits[0].toUpperCase() + bits.slice(1)} <Sure k={dayKnown(d)} /></p></div></header>
-      {d.photos?.map(p => <img key={p.src} className="mt-wide" src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" />)}<Paras t={d.story} />
+      <Shots photos={ofDay(d)} /><Paras t={d.story} />
       {!blank && d.segments.filter(s => s.known !== "slot").map(s => <SegmentBlock key={s.id} s={s} d={d} />)}<Miss what={d.segments.flatMap(s => [...s.things.map(t => t.ask), s.ask])} /></section> })}
     {draft && trip.asks?.length ? <section className="mt-asks" id="only-you"><h2>Only you know these</h2><ol>{trip.asks.map(a => <li key={a}>{a}</li>)}</ol></section> : trip.loose.length > 0 && <div className="mt-loose"><Miss what={trip.loose.map(t => `${t.ask} for “${t.name}”`)} /></div>}
   </div>

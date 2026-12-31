@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { SiteLink } from "../../router"
 import { activities, counted, meals, ranked, rows as toRows, type Page, type Trip } from "../trip-model"
 import { DayNo, Icon, Miss, TripCtx, dayColor, inPick, lineId, reveal, toldIn, useTrip, when, type PageId, type Pick } from "./ctx"
+import { AllPhotos, PhotoView } from "./Photos"
 import { Article, Closing, Opening, Planning, ToPlanning } from "./Article"
 import { Activities, Food, Ranked, Stays } from "./Lists"
 import { SegmentBlock, Story } from "./Story"
@@ -14,6 +15,7 @@ import { TripMap } from "./TripMap"
 import { pictureFor } from "./maps"
 import { tripPages } from "./pages"
 import "./trip.css"
+import "./access.css"
 import "./look.css"
 
 export type TripPagesProps = {
@@ -64,9 +66,9 @@ export function TripPages({ trip, drafts: draft = false, base, path, hash = "" }
   const list = stop ? [stop] : page === "food" ? meals(rows) : page === "activities" ? activities(rows) : page === "ranked" ? counted(rows) : page === "stays" ? rows.filter(r => r.kind === "stay") : sub ? rows.filter(r => sub.segments.includes(r.segment.id)) : rows
   const spots = list.some(r => r.at)
   return <TripCtx.Provider value={{ told, trip, rows, total: Math.max(counted(rows).length, ...rows.map(r => r.rank ?? 0)), draft, href: link, pick, setPick, open, setOpen, onLine, here: page }}>
-    <div className={"mt" + (spots ? "" : " solo") + (stop ? " one" : "")} data-page={stop ? "stop" : page || "trip"}><div className="mt-l">{stop ? <StopTop r={stop} /> : <Top title={meta.title} line={trip.opening && !page ? "" : meta.line} />}
+    <div className={"mt" + (spots ? "" : " solo") + (stop ? " one" : "")} data-page={stop ? "stop" : page || "trip"}><PhotoView><div className="mt-l">{spots && <button type="button" className="mt-skip" onClick={() => { const e = document.querySelector<HTMLElement>(".mt-r"); e?.scrollIntoView({ block: "center" }); e?.focus({ preventScroll: true }) }}>Go to the map</button>}{stop ? <StopTop r={stop} /> : <Top title={meta.title} line={trip.opening && !page ? "" : meta.line} />}
       {stop ? <StopPage key={page} r={stop} mapped={!!close} /> : page === "food" ? <Food /> : page === "activities" ? <Activities /> : page === "ranked" ? <Ranked /> : page === "stays" ? <Stays /> : sub ? <Sub p={sub} /> : trip.opening ? <><Timeline /><Planning /><Article /><Closing /></> : <><Timeline /><Story /></>}<More /></div>
-      {spots && <aside className="mt-r">{stop && close ? <SpotMap key={page} r={stop} spot={close} /> : <TripMap key={page} routes={!page || !!sub} pic={map} list={list} by={page === "ranked" ? "rank" : "day"} focus={focus}>{!page || sub ? <DayKey list={list.length} now={focus[0]} /> : null}</TripMap>}</aside>}</div></TripCtx.Provider>
+      {spots && <aside className="mt-r" aria-label="Map" tabIndex={-1}>{stop && close ? <SpotMap key={page} r={stop} spot={close} /> : <TripMap key={page} routes={!page || !!sub} pic={map} list={list} by={page === "ranked" ? "rank" : "day"} focus={focus}>{!page || sub ? <DayKey list={list.length} now={focus[0]} /> : null}</TripMap>}</aside>}</PhotoView></div></TripCtx.Provider>
 }
 function Top({ title, line }: { title: string; line: string }) {
   const { trip, rows, draft, href, here } = useTrip(), plans = counted(rows).filter(r => r.known === "planned").length, a = when(trip.start), b = when(trip.end), n = counted(rows).length, places = new Set(rows.filter(r => r.kind !== "travel" && r.known !== "lead").map(r => r.stop).filter(Boolean)).size, m = counted(meals(rows)).length, one = ranked(rows)[0]
@@ -74,6 +76,7 @@ function Top({ title, line }: { title: string; line: string }) {
     <h1>{title}</h1>{line && <p className="mt-line">{line}</p>}
     {!here && trip.opening && <><p className="mt-meta mt-when">{a.md} to {b.md}, {b.y}</p><ToPlanning /><Opening /></>}
     {!here && <dl className="mt-num">{([[trip.days.length, "days"], [n, (n === 1 ? "thing" : "things") + (trip.plans ? "" : " done")], [places, places === 1 ? "stop" : "stops"], [m, m === 1 ? "meal" : "meals"]] as [number, string][]).filter(x => x[0]).map(([v, t]) => <div key={t}><dt>{t}</dt><dd>{v}</dd></div>)}</dl>}
+    {!here && <AllPhotos />}
     {!here && !trip.opening && <p className="mt-meta">{a.md} to {b.md}, {b.y}{one && <>. Number 1: <SiteLink href={href("", one.id)}>{one.name}</SiteLink></>}</p>}
     {!here && draft && plans > 1 && <p className="mt-miss"><i aria-hidden="true" />{plans === n ? "All" : plans} of {n} are plan only: did they happen?</p>}
     </header>

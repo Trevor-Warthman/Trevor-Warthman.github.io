@@ -17,7 +17,7 @@ export type Known =
   | "lead" // mentioned, but the details or the place still need checking
   | "slot" // a gap: we know something belongs here, not what
 
-export type Photo = { src: string; alt: string; w: number; h: number; /** the same photo, small enough for a phone */ small?: string }
+export type Photo = { src: string; alt: string; w: number; h: number; /** the same photo, small enough for a phone */ small?: string; /** and as small as a stamp, for the map and the lists */ tiny?: string }
 export type Link = { label: string; href: string }
 
 /** Level 1 on the map. A big place you'd name to a friend: Haleakalā, Kīhei, Hāna. */
@@ -96,7 +96,7 @@ export type Paid = { usd: number; for?: string; about?: boolean }
 /** A price an official page listed, never what we paid */
 export type Price = { what: string; usd: number }
 /** A walk: numbers from the page in `source`, and its real line on the ground. `part` when we did some of it: the line is the trail, not how far we got */
-export type Trail = { name?: string; miles?: number; climbFeet?: number; minutes?: number; timeText?: string; shape?: string; level?: string; part?: boolean; source?: Link; lines?: LngLat[][] }
+export type Trail = { name?: string; miles?: number; climbFeet?: number; minutes?: number; timeText?: string; shape?: string; level?: string; part?: boolean; note?: string; source?: Link; lines?: LngLat[][]; start?: LngLat; end?: LngLat; startName?: string; endName?: string; marks?: { name: string; at: LngLat }[]; /** the ground along the walk, evenly spaced */ heights?: { miles: number; feet: number[] } }
 type Had = { what: string; note?: string; usd?: number }
 /** What a stop's own page shows beyond its line in the note. Every part is optional and shows only when it's there */
 export type StopInfo = { did?: string; trail?: Trail; ate?: Had[]; bought?: Had[]; paid?: Paid; posted?: (Price & { for?: string })[]; know?: { label: string; text: string }[]; address?: string; /** search words for a maps link */ maps?: string; links?: Link[]; noDrive?: boolean }

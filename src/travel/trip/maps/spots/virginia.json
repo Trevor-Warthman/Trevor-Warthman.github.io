@@ -1,0 +1,74 @@
+{
+ "spots": {
+  "charlottesville": {
+   "file": "virginia-charlottesville.webp",
+   "size": 1200,
+   "west": -78.498081,
+   "east": -78.459719,
+   "north": 38.045107,
+   "south": 38.01489,
+   "box": [
+    -78.488034,
+    38.022805,
+    -78.469766,
+    38.037194
+   ]
+  },
+  "endless-wall": {
+   "file": "virginia-endless-wall.webp",
+   "size": 1200,
+   "west": -81.076524,
+   "east": -81.031536,
+   "north": 38.076155,
+   "south": 38.040731,
+   "box": [
+    -81.064742,
+    38.051698,
+    -81.043318,
+    38.065192
+   ]
+  },
+  "public-fish-oyster": {
+   "file": "virginia-public-fish-oyster.webp",
+   "size": 1200,
+   "west": -78.497191,
+   "east": -78.479209,
+   "north": 38.038382,
+   "south": 38.024218,
+   "box": [
+    -78.492482,
+    38.027927,
+    -78.483918,
+    38.034672
+   ]
+  },
+  "the-doyle": {
+   "file": "virginia-the-doyle.webp",
+   "size": 1200,
+   "west": -78.496591,
+   "east": -78.478609,
+   "north": 38.038182,
+   "south": 38.024018,
+   "box": [
+    -78.491882,
+    38.027727,
+    -78.483318,
+    38.034472
+   ]
+  },
+  "university-of-virginia": {
+   "file": "virginia-university-of-virginia.webp",
+   "size": 1200,
+   "west": -78.512292,
+   "east": -78.494308,
+   "north": 38.042682,
+   "south": 38.028517,
+   "box": [
+    -78.507582,
+    38.032227,
+    -78.499018,
+    38.038972
+   ]
+  }
+ }
+}

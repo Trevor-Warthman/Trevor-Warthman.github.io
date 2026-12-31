@@ -36,10 +36,10 @@ const where = (thing: Thing) => { const spot = area(thing.place); return [spot &
 /* "Dinner at The Corner Cafe" is The Corner Cafe here, so somewhere we ate twice is listed once */
 const title = (thing: Thing) => thing.kind === 'food' ? thing.name.replace(/^(Breakfast|Brunch|Lunch|Dinner|Snack|Coffee) at (?!an? )/, '') : thing.name
 /* time at the hotel, errands and quick breaks go last, never at the top of a list */
-const minor = (thing: Thing) => thing.sub === 'stay' ? 0 : /\b(hotel|resort|pool)\b/i.test(thing.name) ? 2 : Number(/\b(hotel|resort|lodge)\b/i.test(thing.place) || /\brun$|^Break at|^Walked around|\bstore$/i.test(thing.name) || /\bairport\b/i.test(thing.line ?? ''))
+const minor = (thing: Thing) => thing.sub === 'stay' ? 0 : /\b(hotel|resort|pool)\b/i.test(thing.name) ? 2 : Number(/\b(hotel|resort|lodge)\b/i.test(thing.place) || /\brun$|^Break at|^Walked around|\bstore$/i.test(thing.name) || /^an? |\bat an? |^(Breakfast|Brunch|Lunch|Dinner|Coffee)$/i.test(thing.name) || /\bairport\b/i.test(thing.line ?? ''))
 /* lines that lean on the rest of the trip make no sense on their own here */
 const aside = /\b(the lodge|the hotel|airport|home)\b/i
-const real = (photo?: Photo): Pic | undefined => photo && { src: photo.src, alt: photo.alt }
+const real = (photo?: Photo): Pic | undefined => photo && { src: photo.small ?? photo.src, alt: photo.alt }
 
 /* Malta, in Malta, says how much is there instead */
 const some = (travel: Travel, thing: Thing) => { const n = travel.places.find((place) => place.id === thing.id)?.things.length ?? 0; return n ? `${n} ${n === 1 ? 'thing' : 'things'}` : '' }
@@ -52,7 +52,7 @@ export function groups(travel: Travel): Group[] {
       const { things, ranked } = travel.list(kind.id, sub.id)
       if (!things.length) return []
       const last = new Map(things.map((thing) => [thing.id, minor(thing)]))
-      const items = things.filter((thing, i) => things.findIndex((x) => title(x) === title(thing) && x.trip === thing.trip) === i).map((thing): Item => ({
+      const items = things.filter((thing, i) => things.findIndex((x) => title(x) === title(thing) && (x.trip === thing.trip || (where(x) === where(thing) && sub.id !== 'area'))) === i).map((thing): Item => ({
         id: thing.id, name: title(thing), under: where(thing) || (sub.id === 'area' ? some(travel, thing) : ''), sure: thing.sure, trip: thing.tripName, line: aside.test(thing.line ?? '') ? undefined : thing.line, href: thing.href,
         pic: real(thing.photo), rank: things.indexOf(thing) < ranked ? things.indexOf(thing) + 1 : undefined,
       }))

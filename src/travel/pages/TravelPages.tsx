@@ -9,10 +9,11 @@ import { Home } from './home'
 import { hasPhotos } from './routes'
 import { colors, own } from './home/shared'
 import './travel.css'
+import './access.css'
 import './look.css'
 import './phone.css'
 
-const Pic = ({ photo, sizes }: { photo: Photo; sizes?: string }) => <img src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} loading="lazy" sizes={sizes} />
+const Pic = ({ photo, sizes }: { photo: Photo; sizes?: string }) => <img src={photo.small ?? photo.src} alt={photo.alt} width={photo.w} height={photo.h} loading="lazy" sizes={sizes} />
 const span = (trip: Trip) => `${monthYear(trip.start)}, ${dayCount(trip)} days`
 
 /* ---- the travel menu ---- */

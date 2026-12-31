@@ -1,0 +1,83 @@
+{
+ "whole": {
+  "file": "chicago-whole.webp",
+  "w": 360,
+  "h": 270,
+  "west": -88.11974,
+  "east": -87.50903,
+  "north": 42.10504,
+  "south": 41.76452
+ },
+ "spots": {
+  "alis-nihari-bbq": {
+   "file": "chicago-alis-nihari-bbq.webp",
+   "size": 1200,
+   "west": -87.70383,
+   "east": -87.68477,
+   "north": 42.004882,
+   "south": 41.990717,
+   "box": [
+    -87.698838,
+    41.994427,
+    -87.689762,
+    42.001172
+   ]
+  },
+  "art-institute": {
+   "file": "chicago-art-institute.webp",
+   "size": 1200,
+   "west": -87.642924,
+   "east": -87.604876,
+   "north": 41.893563,
+   "south": 41.865234,
+   "box": [
+    -87.632959,
+    41.872655,
+    -87.614841,
+    41.886145
+   ]
+  },
+  "lincoln-park": {
+   "file": "chicago-lincoln-park.webp",
+   "size": 1200,
+   "west": -87.655311,
+   "east": -87.614689,
+   "north": 41.955107,
+   "south": 41.92489,
+   "box": [
+    -87.644672,
+    41.932805,
+    -87.625328,
+    41.947194
+   ]
+  },
+  "medieval-times": {
+   "file": "chicago-medieval-times.webp",
+   "size": 1200,
+   "west": -88.12154,
+   "east": -88.04526,
+   "north": 42.061722,
+   "south": 42.005065,
+   "box": [
+    -88.101562,
+    42.019909,
+    -88.065238,
+    42.046888
+   ]
+  },
+  "the-606": {
+   "file": "chicago-the-606.webp",
+   "size": 1200,
+   "west": -87.761025,
+   "east": -87.627725,
+   "north": 41.963489,
+   "south": 41.864293,
+   "box": [
+    -87.726113,
+    41.895013,
+    -87.662637,
+    41.932802
+   ]
+  }
+ }
+}

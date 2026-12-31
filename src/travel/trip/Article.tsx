@@ -1,6 +1,7 @@
 import { SiteLink } from "../../router"
-import { best, bits, clock, type Booking, type Day, type Photo, type Row, type Segment } from "../trip-model"
+import { best, bits, clock, type Booking, type Day, type Row, type Segment } from "../trip-model"
 import { DayNo, Days, Icon, Miss, Rank, Sure, ToBooking, ToLine, ToThing, dayColor, dayKnown, lineId, paragraphs, reveal, rowFor, span, useTrip, when } from "./ctx"
+import { Shots, ofDay, ofRow, ofTrip } from "./Photos"
 
 /** Words from article.md, with their links. A place opens on the map, anything else goes to its line on the timeline. */
 function Words({ text, day, money }: { text: string; day?: Day; /** prices stand out */ money?: boolean }) {
@@ -22,7 +23,7 @@ function Words({ text, day, money }: { text: string; day?: Day; /** prices stand
     const id = s?.id ?? r!.id, at = s ? own.some(x => x.at) : !!r!.at, on = s ? pick.kind === "group" && pick.id === s.id : at && pick.kind === "stop" && pick.id === r!.stop
     const here = r && !s && day && r.day.n === day.n && told.things.has(r.id) && !seen.has(r.id)
     if (r && !s) seen.add(r.id)
-    return <SiteLink key={i} id={here ? r!.id : undefined} className={"mt-w" + (on ? " on" : "")} style={{ ["--c" as string]: dayColor((r ?? own[0])?.day.n ?? day?.n ?? 1) }} href={href("", lineId(id))} title={at ? "Show on the map" : "Show on the timeline"}
+    return <SiteLink key={i} id={here ? r!.id : undefined} aria-current={on || undefined} className={"mt-w" + (on ? " on" : "")} style={{ ["--c" as string]: dayColor((r ?? own[0])?.day.n ?? day?.n ?? 1) }} href={href("", lineId(id))} title={at ? "Show on the map" : "Show on the timeline"}
       onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || !at) { if (!at) onLine(id); return } e.preventDefault(); setPick(on ? { kind: "all" } : s ? { kind: "group", id: s.id } : { kind: "stop", id: r!.stop! }) }}>{b.text}</SiteLink>
   })}</>
 }
@@ -30,18 +31,10 @@ const Para = ({ text, day, anchor, at }: { text: string; day?: Day; anchor?: str
   ? <ul className="mt-p" id={anchor} data-at={at}>{text.split("\n").map(l => <li key={l}><Words text={l.replace(/^- /, "")} day={day} /></li>)}</ul>
   : text.startsWith("### ") ? <h3 id={anchor}>{text.slice(4)}</h3> : <p className="mt-p" id={anchor} data-at={at}><Words text={text} day={day} /></p>
 
-/** Photos side by side at one height, two or three to a row. Words someone wrote for one sit under it; a stop's own name was just read above. */
-export function Shots({ photos, plain }: { photos: Photo[]; plain?: string[] }) {
-  if (!photos.length) return null
-  const per = photos.length === 1 ? 1 : photos.length === 2 || photos.length === 4 ? 2 : 3, rows = Array.from({ length: Math.ceil(photos.length / per) }, (_, i) => photos.slice(i * per, i * per + per))
-  return <div className="mt-shots">{rows.map(l => <div key={l[0].src}>{l.map(p => { const r = p.w / p.h || 1.5; return <figure key={p.src} style={{ flex: `${r} 1 0`, ...(l.length === 1 && r < 1 ? { maxWidth: `min(100%, ${Math.round(74 * r)}vh)` } : {}) }}>
-    <img src={p.small ?? p.src} srcSet={p.small ? `${p.small} 900w, ${p.src} ${p.w}w` : undefined} sizes={`(max-width: 899px) ${Math.round(100 / l.length)}vw, ${Math.round(50 / l.length)}vw`} alt={p.alt} width={p.w} height={p.h} loading="lazy" />{p.alt && !plain?.includes(p.alt) && <figcaption>{p.alt}</figcaption>}</figure> })}</div>)}</div>
-}
-
 /** The beginning of the post, right under its title */
 export function Opening() {
-  const { trip } = useTrip()
-  return <div className="mt-art" id="opening">{trip.cover && <Shots photos={[trip.cover]} plain={[trip.title]} />}{paragraphs(trip.opening).map(p => <Para key={p} text={p} />)}</div>
+  const { rows, trip } = useTrip()
+  return <div className="mt-art" id="opening">{trip.cover && <Shots photos={ofTrip(trip, rows).slice(0, 1)} all={ofTrip(trip, rows)} />}{paragraphs(trip.opening).map(p => <Para key={p} text={p} />)}</div>
 }
 const lines = (t = "") => paragraphs(t).filter(p => p.startsWith("- ")).flatMap(p => p.split("\n")).map(x => x.slice(2))
 /** At the top, straight to what was booked */
@@ -82,11 +75,11 @@ export function Article() {
     const w = when(d.date), slept = trip.stops.find(s => s.id === d.sleep), up = [d.wake && "up at " + clock(d.wake), d.bed && "bed at " + clock(d.bed)].filter(Boolean).join(", "), stay = rows.find(r => r.kind === "stay" && r.stop === d.sleep)
     const paras = paragraphs(d.story), T = rows.filter(r => r.day.n === d.n && r.known !== "slot"), seen = new Set<string>()
     const told_ = paras.map(p => { const l = bits(p).map(b => b.id ? rowFor(rows, b.id, d.n, seen) : undefined).filter((r): r is Row => !!r && r.day.n === d.n && !seen.has(r.id)); l.forEach(r => seen.add(r.id)); return l })
-    const late = T.filter(r => !seen.has(r.id)).flatMap(r => r.photos ?? [])
+    const late = T.filter(r => !seen.has(r.id)).flatMap(ofRow), all = [...ofDay(d), ...told_.flat().flatMap(ofRow), ...late]
     return <section key={d.n} className="mt-day" id={"day-" + d.n}><header><ToLine id={"day-" + d.n} name={"Day " + d.n} className="mt-no-a"><DayNo d={d} big /></ToLine><div><h2>{d.title}</h2><p className="mt-meta">{w.dow}, {w.md}{up && ". U" + up.slice(1)}{slept && <>. Slept at {stay ? <SiteLink href={href("stays", stay.id)}>{slept.name}</SiteLink> : slept.name}</>} <Sure k={dayKnown(d)} /></p></div></header>
       <div className="mt-art">{paras.map((p, i) => {
         const parts = d.segments.map(s => s.id).filter(id => told.parts.get(id) === i), near = told_[i].filter(r => r.at), at = (near.length || i ? near : T.filter(r => r.at)).map(r => r.id).join(",") /* a day that opens with no place shows all of the day */
-        return <div key={p}>{parts.slice(1).map(id => <span key={id} id={id} />)}<Para text={p} day={d} anchor={parts[0]} at={at || undefined} />{i === 0 && <Shots photos={d.photos ?? []} plain={[d.title]} />}<Shots photos={told_[i].flatMap(r => r.photos ?? [])} plain={told_[i].map(r => r.name)} /></div> })}<Shots photos={late} plain={[]} /></div>
+        return <div key={p}>{parts.slice(1).map(id => <span key={id} id={id} />)}<Para text={p} day={d} anchor={parts[0]} at={at || undefined} />{i === 0 && <Shots photos={ofDay(d)} all={all} />}<Shots photos={told_[i].flatMap(ofRow)} all={all} /></div> })}<Shots photos={paras.length ? late : [...ofDay(d), ...late]} all={all} /></div>
       <Light d={d} />{draft && <Miss what={d.segments.flatMap(s => [...s.things.map(t => t.ask), s.ask])} />}</section> })}
     {draft && trip.asks?.length ? <section className="mt-asks" id="only-you"><h2>Only you know these</h2><ol>{trip.asks.map(a => <li key={a}>{a}</li>)}</ol></section> : null}
   </div>

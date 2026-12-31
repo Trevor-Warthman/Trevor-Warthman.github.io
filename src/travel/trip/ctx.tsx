@@ -1,5 +1,6 @@
 import { createContext, useContext, type ReactNode } from "react"
 import { SiteLink } from "../../router"
+import { focusOn } from "./focus"
 import { subWord } from "../pages/read"
 import { activityWords, bits, clock, type Activity, type Booking, type Day, type Known, type Row, type Trip } from "../trip-model"
 
@@ -34,7 +35,7 @@ export const when = (iso: string) => { const [y, m, d] = iso.split("-").map(Numb
 export const span = (a?: string, b?: string) => a && b ? `${clock(a)} to ${clock(b)}` : a ? clock(a) : b ? `Until ${clock(b)}` : ""
 export const some = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`
 
-export const DayNo = ({ d, big }: { d: Day; big?: boolean }) => <i className={"mt-no" + (big ? " big" : "")} style={{ background: dayColor(d.n) }}>{d.n}</i>
+export const DayNo = ({ d, big }: { d: Day; big?: boolean }) => <i className={"mt-no" + (big ? " big" : "")} style={{ background: dayColor(d.n) }}><span className="mt-sr">Day </span>{d.n}</i>
 /** How good it was: its place across the whole trip */
 export function Rank({ r, big }: { r: { rank?: number }; big?: boolean }) {
   const { total } = useTrip()
@@ -52,7 +53,7 @@ export const dayKnown = (d: Day): Known | undefined => { const k = new Set(d.seg
 export const Sure = ({ k, than }: { k?: Known; than?: Known }) => (useTrip().draft || k === "planned") && k && k !== than && sure[k] ? <em className="mt-sure">{sure[k]}</em> : null
 /** Bring a spot into view and mark it for a moment. The page also runs this when the address changes. */
 export function reveal(id: string, jump = false) {
-  setTimeout(() => { const e = document.getElementById(id); if (!e) return; e.scrollIntoView({ block: e.matches("li, .mt-w, .mt-p") && e.offsetHeight < innerHeight * .4 ? "center" : "start", behavior: jump || calm() ? "instant" : "smooth" }); const m = (e.matches(".mt-day") && e.querySelector("header")) || e; m.classList.remove("mt-found"); void m.offsetWidth; m.classList.add("mt-found"); setTimeout(() => m.classList.remove("mt-found"), 2600) }, 60)
+  setTimeout(() => { const e = document.getElementById(id); if (!e) return; e.scrollIntoView({ block: e.matches("li, .mt-w, .mt-p") && e.offsetHeight < innerHeight * .4 ? "center" : "start", behavior: jump || calm() ? "instant" : "smooth" }); const m = (e.matches(".mt-day") && e.querySelector("header")) || e; m.classList.remove("mt-found"); void m.offsetWidth; m.classList.add("mt-found"); focusOn(e); setTimeout(() => m.classList.remove("mt-found"), 2600) }, 60)
 }
 /** Link to a thing's own page */
 export function ToThing({ r, className, children, onClick }: { r: Row; className?: string; children: ReactNode; onClick?: () => void }) {

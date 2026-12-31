@@ -14,16 +14,8 @@ class Caught extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
   static getDerivedStateFromError() { return { failed: true } }
   again = () => window.location.reload()
-  componentDidCatch() {
-    window.addEventListener('online', this.again)
-    // Once by itself: a new version of the site has new file names, and a fresh page knows them.
-    try {
-      const last = Number(window.sessionStorage.getItem('tw.reloaded') ?? 0)
-      if (navigator.onLine === false || Date.now() - last < 60000) return
-      window.sessionStorage.setItem('tw.reloaded', String(Date.now()))
-      this.again()
-    } catch { /* the button is still there */ }
-  }
+  // A newer version of the site is handled in travel/load.ts, which opens the page again by itself.
+  componentDidCatch() { window.addEventListener('online', this.again) }
   componentWillUnmount() { window.removeEventListener('online', this.again) }
   render() {
     if (!this.state.failed) return this.props.children

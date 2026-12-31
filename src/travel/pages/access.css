@@ -1,0 +1,13 @@
+/* For people on a keyboard, with big text, less motion or their own colors. Loads after home.css and travel.css. */
+.hx-top{overflow:clip}
+/* five seconds, then it rests */
+.hx-ball a.is-on i::after{animation-iteration-count:2}
+.hx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hx-flat{pointer-events:auto;display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px!important;max-width:22em}.hx-flat a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;border-bottom:2px solid var(--gold)}
+/* gold can't be seen on white */
+.tv-page :focus-visible{outline-color:#2f6bff}
+.tv .tv-choices [aria-pressed=true]{border-color:#b98a35}
+.tv-page :is(a,button){scroll-margin-top:calc(var(--bar) + 14px)}
+.ks li{overflow-wrap:break-word}
+@media(max-width:359px){.ks-row{grid-template-columns:minmax(0,1fr)!important}.ks-row>li{grid-column:1/-1!important}.ks-rest>ul{columns:1!important}.ks-row>li>div,.ks-row>.is-right>div{padding-left:var(--g)!important}}
+@media(forced-colors:active){.hx-ball a i,.tv-n{forced-color-adjust:none}}

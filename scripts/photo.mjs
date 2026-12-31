@@ -6,6 +6,8 @@ import { pathToFileURL } from 'node:url'
 
 /** photo.jpg has its phone size in photo-small.jpg */
 export const smaller = (path) => path.replace(/(\.\w+)$/, '-small$1')
+/** and a stamp for the map and the lists in photo-tiny.jpg */
+export const tiniest = (path) => path.replace(/(\.\w+)$/, '-tiny$1')
 
 /** The parts before the picture data: [marker, start, end] */
 function parts(b) {

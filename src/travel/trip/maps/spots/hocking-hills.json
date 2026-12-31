@@ -1,0 +1,60 @@
+{
+ "spots": {
+  "58-west": {
+   "file": "hocking-hills-58-west.webp",
+   "size": 1200,
+   "west": -82.428367,
+   "east": -82.391633,
+   "north": 39.553563,
+   "south": 39.525234,
+   "box": [
+    -82.418746,
+    39.532655,
+    -82.401254,
+    39.546145
+   ]
+  },
+  "hocking-hike": {
+   "file": "hocking-hills-hocking-hike.webp",
+   "size": 1200,
+   "west": -82.571841,
+   "east": -82.498959,
+   "north": 39.435152,
+   "south": 39.378839,
+   "box": [
+    -82.549282,
+    39.393592,
+    -82.521518,
+    39.420407
+   ]
+  },
+  "postcard-cabins": {
+   "file": "hocking-hills-postcard-cabins.webp",
+   "size": 1200,
+   "west": -82.331141,
+   "east": -82.294459,
+   "north": 39.454263,
+   "south": 39.425934,
+   "box": [
+    -82.321534,
+    39.433355,
+    -82.304066,
+    39.446845
+   ]
+  },
+  "zaleski-loop": {
+   "file": "hocking-hills-zaleski-loop.webp",
+   "size": 1200,
+   "west": -82.37555,
+   "east": -82.26254,
+   "north": 39.367099,
+   "south": 39.279677,
+   "box": [
+    -82.345952,
+    39.306344,
+    -82.292138,
+    39.340455
+   ]
+  }
+ }
+}

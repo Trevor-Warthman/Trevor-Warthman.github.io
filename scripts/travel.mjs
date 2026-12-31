@@ -10,7 +10,7 @@ import { kinds } from '../src/travel/pages/read.ts'
 import { travelRoutes } from '../src/travel/pages/routes.ts'
 import { tripPages } from '../src/travel/trip/pages.ts'
 import { stopPages } from '../src/travel/trip/stops.ts'
-import { phoneData, smaller } from './photo.mjs'
+import { phoneData, smaller, tiniest } from './photo.mjs'
 import { check, publicTrip, rows } from '../src/travel/trip-model.ts'
 
 const repoDir = resolve('content/travel')
@@ -99,7 +99,7 @@ export function readTrip(dir, id) {
     const size = imageSize(path)
     if (!size) problems.push(`The photo ${photo.src} isn't a jpg, png or webp`)
     else Object.assign(photo, size)
-    if (dir.startsWith(repoDir) && phoneData(readFileSync(path))) problems.push(`The photo ${photo.src} still holds phone data, like where it was taken. Bring it in with npm run trip`)
+    if (dir.startsWith(repoDir) && [path, smaller(path), tiniest(path)].some((file) => existsSync(file) && phoneData(readFileSync(file)))) problems.push(`The photo ${photo.src} still holds phone data, like where it was taken. Bring it in with npm run trip`)
   }
   return { trip, problems, skipped, file }
 }
@@ -134,9 +134,10 @@ export function asCode(trips) {
   const photos = new Map(), name = (path) => { if (!photos.has(path)) photos.set(path, `photo${photos.size}`); return `@@${photos.get(path)}@@` }
   const data = trips.map(({ folder, ...trip }) => {
     for (const photo of photosOf(trip)) {
-      const path = join(folder, 'photos', photo.src), small = smaller(path)
+      const path = join(folder, 'photos', photo.src), small = smaller(path), tiny = tiniest(path)
       photo.src = name(path)
       if (existsSync(small)) photo.small = name(small)
+      if (existsSync(tiny)) photo.tiny = name(tiny)
     }
     return trip
   })

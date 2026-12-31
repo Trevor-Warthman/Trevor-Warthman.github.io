@@ -26,3 +26,22 @@
 .mt-day[id^=day-]>header .mt-no.big{font-size:44px;min-width:36px;height:46px}
 .mt .mt-num dd{font-size:36px}
 }
+/* one stop's page: a block of its day's color with the day's number in the corner. The number's own square, which has the color, is stretched to fill the block */
+.mt.one .st-top{position:relative;z-index:0;color:#111;margin:0 calc(clamp(16px,3.4vw,56px)*-1);padding:0 clamp(16px,3.4vw,56px) 22px}
+.mt.one .st-up .mt-no{position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;width:auto;height:auto;place-items:start end;padding:18px 20px;box-sizing:border-box;font:800 60px/1 var(--mf);letter-spacing:-.06em}
+.mt.one .st-up{color:#111;padding-top:14px!important;padding-right:70px}
+.mt.one .st-top .mt-meta,.mt.one .st-top .mt-sure{color:#111}
+.mt.one .st-top :focus-visible{outline-color:#111}
+.mt.one .st-top h1{font-weight:800;padding-right:44px;margin-top:10px;overflow-wrap:break-word}
+.mt.one .st{padding-top:22px}
+.mt .st h2{font:800 25px/1.12 var(--mf);letter-spacing:-.04em}
+.mt .st-t dd{font:800 44px/1 var(--mf);letter-spacing:-.05em}
+.mt .st-h h2{font:700 17px/1.3 var(--mf);letter-spacing:-.01em}
+@media(max-width:899px){
+.mt.one .st-top{margin:0;padding:0 16px 16px}
+.mt.one .st-up{padding-top:8px!important;padding-right:56px}
+.mt.one .st-up .mt-no{padding:12px 14px;font-size:48px;width:auto;height:auto}
+.mt.one .st{padding-top:4px}
+.mt.one .st-top h1{padding-right:0}
+.mt .st h2{font-size:23px}
+}
