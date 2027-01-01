@@ -25,7 +25,7 @@ export type Group = { id: Kind; word: string; href: string; color: string; count
 export const colors: Record<Kind, string> = { places: '#2fa9cc', food: '#e8703a', outdoors: '#86aa28', sights: '#a878ea', fun: '#e8628f' }
 export const own: Partial<Record<Sub, string>> = {
   hike: '#86aa28', beach: '#d9a441', water: '#4f8ff0', wildlife: '#1fae8c',
-  area: '#2fa9cc', stay: '#6fc3dd', breakfast: '#f2a06f', lunch: '#e8703a', dinner: '#ee8a55', snack: '#f4b48c', drinks: '#f2a06f',
+  area: '#2fa9cc', stay: '#6fc3dd', breakfast: '#f2a06f', lunch: '#e8703a', dinner: '#ee8a55', snack: '#f4b48c', drinks: '#f2a06f', food: '#ee8a55',
   view: '#a878ea', landmark: '#bd97f0', museum: '#d0b3f5', garden: '#b388ec', drive: '#c5a4f2', sight: '#d0b3f5',
   show: '#e8628f', event: '#ee86a9', game: '#f3a6c0', shop: '#eb749c',
 }

@@ -29,7 +29,7 @@ type SubKind = { id: Sub; word: string; path: string }
 const subs = (...list: [Sub, string][]): SubKind[] => list.map(([id, word]) => ({ id, word, path: word.toLowerCase().replace(/ /g, '-') }))
 export const kinds: { id: Kind; word: string; path: string; many: string; subs: SubKind[] }[] = [
   { id: 'places', word: 'Places', path: 'places', many: 'places', subs: subs(['area', 'Towns and areas'], ['stay', 'Where we slept']) },
-  { id: 'food', word: 'Food', path: 'food', many: 'foods', subs: subs(['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['dinner', 'Dinner'], ['snack', 'Snacks'], ['drinks', 'Drinks']) },
+  { id: 'food', word: 'Food', path: 'food', many: 'foods', subs: subs(['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['dinner', 'Dinner'], ['snack', 'Snacks'], ['drinks', 'Drinks'], ['food', 'More food']) },
   { id: 'outdoors', word: 'Outdoors', path: 'outdoors', many: 'things outdoors', subs: subs(['hike', 'Hikes'], ['beach', 'Beaches'], ['water', 'Water'], ['wildlife', 'Wildlife']) },
   { id: 'sights', word: 'Sights', path: 'sights', many: 'sights', subs: subs(['view', 'Views'], ['landmark', 'Landmarks'], ['museum', 'Museums'], ['garden', 'Parks and gardens'], ['drive', 'Drives and rides'], ['sight', 'More sights']) },
   { id: 'fun', word: 'Fun', path: 'fun', many: 'fun things', subs: subs(['show', 'Shows and music'], ['event', 'Events'], ['game', 'Games'], ['shop', 'Shops']) },

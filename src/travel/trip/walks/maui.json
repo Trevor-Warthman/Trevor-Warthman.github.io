@@ -11,5 +11,14 @@
  "halemauu-hike": {
   "miles": 7.4,
   "to": "to the cabin and back"
+ },
+ "ohai-trail": {
+  "miles": 1.2,
+  "shape": "loop"
+ },
+ "hosmer-grove": {
+  "miles": 0.54,
+  "climb": 50,
+  "shape": "loop"
  }
 }

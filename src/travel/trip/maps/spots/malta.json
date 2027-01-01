@@ -1,19 +1,5 @@
 {
  "spots": {
-  "malta-airport": {
-   "file": "malta-malta-airport.webp",
-   "size": 1200,
-   "west": 14.460023,
-   "east": 14.494977,
-   "north": 35.871663,
-   "south": 35.843334,
-   "box": [
-    14.469178,
-    35.850755,
-    14.485822,
-    35.864245
-   ]
-  },
   "valletta": {
    "file": "malta-valletta.webp",
    "size": 1200,

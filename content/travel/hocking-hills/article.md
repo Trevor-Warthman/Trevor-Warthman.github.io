@@ -1,1 +1,1 @@
-We spent a Friday and Saturday in early January hiking, with a night in a tiny cabin. We hiked in [Hocking Hills](#hocking-hike) and did [a loop in Zaleski State Forest](#zaleski-loop). We stayed at [Postcard Cabins](#cabin), and dinner was at [58 West](#cabin-dinner) in downtown Logan.
+We did two hikes in early January: one in [Hocking Hills](#hocking-hike) and [a loop in Zaleski State Forest](#zaleski-loop). We slept at [Postcard Cabins](#cabin) and had dinner at [58 West](#cabin-dinner) in Logan.

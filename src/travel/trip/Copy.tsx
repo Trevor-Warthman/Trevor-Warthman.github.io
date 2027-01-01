@@ -34,7 +34,7 @@ export function opens(b: Booking, day: number, start: string, now = today()): st
   if (!start) return "Opens " + R.map((r, i) => `${i ? "more " : ""}${r.days} days ahead${r.at && r.at !== R[i - 1]?.at ? " at " + r.at : ""}`).join(", then ")
   const use = add(start, day - 1), next = R.map(r => ({ ...r, on: add(use, -r.days) })).filter(r => r.on >= now), past = R.length > next.length
   if (use < now) return ""
-  return [past && "Bookings are open, spots may be gone", ...next.map((r, i) => `${past || i ? "more on" : "Opens"} ${long(r.on)}${r.at ? " at " + r.at : ""}`)].filter(Boolean).join(", ")
+  return [past && "Open now", ...next.map((r, i) => `${past || i ? "more on" : "Opens"} ${long(r.on)}${r.at ? " at " + r.at : ""}`)].filter(Boolean).join(", ")
 }
 
 /** Everything still ticked, as plain text for a message or a note */
@@ -84,5 +84,5 @@ export function Drive({ d, keep }: { d: Day; keep?: (r: Row) => boolean }) {
 /** The way in from the trip's own page */
 export function ToCopy() {
   const { trip, href } = useTrip()
-  return canCopy(trip) ? <SiteLink className="mt-more" href={href("copy")}><b>Copy our trip</b><span>Untick what you’d skip and send yourself the rest.</span><Icon n="right" /></SiteLink> : null
+  return canCopy(trip) ? <SiteLink className="mt-more" href={href("copy")}><b>Copy our trip</b><Icon n="right" /></SiteLink> : null
 }

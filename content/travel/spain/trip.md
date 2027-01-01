@@ -4,7 +4,6 @@ title: Spain
 place: Spain
 start: 2024-05-07
 end: 2024-05-20
-line: I liked the cities, the walking, and the good food at all hours.
 ---
 
 # Day 5: Barcelona
@@ -15,8 +14,8 @@ line: I liked the cities, the walking, and the good food at all hours.
 # Day 10: Tapas
 
 ## Tapas
-- Squid ink bao and squid ink quinoa | snack | dish: Squid ink bao ^squid-ink
-  - Anything with squid ink is delicious. I love tapas.
+- Squid ink bao and squid ink quinoa | food | dish: Squid ink bao ^squid-ink
+  - The quinoa came with squid heads on top. Anything with squid ink is delicious.
 
 # Places
 

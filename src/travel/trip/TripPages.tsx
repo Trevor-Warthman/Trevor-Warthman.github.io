@@ -66,7 +66,7 @@ export function TripPages({ trip, drafts: draft = false, base, path, hash = "" }
   const stop = page ? rows.find(r => r.id === page && hasPage(r)) : undefined, close = stop && spotFor(trip, stop)
   const copy = useCopy(trip)
   const list = stop ? [stop] : page === "food" ? meals(rows) : page === "copy" ? counted(rows).filter(copy.keeps) : page === "activities" ? activities(rows) : page === "ranked" ? counted(rows) : page === "stays" ? rows.filter(r => r.kind === "stay") : sub ? rows.filter(r => sub.segments.includes(r.segment.id)) : rows
-  const spots = list.some(r => r.at)
+  const spots = list.some(r => r.at) || (!page && !rows.length && !!map) /* only a name, dates and the city so far */
   return <TripCtx.Provider value={{ told, trip, rows, total: Math.max(counted(rows).length, ...rows.map(r => r.rank ?? 0)), draft, href: link, pick, setPick, open, setOpen, onLine, here: page }}>
     <div className={"mt" + (spots ? "" : " solo") + (stop ? " one" : "")} data-page={stop ? "stop" : page || "trip"}><PhotoView><div className="mt-l">{spots && <button type="button" className="mt-skip" onClick={() => { const e = document.querySelector<HTMLElement>(".mt-r"); e?.scrollIntoView({ block: "center" }); e?.focus({ preventScroll: true }) }}>Go to the map</button>}{stop ? <StopTop r={stop} /> : <Top title={meta.title} line={trip.opening && !page ? "" : meta.line} />}
       {stop ? <StopPage key={page} r={stop} mapped={!!close} /> : page === "food" ? <Food /> : page === "copy" ? <Copy c={copy} /> : page === "activities" ? <Activities /> : page === "ranked" ? <Ranked /> : page === "stays" ? <Stays /> : sub ? <Sub p={sub} /> : trip.opening ? <><Timeline /><Planning /><ToCopy /><Article /><Closing /></> : <><Timeline /><Story /></>}<More /></div>
@@ -79,7 +79,7 @@ function Top({ title, line }: { title: string; line: string }) {
     {!here && trip.opening && <><p className="mt-meta mt-when">{a.md} to {b.md}, {b.y}</p><ToPlanning /><Opening /></>}
     {!here && /* a trip with days nobody wrote down would only look short */ trip.days.length === Math.round((Date.parse(trip.end) - Date.parse(trip.start)) / 864e5) + 1 && <dl className="mt-num">{([[trip.days.length, trip.days.length === 1 ? "day" : "days"], [places, places === 1 ? "place" : "places"]] as [number, string][]).filter(x => x[0]).map(([v, t]) => <div key={t}><dt>{t}</dt><dd>{v}</dd></div>)}</dl>}
     {!here && <AllPhotos />}
-    {!here && !trip.opening && <p className="mt-meta">{a.md} to {b.md}, {b.y}{one && <>. Number 1: <SiteLink href={href("", one.id)}>{one.name}</SiteLink></>}</p>}
+    {!here && !trip.opening && <p className="mt-meta mt-when">{a.md} to {b.md}, {b.y}{one && <>. Number 1: <SiteLink href={href("", one.id)}>{one.name}</SiteLink></>}</p>}
     {!here && draft && plans > 1 && <p className="mt-miss"><i aria-hidden="true" />{plans === n ? "All" : plans} of {n} are plan only: did they happen?</p>}
     </header>
 }
@@ -88,13 +88,13 @@ function More() {
   const { trip, draft, href, here } = useTrip(), name = trip.place.split(",")[0], tabs = tripTabs(trip, draft).map(t => t.id), sub = trip.pages.some(p => p.id === here)
   // a sub-page has its own way back to the days, right above this
   const l = tripPages(trip).filter(p => p.id !== here && (p.id ? tabs.includes(p.id) || trip.pages.some(x => x.id === p.id) : !sub)).sort((a, b) => +tabs.includes(a.id) - +tabs.includes(b.id))
-  return <nav className="mt-on" aria-label={"More from " + name}><h2>More from {name}</h2><ul>{l.map(p => <li key={p.id}><SiteLink href={href(p.id)}>{p.title}</SiteLink></li>)}<li><SiteLink href={href("").replace(/\/[^/]*$/, "")}>Travel Blog</SiteLink></li></ul></nav>
+  return <nav className="mt-on" aria-label={"More from " + name}>{l.length > 0 && <h2>{name}</h2>}<ul>{l.map(p => <li key={p.id}><SiteLink href={href(p.id)}>{p.title}</SiteLink></li>)}<li><SiteLink href={href("").replace(/\/[^/]*$/, "")}>Travel Blog</SiteLink></li></ul></nav>
 }
 function Sub({ p }: { p: Page }) {
   const { trip, href } = useTrip(), D = trip.days.filter(d => d.segments.some(s => p.segments.includes(s.id))), tips = p.tips.filter(t => t.known !== "slot")
-  return <>{tips.length > 0 && <section className="mt-tips"><h2>Good to know</h2><dl>{tips.map(t => <div key={t.t}><dt>{t.t}</dt><dd>{t.d}{t.link && <> <a href={t.link.href} target="_blank" rel="noopener">{t.link.label}</a></>}</dd></div>)}</dl></section>}<Miss what={p.tips.filter(t => t.known === "slot").map(t => t.d)} />
+  return <>{tips.length > 0 && <section className="mt-tips"><h2 className="mt-sr">Good to know</h2><dl>{tips.map(t => <div key={t.t}><dt>{t.t}</dt><dd>{t.d}{t.link && <> <a href={t.link.href} target="_blank" rel="noopener">{t.link.label}</a></>}</dd></div>)}</dl></section>}<Miss what={p.tips.filter(t => t.known === "slot").map(t => t.d)} />
     <div className="mt-st">{D.map(d => <div key={d.n}>{D.length > 1 && <p className="mt-dl"><DayNo d={d} />{when(d.date).dow}, {when(d.date).md}</p>}{d.segments.filter(s => p.segments.includes(s.id) && s.known !== "slot").map(s => <SegmentBlock key={s.id} s={s} d={d} deep />)}<Miss what={d.segments.filter(s => p.segments.includes(s.id) && s.known === "slot").map(s => s.ask)} /></div>)}</div>
-    <p className="mt-back"><SiteLink href={href("", "day-" + D[0]?.n)}><Icon n="back" />Back to {D.length > 1 ? "days" : "day"} {D.map(d => d.n).join(" and ").replace(/ and (?=.* and )/g, ", ")} of the trip</SiteLink></p></>
+    <p className="mt-back"><SiteLink href={href("", "day-" + D[0]?.n)}><Icon n="back" />Back to {D.length > 1 ? "days" : "day"} {D.map(d => d.n).join(" and ").replace(/ and (?=.* and )/g, ", ")}</SiteLink></p></>
 }
 function DayKey({ list, now }: { list: number; now?: string }): ReactNode {
   const { trip, rows, pick, setPick, here } = useTrip()

@@ -26,7 +26,7 @@ export type Area = { id: Id; name: string; at: LngLat }
 export type Stop = { id: Id; name: string; area: Id; at: LngLat; /** the pin is a rough spot */ rough?: boolean; /** search words for a maps link */ maps?: string }
 
 /** Every word a note can use for what a thing is, in the order pages list them. A new one goes here, with its heading in pages/read.ts. */
-export const mealWords = ["breakfast", "lunch", "dinner", "snack", "drinks"] as const
+export const mealWords = ["breakfast", "lunch", "dinner", "snack", "drinks", /* which meal it was isn't known */ "food"] as const
 export const activityWords = ["town", "hike", "beach", "water", "wildlife", "view", "landmark", "museum", "garden", "drive", "sight", "show", "shop", "game", "event"] as const
 /** Parts of a day a note can give with "when:", for something with no clock time */
 export const partWords = ["early morning", "morning", "midday to afternoon", "midday", "after lunch", "late afternoon", "afternoon", "early evening", "evening", "night"] as const

@@ -45,8 +45,7 @@ const lines = (t = "") => paragraphs(t).filter(p => p.startsWith("- ")).flatMap(
 export function ToPlanning() {
   const { trip, href } = useTrip(), c = trip.planning ?? trip.closing
   if (!c) return null
-  const l = lines(c.story).map(x => bits(x)[0]).filter(b => b.id || b.strong).map(b => b.text.replace(/:$/, ""))
-  return <SiteLink className="mt-more mt-jump-end" href={href("", c.id)} onClick={() => reveal(c.id)}><b>{c.title}</b>{l.length > 0 && <span>{l.length > 3 ? `${l.length} things: when, how and for how much` : l.join(", ")}</span>}<Icon n="down" /></SiteLink>
+  return <SiteLink className="mt-more mt-jump-end" href={href("", c.id)} onClick={() => reveal(c.id)}><b>{c.title}</b><Icon n="down" /></SiteLink>
 }
 /** One line of the list of bookings. It starts with a link to what was booked, and that says which booking it is. A last sentence that only names its days becomes squares. */
 function Booked({ text }: { text: string }) {
@@ -60,7 +59,7 @@ function Best() {
   const { trip, rows, draft, href } = useTrip(), L = best(trip, rows)
   if (!L.length) return null
   const say = (b: Booking) => <SiteLink href={href("", b.id)} onClick={() => reveal(b.id)}>{b.name}</SiteLink>
-  return <section className="mt-best"><h3>{trip.ranksFinal ? "Our top " + L.length : "Our favorites"}, and what we booked for them</h3><ul>{L.map(r => <li key={r.id}><ToThing r={r}>{trip.ranksFinal || draft ? <Rank r={r} /> : <DayNo d={r.day} />}<b>{r.name}</b></ToThing><span>{r.booking ? say(r.booking) : "Nothing to book"}</span></li>)}</ul></section>
+  return <section className="mt-best"><h3>{trip.ranksFinal ? "Our top " + L.length : "Our favorites"}</h3><ul>{L.map(r => <li key={r.id}><ToThing r={r}>{trip.ranksFinal || draft ? <Rank r={r} /> : <DayNo d={r.day} />}<b>{r.name}</b></ToThing>{r.booking && <span>{say(r.booking)}</span>}</li>)}</ul></section>
 }
 /** What was booked ahead, before the first day. The words are in article.md. */
 export function Planning() {
@@ -90,7 +89,7 @@ export function Article() {
 }
 function Light({ d }: { d: Day }) {
   const { trip, href } = useTrip(), S = d.segments.filter(s => s.known !== "slot"), pages = trip.pages.filter(p => { const n = trip.days.map(x => x.segments.filter(s => p.segments.includes(s.id)).length); return [n.indexOf(Math.max(...n)), n.findIndex(x => x > 0)].includes(trip.days.indexOf(d)) })
-  return S.length ? <section className="mt-lt" aria-label={"Stops on day " + d.n}><DayRoad d={d} />{S.map(s => <Part key={s.id} s={s} d={d} />)}<RoadHome d={d} /><Drive d={d} /><Night d={d} />{pages.map(p => <SiteLink key={p.id} className="mt-more" href={href(p.id)}><b>{p.title}</b><span>{p.line}</span><Icon n="right" /></SiteLink>)}</section> : null
+  return S.length ? <section className="mt-lt" aria-label={"Stops on day " + d.n}><DayRoad d={d} />{S.map(s => <Part key={s.id} s={s} d={d} />)}<RoadHome d={d} /><Drive d={d} /><Night d={d} />{pages.map(p => <SiteLink key={p.id} className="mt-more" href={href(p.id)}><b>{p.title}</b><Icon n="right" /></SiteLink>)}</section> : null
 }
 /** One part of the day: names, times and the two ways out. The article has the words. */
 function Part({ s, d }: { s: Segment; d: Day }) {

@@ -19,7 +19,7 @@ class Caught extends Component<{ children: ReactNode }, { failed: boolean }> {
   componentWillUnmount() { window.removeEventListener('online', this.again) }
   render() {
     if (!this.state.failed) return this.props.children
-    return <div className="travel-missing"><section className="not-found"><h1>This page didn’t load</h1><p>Check your connection, then try again.</p><div className="button-row"><button type="button" className="button button--solid" onClick={this.again}>Try again</button><a className="button" href="/">Return home</a></div></section></div>
+    return <div className="travel-missing"><section className="not-found"><h1>This page didn’t load</h1><div className="button-row"><button type="button" className="button button--solid" onClick={this.again}>Try again</button><a className="button" href="/">Return home</a></div></section></div>
   }
 }
 
@@ -317,7 +317,7 @@ function AboutPage() {
         <SiteLink href="/projects/jarvis"><div><h3>Tools I use</h3><p>A tour of projects I build around my own routines.</p></div><span>Jarvis →</span></SiteLink>
         <SiteLink href="/recipes"><div><h3>In the kitchen</h3><p>Recipes I’ve kept and chosen to share.</p></div><span>Recipes →</span></SiteLink>
         <SiteLink href="/music"><div><h3>Music</h3><p>Playing with The Mighty Kites, trumpet, and writing at the piano.</p></div><span>Music →</span></SiteLink>
-        <SiteLink href="/travel"><div><h3>Travel Blog</h3><p>Our trips, day by day and on a map.</p></div><span>Travel Blog →</span></SiteLink>
+        <SiteLink href="/travel"><div><h3>Travel Blog</h3></div><span>Travel Blog →</span></SiteLink>
       </section>
       <section className="content-section about-grid">
         <div className="portrait-frame"><img src="/portrait.jpg" alt="Trevor Warthman outdoors with a black Labrador" /></div>

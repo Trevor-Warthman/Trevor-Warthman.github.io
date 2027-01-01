@@ -1,5 +1,19 @@
 {
  "spots": {
+  "chayhana": {
+   "file": "chicago-2025-10-chayhana.webp",
+   "size": 1200,
+   "west": -87.695016,
+   "east": -87.654384,
+   "north": 41.969507,
+   "south": 41.93929,
+   "box": [
+    -87.684374,
+    41.947205,
+    -87.665026,
+    41.961594
+   ]
+  },
   "kala-modern-greek": {
    "file": "chicago-2025-10-kala-modern-greek.webp",
    "size": 1200,

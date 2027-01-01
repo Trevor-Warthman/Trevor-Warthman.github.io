@@ -32,7 +32,7 @@ export function shareCards(trips, pages) {
     const row = list.find((one) => one.id === rest)
     if (row) return { path, look: 'stop', word: row.name, line: `Day ${row.day.n}, ${trip.title}`, names: [], trip: id, thing: row.id, parts: [row.segment.id] }
     if (rest) return { path, look: 'map', word: title, line: place, names: [], trip: id }
-    return { path, look: 'map', word: trip.title, line: `${trip.days.length} days, ${day(trip.start)} to ${day(trip.end)}, ${trip.end.slice(0, 4)}`, names: [], trip: id }
+    return { path, look: 'map', word: trip.title, line: `${day(trip.start)} to ${day(trip.end)}, ${trip.end.slice(0, 4)}`, names: [], trip: id }
   })
   /* a list of one or two is thin: its trip's map, or the globe, says more */
   return cards.map((card) => { if (card.look !== 'list' || card.names.length > 2) return card; const { title, trip } = pages.find((page) => page.path === card.path); return trip ? { path: card.path, look: 'map', word: title, line: '', names: [], trip } : { path: card.path, look: 'globe', word: card.word, line: `${trips.length} trips`, names: [] } })

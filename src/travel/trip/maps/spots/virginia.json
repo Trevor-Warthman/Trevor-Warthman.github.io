@@ -14,6 +14,20 @@
     38.037194
    ]
   },
+  "cvillesmash": {
+   "file": "virginia-cvillesmash.webp",
+   "size": 1200,
+   "west": -78.50359,
+   "east": -78.46761,
+   "north": 38.078163,
+   "south": 38.049834,
+   "box": [
+    -78.494167,
+    38.057255,
+    -78.477033,
+    38.070745
+   ]
+  },
   "endless-wall": {
    "file": "virginia-endless-wall.webp",
    "size": 1200,

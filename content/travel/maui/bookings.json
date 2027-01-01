@@ -261,7 +261,7 @@
   },
   {
    "id": "hotel-kula",
-   "line": "Two nights, partway up Haleakalā. It's at 3,200 feet, on the road up the mountain.",
+   "line": "Two nights, at 3,200 feet on Haleakalā.",
    "note": "The restaurant was closed after a fire.",
    "has": [
     "A food truck, which closed early in winter"
@@ -281,7 +281,7 @@
    "id": "hotel-hana",
    "checkIn": "4 PM",
    "checkOut": "11 AM",
-   "line": "Two nights, with a full day in Hāna between the drive in and the day we left.",
+   "line": "Two nights.",
    "room": "King room, garden view",
    "has": [
     "A pool and a hot tub",
@@ -307,7 +307,6 @@
   }
  ],
  "favorites": [
-  "turtles",
   "turtle-cove",
   "sunrise",
   "goats",

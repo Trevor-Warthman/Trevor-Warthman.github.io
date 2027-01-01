@@ -4,7 +4,6 @@ title: Zaleski with Mia
 place: Zaleski with Mia
 start: 2026-01-02
 end: 2026-01-03
-line: Two winter hikes, one night in a tiny cabin, and dinner in Logan.
 ---
 
 # Day 1: Hocking Hills and the cabin
@@ -16,7 +15,6 @@ Slept at Postcard Cabins
 ## The cabin
 - Stayed at Postcard Cabins | stay | @ Postcard Cabins ^cabin
 - 58 West | dinner | @ 58 West ^cabin-dinner
-  - It's in downtown Logan.
 
 # Day 2: Zaleski
 

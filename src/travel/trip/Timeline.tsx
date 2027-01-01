@@ -11,6 +11,7 @@ export function Timeline() {
   const pressed = useRef<{ e: HTMLElement; top: number } | null>(null), hold = (e: HTMLElement, to: number | null) => { if (to !== open) pressed.current = { e, top: e.getBoundingClientRect().top } }
   useLayoutEffect(() => { const was = pressed.current; pressed.current = null; if (was) scrollBy({ top: was.e.getBoundingClientRect().top - was.top, behavior: "instant" }) }, [open])
   const D = trip.days.filter(d => draft || d.segments.length)
+  if (!D.length) return null
   return <section className="mt-tl" id="timeline" aria-labelledby="timeline-h"><h2 id="timeline-h">Day by day</h2>
     <ol>{D.map((d, i) => { const w = when(d.date), R = rows.filter(r => r.day.n === d.n), is = open === d.n, dim = pick.kind !== "all" && !(pick.kind === "day" ? pick.n === d.n : R.some(r => inPick(pick, r)))
       return <li key={d.n} id={lineId("day-" + d.n)} className={(is ? "open " : "") + (dim ? "dim" : "")} style={{ ["--c" as string]: dayColor(d.n) }}>

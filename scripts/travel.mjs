@@ -52,7 +52,7 @@ export function tidy(trip) {
     ...trip,
     days: trip.days.map((day) => (day.open || !day.segments.length ? { ...day, title: `Day ${day.n}`, open: true } : day)),
     stops: kept,
-    areas: trip.areas.filter((area) => kept.some((stop) => stop.area === area.id)),
+    areas: kept.length ? trip.areas.filter((area) => kept.some((stop) => stop.area === area.id)) : trip.areas,
     routes: Object.fromEntries(Object.entries(trip.routes).filter(([key]) => routes.has(key))),
     pages: trip.pages.map((page) => ({ ...page, segments: page.segments.filter((id) => ids.has(id)) })).filter((page) => page.segments.length),
   }
@@ -123,7 +123,7 @@ export function travelPages(trips, draft = drafts) {
     return tripPages(trip).filter((page) => draft || has[page.id] !== false).map((page) => ({
       path: `/travel/${trip.id}${page.id && `/${page.id}`}`,
       title: page.title,
-      description: page.line || `${trip.place}, day by day.`,
+      description: page.line || trip.title,
       trip: trip.id,
     })).concat(stopPages(trip).map((page) => ({ path: `/travel/${trip.id}/${page.id}`, title: page.title, description: page.line, trip: trip.id })))
   })]

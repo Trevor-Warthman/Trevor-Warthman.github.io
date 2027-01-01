@@ -157,7 +157,7 @@ export function TripMap({ pic, list, by = "day", focus, routes = true, children 
   </div>
 }
 function StopCard({ at, here, close, leave, setPick }: { at: Stop[]; here: Row[]; close: () => void; leave: () => void; setPick: (p: Pick) => void }) {
-  const { rows } = useTrip(), one = at.length === 1 ? at[0] : undefined, title = one?.name ?? some(at.length, "stop") + " close together", g = [...new Map(here.map(r => [r.segment.id, r])).values()]
+  const { rows } = useTrip(), one = at.length === 1 ? at[0] : undefined, title = one?.name ?? some(at.length, "stop"), g = [...new Map(here.map(r => [r.segment.id, r])).values()]
   return <section className="mt-card" aria-label={title}><header><h3 tabIndex={-1}>{title}</h3><button type="button" onClick={close} aria-label="Close"><Icon n="x" /></button></header>
     <StopShots rows={here} />
     <ul>{here.map(r => <li key={r.id}><ToThing r={r} onClick={leave}><span><b>{r.name}</b><small>{one ? "" : r.at!.name + ", "}{one ? "Day" : "day"} {r.day.n}, {r.segment.name} <Sure k={r.known} /></small></span><Rank r={r} /></ToThing><ToBooking r={r} /><ToLine id={r.id} name={r.name} className="mt-find" onClick={leave} /></li>)}</ul>

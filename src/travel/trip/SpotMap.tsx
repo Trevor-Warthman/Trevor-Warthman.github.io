@@ -50,7 +50,7 @@ export function SpotMap({ r, spot }: { r: Row; spot: Spot }) {
         {dot && <span className="sp-d" style={{ left: dot[0], top: dot[1], background: color }} />}
         {ft > 0 && <span className="sp-s" style={{ width: ft / wide * S }}>{far(ft)}</span>}
         {inset && <span className={`sp-w ${inset.corner.sx} ${inset.corner.sy}`} style={{ width: inset.iw, height: inset.ih }} aria-hidden="true"><img src={whole!.src} alt="" /><i style={{ left: inset.dot[0] * 100 + "%", top: inset.dot[1] * 100 + "%", background: color }} /></span>}</>}</>}
-  </div>{H && !live && <Climb H={H} name={t?.name ?? r.name} color={color} step={step} setStep={setStep} />}{g && <div className="sp-g"><Ways r={r} /><button type="button" aria-pressed={live} onClick={() => setLive(!live)}>{live ? "Our map" : "Look around"}</button></div>}</div>
+  </div>{H && !live && <Climb H={H} name={t?.name ?? r.name} color={color} step={step} setStep={setStep} />}{g && <div className="sp-g"><Ways r={r} /><button type="button" aria-pressed={live} onClick={() => setLive(!live)}>{live ? "Our map" : "Google view"}</button></div>}</div>
 }
 
 const gap = (a: LngLat, b: LngLat) => Math.hypot((a[0] - b[0]) * Math.cos(a[1] * Math.PI / 180), a[1] - b[1])

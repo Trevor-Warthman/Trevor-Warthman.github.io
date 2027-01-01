@@ -21,7 +21,7 @@ export function SegmentBlock({ s, d, deep }: { s: Segment; d: Day; deep?: boolea
   return <section className="mt-sg" id={s.id} data-seg={s.id}><header id={one?.id}>{(deep || s.name !== d.title) ? <h3><i style={{ background: dayColor(d.n) }} />{s.name}</h3> : <h3 className="mt-sr">{s.name}</h3>}<p className="mt-meta">{whenPart(s)}{L.filter(r => r.at).length > (one ? 0 : 1) && <button type="button" aria-pressed={on} onClick={() => setPick(on ? { kind: "all" } : { kind: "group", id: s.id })}>{on ? "Show the whole trip" : "Show on the map"}</button>}{(one || !L.length) && <ToLine id={one?.id ?? s.id} name={s.name}>Show on the timeline</ToLine>}<Sure k={s.known} than={deep ? undefined : dayKnown(d)} /></p></header>
     {s.line && <p>{s.line}</p>}{(deep || !inPg) && <Paras t={s.story} />}
     {L.length > 0 && !one && <ul>{L.map(r => <ThingItem key={r.id} r={r} deep={deep} />)}</ul>}{deep && <Miss what={[s.ask, ...R.map(r => r.ask)]} />}
-    {!deep && pg && <SiteLink className="mt-more" href={href(pg.id)}><b>{pg.title}</b><span>{pg.line}</span><Icon n="right" /></SiteLink>}</section>
+    {!deep && pg && <SiteLink className="mt-more" href={href(pg.id)}><b>{pg.title}</b><Icon n="right" /></SiteLink>}</section>
 }
 export function Story() {
   const { trip, draft } = useTrip()

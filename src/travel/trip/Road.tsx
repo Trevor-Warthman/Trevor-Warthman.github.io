@@ -15,7 +15,7 @@ export function Road({ r }: { r: Row }) {
 /** All of the day's driving, above its stops */
 export function DayRoad({ d }: { d: Day }) {
   const { all } = useDay(d)
-  return all ? <p className="mt-roads">About {say(all, 15)} in the car, without stopping. <small>Drives from Google Maps.</small></p> : null
+  return all ? <p className="mt-roads"><small className="mt-road"><Car /><span className="mt-sr">Drive </span>{say(all, 15)}</small></p> : null
 }
 /** The last drive, back to the same bed */
 export function RoadHome({ d }: { d: Day }) {

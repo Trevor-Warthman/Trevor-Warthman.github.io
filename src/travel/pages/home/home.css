@@ -54,3 +54,6 @@
 @media(prefers-reduced-motion:reduce){
 .hx *,.hx *::after{transition:none!important;animation:none!important}
 }
+/* the turn button is its arrow alone */
+.hx .hx-turn{width:52px;height:52px;min-height:0;justify-content:center;margin-top:22px;border:2px solid var(--gold)}.hx .hx-turn svg{width:26px;height:26px}
+@media(max-width:899px){.hx .hx-turn{width:46px;height:46px;margin-top:12px}}

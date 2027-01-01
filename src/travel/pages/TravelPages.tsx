@@ -69,7 +69,7 @@ const TripList = ({ trips, from = 0 }: { trips: Trip[]; from?: number }) => <ul 
 
 /* ---- one kind of thing, best first ---- */
 
-const spot = (thing: Thing) => [...new Set([...thing.place.split(', '), thing.region])].filter(Boolean).join(', ')
+const spot = (thing: Thing) => [...new Set([...thing.place.split(', '), thing.region])].filter((part, i, all) => part && !all.slice(0, i).some((before) => part.includes(before))).join(', ')
 
 function Entry({ thing, n }: { thing: Thing; n?: number }) {
   return (
@@ -168,10 +168,10 @@ function Search({ travel }: { travel: Travel }) {
   return (
     <div className="tv-page">
       <h1 className="tv-hidden" tabIndex={-1}>Search</h1>
-      <input ref={box} className="tv-box" type="search" value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Search every trip" placeholder="A place, a dish, a day" autoComplete="off" />
+      <input ref={box} className="tv-box" type="search" value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Search every trip" placeholder="Search" autoComplete="off" />
       <Choices label="Kind" all="Everything" value={kind} set={setKind} options={travel.shown.map((k) => [k.id, k.word])} />
       {travel.trips.length > 1 ? <Choices label="Trip" all="Every trip" value={trip} set={setTrip} options={travel.trips.map((t) => [t.id, t.short])} /> : null}
-      <p className="tv-count" aria-live="polite">{!asking ? '' : found.length ? `${found.length} found` : 'Nothing found. Try another word, or pick Everything.'}</p>
+      <p className="tv-count" aria-live="polite">{!asking ? '' : found.length ? `${found.length} found` : 'Nothing found'}</p>
       {<ul className="tv-hits">{(asking ? found : start).map((hit) => <li key={hit.key}><SiteLink href={hit.href}><i style={c(hit.kind ? colors[hit.kind] : 'var(--gold)')} aria-hidden="true" /><b>{hit.name}</b><span>{hit.under}</span></SiteLink></li>)}</ul>}
     </div>
   )

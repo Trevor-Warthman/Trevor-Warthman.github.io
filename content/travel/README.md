@@ -37,7 +37,7 @@ One sentence about this part of the day.
 - **After the name, in any order, split by `|`:**
   - What it is, one word. The word decides where it shows:
     - Places: `stay`, `town` (a walk around one). Towns and areas come from the Places list by themselves.
-    - Food: `breakfast` `lunch` `dinner` `snack` `drinks`
+    - Food: `breakfast` `lunch` `dinner` `snack` `drinks` `food` (when the meal isn't known)
     - Outdoors: `hike` `beach` `water` `wildlife`
     - Sights: `view` `landmark` `museum` `garden` `drive`, or `sight` when none of those fit
     - Fun: `show` (music too) `event` `game` `shop`

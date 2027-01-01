@@ -89,7 +89,7 @@ test('the public version holds no gaps, maybes, questions or private text', () =
 
 test('says what is wrong in plain words', () => {
   const bad = readNote('---\ntitle: X\nplace: Y\nstart: 2026-01-01\nend: Jan 2\n---\n# Day 1: A\n## B\n- Swim | wet | @ Nowhere\n')
-  assert.deepEqual(bad.problems, ['"end:" should look like 2026-12-12', 'Line 9: I don\'t know what "wet" means', 'Line 9: "Nowhere" isn\'t in the Places list', 'Line 9: say what "Swim" is: breakfast, lunch, dinner, snack, drinks, town, hike, beach, water, wildlife, view, landmark, museum, garden, drive, sight, show, shop, game, event, stay or travel'])
+  assert.deepEqual(bad.problems, ['"end:" should look like 2026-12-12', 'Line 9: I don\'t know what "wet" means', 'Line 9: "Nowhere" isn\'t in the Places list', 'Line 9: say what "Swim" is: breakfast, lunch, dinner, snack, drinks, food, town, hike, beach, water, wildlife, view, landmark, museum, garden, drive, sight, show, shop, game, event, stay or travel'])
 })
 
 test('the example in the guide works as written', () => {

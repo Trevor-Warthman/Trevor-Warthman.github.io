@@ -1,14 +1,14 @@
 # Our first Maui trip
 
-We spent eight days on Maui in December, our first time there. We had an amazing time, and we wouldn't change a thing.
+We spent eight days on Maui in December 2026. It was our first time there, and we wouldn't change anything.
 
-We stayed in three places instead of one: three nights in Kīhei, two in Kula, partway up Haleakalā, and two in Hāna.
+We stayed in three places: three nights in Kīhei, two in Kula, partway up Haleakalā, and two in Hāna.
 
 ## What we booked ahead {#booked}
 
 I spent a lot of time debating where to stay and how far the drives would be. It paid off somewhat, but the right article would have saved me a lot of it.
 
-We booked the car, the hotels, the boat and the flights in one day, the two state parks on the first day we could, and the sunrise pass two days before we used it. Three of our favorites had to be booked: the [turtles](#turtles) came with the boat, the [sunrise](#sunrise) needed the pass, and the [black rock trail](#black-rock-trail) is in a park that takes reservations.
+Two of our favorites had to be booked: the [sunrise](#sunrise) and the [trail along the black rock](#black-rock-trail).
 
 Prices are what we paid for the two of us. "Posted" means the price on the official page in late December 2026.
 
@@ -34,7 +34,7 @@ Prices are what we paid for the two of us. "Posted" means the price on the offic
 
 Everything above with a price adds up to about $4,425 for the two of us. Food, gas, hotel parking, bikes and the park entries below are extra.
 
-The posted price for Haleakalā National Park is [$30 a car, cards only](https://www.nps.gov/hale/planyourvisit/fees.htm), on top of the sunrise pass. It's good at both ends of the park for three days, starting the first time you drive in. That includes [Hosmer Grove](#hosmer-grove), which is past the gate too. We paid $21.55 at [Mākena State Park](https://dlnr.hawaii.gov/dsp/parks/maui/makena-state-park/), where [Big Beach](#big-beach-stop) is, for two people and the car. The posted price at the [Garden of Eden](#garden-of-eden-stop) on the Hāna road is [$20 an adult](https://mauigardenofeden.com/).
+The posted price for Haleakalā National Park is [$30 a car, cards only](https://www.nps.gov/hale/planyourvisit/fees.htm), on top of the sunrise pass. It's good at both ends of the park for three days, starting the first time you drive in. We paid $21.55 at [Mākena State Park](https://dlnr.hawaii.gov/dsp/parks/maui/makena-state-park/), where [Big Beach](#big-beach-stop) is, for two people and the car. The posted price at the [Garden of Eden](#garden-of-eden-stop) on the Hāna road is [$20 an adult](https://mauigardenofeden.com/).
 
 ## Day 1: Land on Maui {#day-1}
 
@@ -44,63 +44,61 @@ Then we drove to [Pāʻia](#paia-stop) for dinner at the [Paia Fish Market](#fir
 
 ## Day 2: Out on the boat {#day-2}
 
-We stopped at the [Starbucks by the harbor](#sunday-starbucks) in Māʻalaea first.
+We stopped at the [Starbucks by the harbor](#sunday-starbucks) in Māʻalaea, then got on the [snorkel boat](#book-boat).
 
-We spent the morning on the [snorkel boat we'd booked](#book-boat). At [Molokini](#molokini-snorkel), a crater that sticks out of the water off the south coast, we saw a parrotfish. We also [swam with turtles](#turtles). We saw two, and that was one of our favorite things from the whole trip. We had [lunch on the boat](#boat-food) while it was stopped just off Wailea: burgers and hot dogs, which come with the ticket.
-
-The guideline for turtles is to [stay 10 feet away](https://www.fisheries.noaa.gov/pacific-islands/marine-life-viewing-guidelines/viewing-marine-wildlife-hawaii).
+At [Molokini](#molokini-snorkel) we saw a parrotfish, and we [swam with two turtles](#turtles). [Lunch on the boat](#boat-food) was burgers and hot dogs.
 
 On the way back to Kīhei we stopped at the [Keālia Coastal Boardwalk](#kealia-boardwalk), a wooden walkway over a wetland. At the hotel we went straight to the pool for [ahi and a drink](#pool-ahi), and then the hot tub. Later we [rented bikes](#kihei-bikes) and rode along the beach parks at sunset, past a skate park and a lot of chickens, cats and dogs. We got them back with 10 minutes to spare.
 
-Dinner was at the [Kihei Food Oasis](#sunday-dinner), a group of food trucks. One of the plates was a crusted fish on rice in a bright green sauce, and the owner came over to ask how it was. We saw five [shooting stars](#shooting-stars) between us that night.
+Dinner was crusted fish on rice in a bright green sauce at the [Kihei Food Oasis](#sunday-dinner), a garden full of food trucks. The owner came over to ask how it was. We saw five [shooting stars](#shooting-stars) between us that night.
 
 ## Day 3: ʻĪao Valley, then the long way around {#day-3}
 
 At 7 AM we were trying to get a [sunrise pass](#book-sunrise). Driving up Haleakalā for sunrise takes one, and the last ones open two days ahead. We had our phones and a laptop all going at once, and at 7:03 [one of us got it](#sunrise-pass).
 
-We walked from the hotel to [breakfast at Kihei Caffe](#monday-breakfast). It was a loco moco, and pancakes with banana and macadamia nuts. We were at [ʻĪao Valley](#iao-walk) by 9:40, in time for the [entry we'd booked](#book-iao), and saw the ʻĪao Needle. The [Kepaniwai Heritage Gardens](#kepaniwai-gardens) are on the same road. We saw tadpoles that morning, too.
+We walked to [Kihei Caffe](#monday-breakfast) for a loco moco and banana macadamia pancakes. We were at [ʻĪao Valley](#iao-walk) by 9:40, with [an entry we'd booked](#book-iao), and saw the ʻĪao Needle. On the way back down we stopped at the [Kepaniwai Heritage Gardens](#kepaniwai-gardens). We saw tadpoles that morning, too.
 
 Then we went north and [lapped the west side](#west-side-lap): up the Kahekili Highway, around the top of the island and back down the far coast to Kīhei. We kept stopping to sit on the car and look out, first at the [Waiheʻe Point Lookout](#waihee-stop). I'd say this was better than the Road to Hāna, and there were fewer cars.
 
-Parts of the road between Waiheʻe and Honolua Bay are narrow, with steep drops, and the Maui visitors bureau [advises against driving it](https://media.gohawaii.com/maui/media-support/media-tips), especially in rain. You can also get to Honolua Bay, and everything after it, from the Lahaina side.
+Parts of the road between Waiheʻe and Honolua Bay are narrow, with steep drops, and the Maui visitors bureau [advises against driving it](https://media.gohawaii.com/maui/media-support/media-tips), especially in rain.
 
-We walked a few trails, one of them [a windy path by the coast](#windy-path), and stopped at the [Nākālele Blowhole](#nakalele-stop), where we got [amazing banana bread](#banana-bread). The blowhole was alright, but the drive around was awesome. It isn't safe to stand close to the blowhole. We ended up on towels with our books [at Launiupoko](#west-side-sunset), just south of Lahaina, and got in the ocean as the sun went down.
+We walked a few trails, one of them the [ʻŌhai Trail](#ohai-trail), where it was windy. Then we stopped at the [Nākālele Blowhole](#nakalele-stop) and got [amazing banana bread](#banana-bread). The blowhole was alright, but the drive around was awesome. We ended up on towels with our books [at Launiupoko](#west-side-sunset), just south of Lahaina, and got in the ocean as the sun went down.
 
-Dinner was [back at the Kihei Food Oasis](#monday-dinner), with prawns over green papaya salad. That night we were in [the hotel pool and the hot tub](#hotel-tubs) again.
+Dinner was at [Kitoko](#monday-dinner), a food truck in the same garden as the night before: prawns with green papaya salad, and tri tip with purple sweet potato and broccolini. That night we were in [the hotel pool and the hot tub](#hotel-tubs) again.
 
 ## Day 4: A cove full of turtles, then up to Kula {#day-4}
 
-We went for [a run](#morning-run) in the morning and then found [a lot of turtles](#turtle-cove) in a cove by the park in Kīhei. A man we met there pointed some of them out. There were [snails](#snails) too. It's one of my favorite spots on the island, and all of that was before 9.
+We went for [a run](#morning-run) in the morning and then found [a lot of turtles](#turtle-cove) in a cove by the park in Kīhei. A man we met there pointed some of them out. There were [snails](#snails) too. All of that was before 9.
 
-We spent the middle of the day in South Maui, at [Big Beach](#big-beach-stop). We also looked down on the whole beach from above it. Then we drove up the side of Haleakalā.
+We spent the middle of the day in South Maui, at [Big Beach](#big-beach-stop).
 
-We drove up to [Hosmer Grove](#hosmer-grove), near the park entrance, around 5 PM and walked the loop. It was absolutely beautiful, with a cool mix of eucalyptus and other trees. We saw both of the red birds the grove is known for: I saw the one with the curved orange bill, an ʻiʻiwi, and we also saw the one with the black bill, an ʻapapane. Both [live only in Hawaiʻi, and the ʻiʻiwi is threatened](https://www.nps.gov/hale/learn/nature/birds-of-the-summit-district.htm). It would be a nice place to camp, with a tent and a [campsite reservation](https://www.nps.gov/hale/planyourvisit/hosmer-grove-campground.htm).
+Around 5 PM we drove up Haleakalā to [Hosmer Grove](#hosmer-grove) and walked the loop. It was absolutely beautiful, with a cool mix of eucalyptus and other trees. We saw both of the red birds the grove is known for: I saw the one with the curved orange bill, an ʻiʻiwi, and we also saw the one with the black bill, an ʻapapane. Both [live only in Hawaiʻi, and the ʻiʻiwi is threatened](https://www.nps.gov/hale/learn/nature/birds-of-the-summit-district.htm). It would be a nice place to camp, with a tent and a [campsite reservation](https://www.nps.gov/hale/planyourvisit/hosmer-grove-campground.htm).
 
 The clouds came in, and then we watched [the sunset on Haleakalā](#kula-sunset), from one hill and then sitting in the grass on another.
 
-Then we went back to [Kula Lodge](#hotel-kula) for the [first of two nights](#book-kula-lodge), had [snacks for dinner](#tuesday-dinner) and were asleep around 9. It's at 3,200 feet, on the road up the mountain. The restaurant was closed after a fire. The food truck there is great when it's open, but it closed early because winter is slow. There isn't much to eat around Kula, though there are a lot of food trucks in one food pod.
+Then we went back to [Kula Lodge](#hotel-kula) for the [first of two nights](#book-kula-lodge), had [snacks for dinner](#tuesday-dinner) and were asleep around 9. The restaurant was closed after a fire. The food truck there is great when it's open, but it closed early because winter is slow. There isn't much to eat around Kula, though there are a lot of food trucks in one food pod.
 
 ## Day 5: Sunrise on Haleakalā {#day-5}
 
-We woke up at 3 and were at the top around 5. Cars with a [sunrise pass](#book-sunrise) can enter from 3 AM. We saw [the Milky Way, Orion, Venus and 16 shooting stars](#summit-stars) between us, first under blankets and then lying back in the Jeep with the top open.
+We woke up at 3 and were at the top around 5, with our [sunrise pass](#book-sunrise). We saw [the Milky Way, Orion, Venus and 16 shooting stars](#summit-stars) between us, first under blankets and then lying back in the Jeep with the top open.
 
-We watched the [first light from the summit](#sunrise), at 10,023 feet. Then we moved down to the [visitor center](#visitor-center-walk), where the sun came up over the crater a little before 7. I think the view was better there. Right after, we went up to the [Pā Kaʻoao Lookout](#pa-kaoao-walk) next to it. We could hear the chanting. They have granola bars. The park says it's regularly [wet, windy and below freezing](https://www.nps.gov/hale/planyourvisit/sunrise.htm) up there before dawn.
+We watched the [first light from the summit](#sunrise). Then we moved down to the [visitor center](#visitor-center-walk), where the sun came up over the crater a little before 7. I think the view was better there. Right after, we went up to the [Pā Kaʻoao Lookout](#pa-kaoao-walk) next to it. We could hear the chanting.
 
 We took a nap in the car at [Leleiwi Overlook](#leleiwi-stop) and then did the hardest hike of our lives. We took the [Halemauʻu Trail](#halemauu-hike) all the way down into the crater, across the valley floor, past the cabin and back. The cabin alone is [3.7 miles in](https://home.nps.gov/hale/planyourvisit/wilderness-cabins.htm). We were at the trailhead at 10:42 in the morning, at the bottom of the climb back out at 2:41 PM, and at the trailhead again at 4:36. The stones are loose. Hiking shoes are essential, and sneakers are unstable. By Hōlua Cabin, at 2:05, we saw [two nēnē](#nene), the Hawaiian goose.
 
-On the drive down we stopped in a grassy field at sunset, with [goats](#goats) around us and clouds blowing past. It was the best. Dinner was from [Thai Mee Up](#thai-dinner), a Thai food truck in Kula. Then it was back to the lodge and to bed.
+On the drive down we stopped in a grassy field at sunset, with [goats](#goats) around us and clouds blowing past. It was the best. Dinner was from [Thai Mee Up](#thai-dinner), a Thai food truck in Kula.
 
 ## Day 6: Road to Hāna {#day-6}
 
 Before we left we had [breakfast from the lodge's food truck](#thursday-breakfast). I think it was banana pancake French toast.
 
-We drove the [Road to Hāna](#road-to-hana) from Kula. We were at [Twin Falls](#twin-falls-stop), at mile marker 2, by 10 AM. It has three waterfalls. We swam at the top one and ran in the rain. One guide says [parking is $10, and the first Saturday of the month is for residents only](https://hawaiibulletin.com/road-to-hana/).
+We drove the [Road to Hāna](#road-to-hana) from Kula. We were at [Twin Falls](#twin-falls-stop) by 10 AM. It has three waterfalls. We swam at the top one and ran in the rain.
 
 The [Garden of Eden](#garden-of-eden-stop) was awesome, and we could have stayed for hours longer. The other stops on the road are fine to find along the way or drive past.
 
 We got [huli huli, coconut shrimp and fries](#road-lunch) from the road and ate in the Jeep, in the parking lot at Waiʻānapanapa, where we had an [entry booked](#book-waianapanapa).
 
-Waiʻānapanapa was the highlight of the day. There's the [black sand beach](#waianapanapa-beach), a cave and a blowhole, and [a trail along the black rock](#black-rock-trail). The fifth clearing on the trail is a kind of private overlook, with huge waves. It's another of my favorite spots.
+Waiʻānapanapa was the highlight of the day. There's the [black sand beach](#waianapanapa-beach), a cave and a blowhole, and [a trail along the black rock](#black-rock-trail). The fifth clearing on the trail is a kind of private overlook, with huge waves.
 
 We stayed at the [Hāna-Maui Resort](#hotel-hana) for [two nights](#book-hana-hotel). We [walked the empty grounds](#resort-night) after dark, with the moon high, and saw another shooting star. Then we had an excellent [dinner at the hotel's bar](#thursday-dinner), with Christmas music playing: lamb shank, croquettes and crème brûlée, with a Maui Brewing pilsner. After that we got in [the hot tub](#hana-hot-tub).
 
@@ -108,7 +106,7 @@ We stayed at the [Hāna-Maui Resort](#hotel-hana) for [two nights](#book-hana-ho
 
 We started the morning by [the water at the resort](#resort-pool). It's bluer than laundry detergent, but it's natural.
 
-Then we went to [Kīpahulu](#kipahulu-day), 12 miles past Hāna. It's part of Haleakalā National Park, but there's no road from there to the summit. We did [a long, muddy hike](#muddy-hike) there, with a lot of mosquitoes, and saw [baby cows](#baby-cows) on the way back. Then we were [in the hotel pool](#friday-pool).
+Then we went to [Kīpahulu](#kipahulu-day), the part of Haleakalā National Park past Hāna, and did [a long, muddy hike](#muddy-hike) with a lot of mosquitoes. We saw [baby cows](#baby-cows) on the way back, and got in [the hotel pool](#friday-pool).
 
 ## Day 8: Leave late {#day-8}
 
@@ -120,4 +118,4 @@ The last stop was [one more beach at sunset](#last-sunset). We walked south alon
 
 We [returned the Jeep](#car-return) at 8:53 PM. Everywhere was closed, so our [last dinner](#last-dinner) was at the airport: an ahi bowl that wasn't poke and a burger, about $30 each, and both bad. Then we took the [overnight flight home](#flew-home).
 
-What we did was more than most people could or would want to get done, but it was all perfect. Next time I'd do more of the black rock trail at Waiʻānapanapa, and the Sliding Sands Trail on Haleakalā.
+What we did was more than most people could or would want to get done, but it was all perfect. My favorite spots were the fifth clearing on the [black rock trail](#black-rock-trail), the [turtle cove](#turtle-cove) in Kīhei and the [grassy field with the goats](#goats). Next time I'd do more of the black rock trail at Waiʻānapanapa, and the Sliding Sands Trail on Haleakalā.

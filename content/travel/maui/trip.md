@@ -4,7 +4,7 @@ title: Our first Maui trip
 place: Maui, Hawaiʻi
 start: 2026-12-12
 end: 2026-12-19
-line: Eight days, first time on Maui, and we wouldn’t change a thing. Three nights in Kīhei, two in Kula, two in Hāna.
+line: Eight days, first time on Maui, and we wouldn’t change anything. Three nights in Kīhei, two in Kula, two in Hāna.
 cover: visitor-center-walk-19.jpg
 ---
 
@@ -12,15 +12,13 @@ cover: visitor-center-walk-19.jpg
 Bed 9 PM, slept at Maui Coast Hotel
 
 ## 3:38 PM Arrive
-An afternoon landing in Kahului, then a rental car.
-
 - 3:38 PM Landed in Kahului | travel | @ airport ^landed
   - ![[landed-1.jpg]]
 - 4:07 PM Picked up the Jeep | travel | @ airport | $307.42 ^rental-car
   - A Wrangler 4x4 from Hertz, at the airport. We kept it the whole trip and drove 397 miles.
 
 ## First evening | route: first-evening | when: evening
-Straight to the beach outside the airport, then Pāʻia for dinner, then Kīhei.
+The beach, then Pāʻia for dinner, then Kīhei.
 
 - 4:34 PM to 4:51 PM Kanahā Beach | beach | @ kanaha ^airport-beach
   - The beach right outside the airport. 85 feral cats, some roosters, a crab, a rainbow and a sea turtle resting on the sand.
@@ -31,7 +29,6 @@ Straight to the beach outside the airport, then Pāʻia for dinner, then Kīhei.
 - Ube ice cream | snack | @ Pāʻia | dish: Ube ice cream
   - From a shop across the street from the fish market.
 - 7:53 PM Checked in at Maui Coast Hotel | stay | @ Maui Coast Hotel ^hotel-kihei
-  - Our first three nights.
 
 # Day 2: Out on the boat
 Bed 10 PM, slept at Maui Coast Hotel
@@ -41,22 +38,18 @@ Bed 10 PM, slept at Maui Coast Hotel
   - By the harbor in Māʻalaea.
 
 ## 8 AM to 1 PM Boat | route: boat
-A morning on the Pride of Maui.
-
-We snorkeled at Molokini and swam with turtles.
-
 - Snorkeled at Molokini | water | @ Molokini ^molokini-snorkel
   - We saw a parrotfish here.
 - 10:48 AM to 11:05 AM Lunch on the boat | lunch | @ off-wailea | dish: Burgers and hot dogs ^boat-food
-  - Stopped just off Wailea. Lunch comes with the ticket.
+  - It comes with the ticket.
 - Swam with turtles | wildlife ^turtles
-  - Two of them, on the boat trip.
+  - Two of them, from the boat.
 
 ## 1:20 PM Pool, bikes, then stars ^bike-ride
-Back at the hotel, then a bike ride along the beach parks at sunset.
+The boardwalk, the pool, a bike ride and dinner.
 
 - 1:20 PM Keālia Coastal Boardwalk | sight | @ kealia ^kealia-boardwalk
-  - A wooden walkway over a wetland, on the way back to Kīhei.
+  - A wooden walkway over a wetland.
 - 3:27 PM to 4:34 PM Ahi and a drink by the pool | snack | @ Maui Coast Hotel | dish: Ahi ^pool-ahi
   - Straight to the pool after the boat, then the hot tub.
 - Biked along the beach parks | drive ^kihei-bikes
@@ -70,17 +63,15 @@ Back at the hotel, then a bike ride along the beach parks at sunset.
 Slept at Maui Coast Hotel
 
 ## 7 AM Getting the sunrise pass ^the-pass
-We bought our Haleakalā sunrise pass two days ahead, at 7:03 in the morning.
+For Haleakalā, two days ahead. We got it at 7:03.
 
-The last passes for a sunrise open two days before, at 7 AM. It was a stressful scramble across our phones and a laptop until one of us got it through.
-
-All that for a one dollar pass.
+The last passes for a sunrise open two days before, at 7 AM. We had our phones and a laptop all going at once until one of us got it.
 
 - 7:03 AM Bought the sunrise pass | travel | $1 ^sunrise-pass
   - We got it two days ahead, when the last ones open.
 
 ## 8:05 AM ʻĪao Valley | route: iao ^iao-morning
-Breakfast in Kīhei, the valley, and the gardens down the road.
+Breakfast, the valley and the gardens.
 
 - 8:05 AM Breakfast at Kihei Caffe | breakfast | @ Kihei Caffe | dish: Loco moco and banana macadamia pancakes ^monday-breakfast
   - A loco moco, and pancakes with banana and macadamia nuts.
@@ -91,7 +82,6 @@ Breakfast in Kīhei, the valley, and the gardens down the road.
   - ![[iao-walk-7.jpg]]
   - ![[iao-walk-6.jpg]]
 - 11:35 AM to 11:36 AM Kepaniwai Heritage Gardens | garden | @ kepaniwai ^kepaniwai-gardens
-  - Just down the road from the valley.
   - ![[kepaniwai-gardens-8.jpg]]
 
 ## 11:56 AM Lap the west side | route: west-side ^west-side-lap
@@ -99,12 +89,10 @@ North from ʻĪao, around the top of the island, and back down the west coast to
 
 I’d say it was better than the Road to Hāna, and there were fewer cars. We kept stopping to sit on the car and look out.
 
-From ʻĪao Valley back to Kīhei the long way is about 65 miles, before any stops.
-
 - 11:56 AM to 12:08 PM Waiheʻe Point Lookout | view | @ waihee-lookout ^waihee-stop
   - We sat on the hood of the Jeep and looked out at the ocean.
-- 2:38 PM A windy path by the coast | hike ^windy-path
-  - One of a few trails we walked that day.
+- 2:38 PM ʻŌhai Trail | hike | @ ohai
+  - One of a few trails we walked that day. It was windy.
 - Nākālele Blowhole | view | @ nakalele ^nakalele-stop
   - The blowhole was alright, but the drive around was awesome.
 - Banana bread | snack | @ nakalele | dish: Banana bread
@@ -112,8 +100,8 @@ From ʻĪao Valley back to Kīhei the long way is about 65 miles, before any sto
 - 5:01 PM to 5:45 PM Sunset at Launiupoko | beach | @ launiupoko ^west-side-sunset
   - Just south of Lahaina. We lay on towels with our books, then got in the ocean as the sun went down.
   - ![[west-side-sunset-10.jpg]]
-- 7:44 PM to 7:54 PM Back to the Kihei Food Oasis | dinner | @ food-oasis | dish: Prawns over green papaya salad ^monday-dinner
-  - Our second dinner in a row here.
+- 7:44 PM to 7:54 PM Dinner at Kitoko | dinner | @ Kitoko | dish: Prawns with green papaya salad, and tri tip with purple sweet potato ^monday-dinner
+  - A food truck in the same garden as the night before.
   - ![[monday-dinner-11.jpg]]
   - ![[monday-dinner-12.jpg]]
 - Hotel pool and hot tub | water | @ Maui Coast Hotel ^hotel-tubs
@@ -122,30 +110,23 @@ From ʻĪao Valley back to Kīhei the long way is about 65 miles, before any sto
 Bed 9 PM, slept at Kula Lodge
 
 ## 6:55 AM Last morning in Kīhei ^kihei-morning
-A run and a cove full of turtles, all before 9.
-
 - Morning run | hike
 - A cove full of turtles | wildlife ^turtle-cove
   - By the park in Kīhei. A man we met pointed some of them out.
 - Snails in the turtle cove | wildlife ^snails
 
 ## South Maui | route: south-coast | when: midday ^south-coast
-Down the coast to Big Beach.
-
 - 12:38 PM to 1:44 PM Big Beach | beach | @ Big Beach | $21.55 ^big-beach-stop
-  - We looked down on the whole beach from above it, too. The price is park entry for two and parking.
+  - The price is park entry for two and parking.
   - ![[big-beach-stop-13.jpg]]
 
 ## 5 PM Up to Kula | route: up-to-kula
-Up the side of Haleakalā to our second hotel.
-
 - Hosmer Grove | view | @ hosmer
-  - We walked the loop and saw two native red birds: an ʻiʻiwi and an ʻapapane. It’s near the park entrance.
+  - We walked the loop and saw two native red birds: an ʻiʻiwi and an ʻapapane.
 - 6:02 PM to 6:20 PM Sunset on Haleakalā | view ^kula-sunset
   - From one hill, and then sitting in the grass on another one, over the clouds.
   - ![[kula-sunset-15.jpg]]
 - Checked in at Kula Lodge | stay | @ Kula Lodge ^hotel-kula
-  - Two nights, already partway up the mountain.
 - Snacks at the lodge | dinner | @ Kula Lodge | dish: Snacks ^tuesday-dinner
 
 # Day 5: Sunrise on Haleakalā
@@ -165,11 +146,8 @@ We saw the stars first, then the first light from the summit. The sun came up ov
   - We moved down here for the rest of the sunrise. I think the view was better.
   - ![[visitor-center-walk-20.jpg]]
 - 7:07 AM to 7:12 AM Pā Kaʻoao Lookout | view | @ pa-kaoao ^pa-kaoao-walk
-  - A hill next to the visitor center.
 
 ## Into the crater | route: down-the-mountain ^down-the-mountain
-A nap, the hardest hike of our lives, and goats at sunset.
-
 - 9:27 AM Nap at Leleiwi Overlook | view | @ leleiwi ^leleiwi-stop
   - ![[leleiwi-stop-21.jpg]]
 - 10:42 AM to 4:36 PM Halemauʻu Trail | hike | @ halemauu ^halemauu-hike
@@ -189,7 +167,7 @@ A nap, the hardest hike of our lives, and goats at sunset.
   - ![[goats-29.jpg]]
   - ![[goats-30.jpg]]
 - Dinner from Thai Mee Up | dinner ^thai-dinner
-  - A Thai food truck in Kula. Then back to the lodge and bed.
+  - A Thai food truck in Kula.
 
 # Day 6: Road to Hāna
 Slept at Hāna-Maui Resort
@@ -199,8 +177,6 @@ Slept at Hāna-Maui Resort
   - It’s great when it’s open. I think we had the banana pancake French toast.
 
 ## Road to Hāna | route: road-to-hana
-From Kula toward Hāna, with stops.
-
 - 9:57 AM to 10:39 AM Twin Falls | view | @ Twin Falls ^twin-falls-stop
   - Three waterfalls. We swam at the top one.
   - ![[twin-falls-stop-32.jpg]]
@@ -211,20 +187,15 @@ From Kula toward Hāna, with stops.
   - We could have stayed for hours longer.
 
 ## Waiʻānapanapa | when: late afternoon ^black-sand
-The black sand beach, a cave, a blowhole and the trail.
-
 - Huli huli, coconut shrimp and fries | lunch | dish: Huli huli, coconut shrimp and fries ^road-lunch
   - From the road, eaten in the Jeep in the parking lot.
 - Black sand at Waiʻānapanapa | beach | @ waianapanapa ^waianapanapa-beach
-  - The highlight of the day. Entry is by reservation.
+  - The highlight of the day.
 - The trail along the black rock | hike | @ waianapanapa ^black-rock-trail
   - The fifth clearing is a kind of private overlook, with huge waves.
 
 ## First night in Hāna | when: evening ^first-hana-night
-Empty grounds, dinner at the bar, then the hot tub.
-
 - Checked in at Hāna-Maui Resort | stay | @ Hāna-Maui Resort ^hotel-hana
-  - Two nights here.
 - Walked the grounds at night | sight | @ Hāna-Maui Resort ^resort-night
   - They were empty, and the moon was high. We saw another shooting star.
 - Dinner at the hotel’s bar | dinner | @ Hāna-Maui Resort | dish: Lamb shank, croquettes and crème brûlée ^thursday-dinner
@@ -239,7 +210,7 @@ Slept at Hāna-Maui Resort
   - Bluer than laundry detergent, but it’s natural.
 
 ## Kīpahulu | route: kipahulu | when: midday to afternoon ^kipahulu-day
-The other end of Haleakalā National Park, 12 miles past Hāna.
+The part of Haleakalā National Park past Hāna.
 
 - A long, muddy hike | hike | @ kipahulu-park ^muddy-hike
   - With a lot of mosquitoes.
@@ -248,10 +219,8 @@ The other end of Haleakalā National Park, 12 miles past Hāna.
 
 ## Back at the hotel | when: early evening ^friday-evening
 - Hotel pool | water | @ Hāna-Maui Resort ^friday-pool
-  - After the hike.
 
 # Day 8: Leave late
-Up 6:55 AM
 
 ## Last morning in Hāna ^hana-morning
 Our flight was late that night, so we had most of the day.
@@ -264,16 +233,12 @@ Our flight was late that night, so we had most of the day.
   - Two of them, between turns in the waves.
 
 ## Leaving Hāna | when: late afternoon ^back-from-hana
-A rainstorm, and one more sunset.
-
 - Rain with the roof open | drive ^rainstorm
   - We got it up in 45 seconds flat.
 - Last sunset | beach
   - We walked along the sand until it was dark, by moonlight.
 
 ## 8:53 PM Fly home
-A late flight out of Kahului.
-
 - 8:53 PM Returned the Jeep | travel | @ airport ^car-return
 - Dinner at the airport | dinner | @ airport ^last-dinner
   - Everywhere else was closed. It was bad.
@@ -295,7 +260,7 @@ parts: the-pass, sunrise-morning, down-the-mountain
 - Shoes: The stones on the crater trail are loose. Hiking shoes are essential, and sneakers are unstable.
 
 ## The Molokini boat ^molokini-boat
-One morning on the water.
+Molokini, turtles and lunch on board.
 
 parts: boat
 
@@ -304,7 +269,7 @@ parts: boat
 - Turtles: The guideline is to stay 10 feet away. | [NOAA’s viewing rules](https://www.fisheries.noaa.gov/pacific-islands/marine-life-viewing-guidelines/viewing-marine-wildlife-hawaii)
 
 ## ʻĪao Valley and the west side ^west-side
-One day, one big loop.
+The valley, then around the top of the island.
 
 parts: iao-morning, west-side-lap
 
@@ -313,11 +278,10 @@ parts: iao-morning, west-side-lap
 - The blowhole: Standing near it isn’t safe. | [Visitors bureau](https://media.gohawaii.com/maui/media-support/media-tips)
 
 ## Hāna, with two nights ^hana-trip
-The road there, a full day, and the morning we left.
+The drive there, the black sand beach, a muddy hike and the last day.
 
 parts: road-to-hana, black-sand, first-hana-night, slow-morning, kipahulu-day, friday-evening, hana-morning, back-from-hana
 
-- Where we stayed: Hāna-Maui Resort, two nights.
 - Waiʻānapanapa: Visitors need a reservation for a set time. They open 30 days ahead, at midnight Hawaiʻi time. $5 a person, plus $10 to park. | [State park questions](https://gostateparks.hawaii.gov/waianapanapa/faq)
 - The drive: About 52 miles from Kahului, two to four hours. 620 curves and 59 bridges, a lot of them one lane. | [Go Hawaiʻi](https://www.gohawaii.com/islands/maui/regions/east-maui/Hana)
 
@@ -335,12 +299,14 @@ parts: road-to-hana, black-sand, first-hana-night, slow-morning, kipahulu-day, f
 
 ## West side (20.995, -156.63)
 - Waiheʻe Point Lookout (20.951, -156.517) | maps: Waihee Point Lookout, Maui ^waihee-lookout
+- ʻŌhai Trail (21.0161, -156.5766) | maps: Ohai Trail, Maui ^ohai
 - Nākālele Blowhole (21.0271, -156.5886) | maps: Nakalele Blowhole ^nakalele
 - Launiupoko Beach Park (20.843, -156.653) | maps: Launiupoko Beach Park, Maui ^launiupoko
 
 ## Kīhei (20.7245, -156.4465)
 - Maui Coast Hotel (20.7239, -156.4464) | maps: Maui Coast Hotel Kihei
 - Kihei Food Oasis (20.7312, -156.4508) | maps: Kihei Food Oasis, Kihei, Maui ^food-oasis
+- Kitoko (20.7299, -156.4502) | maps: Kitoko, Kihei, Maui
 - Kihei Caffe (20.731, -156.452) | maps: Kihei Caffe, Kihei, Maui
 
 ## Māʻalaea (20.794, -156.511)
