@@ -1,4 +1,4 @@
-# Our first Maui trip
+# Maui
 
 We spent eight days on Maui in December 2026. It was our first time there, and we wouldn't change anything.
 

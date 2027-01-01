@@ -1,6 +1,6 @@
 ---
 id: maui
-title: Our first Maui trip
+title: Maui
 place: Maui, Hawaiʻi
 start: 2026-12-12
 end: 2026-12-19
@@ -50,6 +50,7 @@ The boardwalk, the pool, a bike ride and dinner.
 
 - 1:20 PM Keālia Coastal Boardwalk | sight | @ kealia ^kealia-boardwalk
   - A wooden walkway over a wetland.
+  - ![[kealia-boardwalk-2.jpg]]
 - 3:27 PM to 4:34 PM Ahi and a drink by the pool | snack | @ Maui Coast Hotel | dish: Ahi ^pool-ahi
   - Straight to the pool after the boat, then the hot tub.
 - Biked along the beach parks | drive ^kihei-bikes
@@ -91,6 +92,7 @@ I’d say it was better than the Road to Hāna, and there were fewer cars. We ke
 
 - 11:56 AM to 12:08 PM Waiheʻe Point Lookout | view | @ waihee-lookout ^waihee-stop
   - We sat on the hood of the Jeep and looked out at the ocean.
+  - ![[waihee-stop-9.jpg]]
 - 2:38 PM ʻŌhai Trail | hike | @ ohai
   - One of a few trails we walked that day. It was windy.
 - Nākālele Blowhole | view | @ nakalele ^nakalele-stop
@@ -125,6 +127,7 @@ Bed 9 PM, slept at Kula Lodge
   - We walked the loop and saw two native red birds: an ʻiʻiwi and an ʻapapane.
 - 6:02 PM to 6:20 PM Sunset on Haleakalā | view ^kula-sunset
   - From one hill, and then sitting in the grass on another one, over the clouds.
+  - ![[kula-sunset-14.jpg]]
   - ![[kula-sunset-15.jpg]]
 - Checked in at Kula Lodge | stay | @ Kula Lodge ^hotel-kula
 - Snacks at the lodge | dinner | @ Kula Lodge | dish: Snacks ^tuesday-dinner
