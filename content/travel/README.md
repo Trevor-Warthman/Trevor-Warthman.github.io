@@ -46,7 +46,7 @@ One sentence about this part of the day.
   - `#2`, its rank in the whole trip. Use each number once.
   - `$15`, `dish: Lamb soup`, `[Menu](https://...)`
 - **Places:** `##` is an area, `-` is one exact spot. In Google Maps, press and hold a spot, then copy the two numbers. Add `| rough` if you're guessing. An area in another state or country than the trip says so: `## Big Bend, Texas (29.25, -103.25)`.
-- **Times are optional.** Leave out what you don't remember. `Until 7 AM Sunrise` works too.
+- **Times are optional.** Leave out what you don't remember. `Until 7 AM Sunrise` works too. When you know only the part of the day, say `| when: morning` after a stop, or after a `##` part for all its stops: `early morning`, `morning`, `midday`, `after lunch`, `afternoon`, `evening` or `night`. The timeline shows that word. With neither, a stop just shows in its order.
 
 ## The post itself
 `article.md` beside the note is what people read from start to finish. With one, the trip's page is an article: its opening, then each day's paragraphs with that day's stops in a small list under them, then the last part. To change the words, change that file.

@@ -74,8 +74,7 @@
    "items": [
     "boat",
     "molokini-snorkel",
-    "turtles",
-    "whales"
+    "turtles"
    ],
    "days": [
     2
@@ -231,18 +230,6 @@
     "for": "one car"
    },
    "posted": []
-  },
-  {
-   "id": "book-dinner",
-   "name": "Dinner at Hāna Ranch Restaurant",
-   "items": [
-    "friday-dinner"
-   ],
-   "days": [
-    7
-   ],
-   "line": "7:30 PM on December 18.",
-   "posted": []
   }
  ],
  "stays": [
@@ -250,7 +237,7 @@
    "id": "hotel-kihei",
    "checkIn": "4 PM",
    "checkOut": "11 AM",
-   "line": "We stayed here for the beaches and the boat. It's a few minutes' walk to Kamaʻole Beach.",
+   "line": "Three nights in Kīhei. It's a few minutes' walk to Kamaʻole Beach.",
    "has": [
     "A pool and a hot tub"
    ],
@@ -274,13 +261,13 @@
   },
   {
    "id": "hotel-kula",
-   "line": "We stayed here to be close to Haleakalā for the sunrise. It's at 3,200 feet, on the road up the mountain.",
+   "line": "Two nights, partway up Haleakalā. It's at 3,200 feet, on the road up the mountain.",
    "note": "The restaurant was closed after a fire.",
    "has": [
-    "A food truck and a general store"
+    "A food truck, which closed early in winter"
    ],
    "from": [
-    "hosmer-loop",
+    "hosmer-grove",
     "sunrise-morning",
     "down-the-mountain"
    ],
@@ -294,19 +281,17 @@
    "id": "hotel-hana",
    "checkIn": "4 PM",
    "checkOut": "11 AM",
-   "line": "Two nights gave us a full day in Hāna between the drive in and the drive back.",
+   "line": "Two nights, with a full day in Hāna between the drive in and the day we left.",
    "room": "King room, garden view",
    "has": [
     "A pool and a hot tub",
     "A bar, where we had dinner",
-    "Breakfast, with the Hawaiian pancake",
-    "Hāna Ranch Restaurant across the street"
+    "Breakfast, with the Hawaiian pancake"
    ],
    "from": [
     "waianapanapa-beach",
     "slow-morning",
     "kipahulu-day",
-    "hana-evening",
     "hana-morning"
    ],
    "fees": [
@@ -323,7 +308,6 @@
  ],
  "favorites": [
   "turtles",
-  "whales",
   "turtle-cove",
   "sunrise",
   "goats",

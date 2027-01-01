@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { addArticle } from '../src/travel/article.ts'
 import { readNote, slug, writeNote } from '../src/travel/note.ts'
+import { rows } from '../src/travel/trip-model.ts'
+import { dayLines, nightAfter } from '../src/travel/trip/day.ts'
 import { find } from '../src/travel/pages/read.ts'
 import { check } from '../src/travel/trip-model.ts'
 
@@ -53,4 +55,18 @@ test('the same thing done twice keeps two names of its own', () => {
 test('a thing can not take the address of a page of the trip', () => {
   assert.equal(check(readNote(note('## A\n- Food | lunch\n')).trip).length, 1)
   assert.deepEqual(check(readNote(note('## A\n- Food | lunch ^our-food\n')).trip), [])
+})
+
+test('a day reads in order, with a time only where the note has one', () => {
+  const lines = (parts) => { const { trip, problems } = readNote(note(parts)); assert.deepEqual(problems, []); assert.deepEqual(readNote(writeNote(trip)).trip, trip); return dayLines(trip.days[0], rows(trip)).map((l) => [l.label, ...l.items.map((r) => r.name), ...(l.name ? [l.name] : [])]) }
+  assert.deepEqual(lines('## Drive\n- Town | town\n- 5 PM Loop | hike\n- Sunset | view\n'), [['', 'Town'], ['5 PM', 'Loop'], ['', 'Sunset']])
+  assert.deepEqual(lines('## 8 AM to 1 PM Boat\n- Swim | water\n- Whales | wildlife\n## After\n- Ahi | snack | when: after lunch\n- Bikes | drive\n'), [['8 AM', 'Boat'], ['', 'Swim', 'Whales'], ['After lunch', 'Ahi', 'Bikes']])
+  assert.deepEqual(lines('## South | when: morning\n- Beach | beach\n## Last morning\n- Pancake | breakfast\n- Tacos | lunch\n'), [['Morning', 'Beach', 'Pancake'], ['', 'Tacos']])
+  assert.deepEqual(lines('## 11:30 PM Fly home\n- 8:53 PM Car | travel\n- Dinner | dinner\n- 11:30 PM Flight | travel\n'), [['8:53 PM', 'Car'], ['', 'Dinner'], ['11:30 PM', 'Flight']])
+  assert.match(readNote(note('## A\n- Swim | water | when: soonish\n')).problems[0], /"when:" can be early morning, morning/)
+})
+test('a night says only what the note says', () => {
+  const night = (one, two) => { const { trip } = readNote(note(`${one}\n## A\n- Swim | water\n`).replace('# Places', `# Day 2: Two\n${two}\n## B\n- Run | hike\n# Places`)); return nightAfter(trip, trip.days[0], trip.days[1]) }
+  assert.equal(night('', ''), undefined)
+  assert.deepEqual(night('Bed 9 PM', 'Up 3 AM'), { bed: '21:00', up: '03:00', at: undefined, nights: 1 })
 })

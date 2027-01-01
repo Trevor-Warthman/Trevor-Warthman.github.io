@@ -19,9 +19,17 @@
    2,
    0.7
   ],
-  "kepaniwai>kahakuloa": [
-   46,
-   16
+  "launiupoko>maui-coast-hotel": [
+   34,
+   21.9
+  ],
+  "maui-coast-hotel>kihei-caffe": [
+   2,
+   0.6
+  ],
+  "kihei-caffe>big-beach": [
+   18,
+   7.7
   ],
   "hosmer>kula-lodge": [
    27,
@@ -47,17 +55,9 @@
    26,
    8.5
   ],
-  "nahiku>waianapanapa": [
-   10,
-   3.7
-  ],
   "waianapanapa>hana-maui-resort": [
    9,
    3.1
-  ],
-  "pipiwai>hana-maui-resort": [
-   32,
-   10.2
   ],
   "kanaha>paia": [
    15,
@@ -70,14 +70,6 @@
   "maui-coast-hotel>food-oasis": [
    3,
    0.7
-  ],
-  "food-oasis>kamaole-1": [
-   3,
-   0.7
-  ],
-  "kahakuloa>nakalele": [
-   17,
-   5.8
   ],
   "nakalele>maui-coast-hotel": [
    70,
@@ -94,26 +86,6 @@
   "visitor-center>leleiwi": [
    8,
    3.2
-  ],
-  "halemauu>thai-mee-up": [
-   46,
-   20.1
-  ],
-  "thai-mee-up>kula-lodge": [
-   11,
-   4.7
-  ],
-  "garden-of-eden>nahiku": [
-   62,
-   18.5
-  ],
-  "hana-maui-resort>pipiwai": [
-   32,
-   10.2
-  ],
-  "pipiwai>hana-ranch": [
-   32,
-   10
   ],
   "hana-maui-resort>airport": [
    131,

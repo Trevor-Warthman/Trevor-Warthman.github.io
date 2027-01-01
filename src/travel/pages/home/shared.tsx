@@ -41,8 +41,6 @@ const minor = (thing: Thing) => thing.sub === 'stay' ? 0 : /\b(hotel|resort|pool
 const aside = /\b(the lodge|the hotel|airport|home)\b/i
 const real = (photo?: Photo): Pic | undefined => photo && { src: photo.small ?? photo.src, alt: photo.alt }
 
-/* Malta, in Malta, says how much is there instead */
-const some = (travel: Travel, thing: Thing) => { const n = travel.places.find((place) => place.id === thing.id)?.things.length ?? 0; return n ? `${n} ${n === 1 ? 'thing' : 'things'}` : '' }
 
 /** Everything the home page lists: the big kinds, and inside each one the smaller kinds that some trip has. Ranked first, then those with a picture, then those we wrote a line about. */
 export function groups(travel: Travel): Group[] {
@@ -53,7 +51,7 @@ export function groups(travel: Travel): Group[] {
       if (!things.length) return []
       const last = new Map(things.map((thing) => [thing.id, minor(thing)]))
       const items = things.filter((thing, i) => things.findIndex((x) => title(x) === title(thing) && (x.trip === thing.trip || (where(x) === where(thing) && sub.id !== 'area'))) === i).map((thing): Item => ({
-        id: thing.id, name: title(thing), under: where(thing) || (sub.id === 'area' ? some(travel, thing) : ''), sure: thing.sure, trip: thing.tripName, line: aside.test(thing.line ?? '') ? undefined : thing.line, href: thing.href,
+        id: thing.id, name: title(thing), under: where(thing), sure: thing.sure, trip: thing.tripName, line: aside.test(thing.line ?? '') ? undefined : thing.line, href: thing.href,
         pic: real(thing.photo), rank: things.indexOf(thing) < ranked ? things.indexOf(thing) + 1 : undefined,
       }))
       const rest = items.filter((item) => !item.rank).sort((a, b) => last.get(a.id)! - last.get(b.id)! || Number(!a.pic) - Number(!b.pic) || (sub.id === 'area' ? 0 : Number(!a.line) - Number(!b.line)))

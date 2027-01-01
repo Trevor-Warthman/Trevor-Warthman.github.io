@@ -61,7 +61,7 @@ export function StopPage({ r, mapped }: { r: Row; /** its map stands beside this
 }
 /** The title sits apart, because on a phone the map comes between it and the words */
 export function StopTop({ r }: { r: Row }) {
-  const { trip, href } = useTrip(), s = r.segment, w = when(r.day.date), time = r.start || r.end ? span(r.start, r.end) : s.start && s.end ? `between ${clock(s.start)} and ${clock(s.end)}` : "", what = cap(r.meal ?? r.activity ?? r.kind)
+  const { trip, href } = useTrip(), s = r.segment, w = when(r.day.date), time = r.start || r.end ? span(r.start, r.end) : s.start && s.end ? `between ${clock(s.start)} and ${clock(s.end)}` : r.part ?? s.part ? cap((r.part ?? s.part)!) : "", what = cap(r.meal ?? r.activity ?? r.kind)
   const place = [r.at && !titleOf(r).includes(r.at.name) ? r.at.name : "", r.area && r.area.name !== r.at?.name && !r.name.includes(r.area.name) ? r.area.name : ""].filter(Boolean).join(", ")
   return <header className="mt-top st-top"><p className="st-up"><SiteLink href={href("", "day-" + r.day.n)}><DayNo d={r.day} />{w.dow}, {w.md}</SiteLink>{time && <span>{time}</span>}</p>
     <h1>{titleOf(r)} <Rank r={r} big /></h1><p className="mt-meta">{[what, place, trip.favorites?.includes(r.id) && !trip.ranksFinal && "One of our favorites"].filter(Boolean).join(". ")} <Sure k={r.known} /></p></header>

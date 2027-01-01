@@ -28,6 +28,9 @@ export type Stop = { id: Id; name: string; area: Id; at: LngLat; /** the pin is 
 /** Every word a note can use for what a thing is, in the order pages list them. A new one goes here, with its heading in pages/read.ts. */
 export const mealWords = ["breakfast", "lunch", "dinner", "snack", "drinks"] as const
 export const activityWords = ["town", "hike", "beach", "water", "wildlife", "view", "landmark", "museum", "garden", "drive", "sight", "show", "shop", "game", "event"] as const
+/** Parts of a day a note can give with "when:", for something with no clock time */
+export const partWords = ["early morning", "morning", "midday to afternoon", "midday", "after lunch", "late afternoon", "afternoon", "early evening", "evening", "night"] as const
+export type DayPart = (typeof partWords)[number]
 export type Meal = (typeof mealWords)[number]
 export type Activity = (typeof activityWords)[number]
 /** Level 3. One thing done, seen or eaten. Several can share a stop. */
@@ -42,6 +45,8 @@ export type Thing = {
   stop?: Id
   start?: Time
   end?: Time
+  /** "morning", when that's known and the clock time isn't */
+  part?: DayPart
   /** 1 is the best thing of the whole trip. Unique across the trip. Gaps are fine, the pages close them up */
   rank?: number
   /** one plain sentence for a friend. Shown everywhere */
@@ -62,6 +67,8 @@ export type Segment = {
   name: string
   start?: Time
   end?: Time
+  /** "morning", for all its things, when that's known and the clock time isn't */
+  part?: DayPart
   line?: string
   story?: string
   things: Thing[]

@@ -3,15 +3,14 @@
 .mt-day[id^=day-]>header{background:var(--c);border-top:0;padding:14px 20px 16px 16px;gap:16px;color:#111}
 .mt .mt-day>header h2{font:800 clamp(30px,2.9vw,44px)/1.02 var(--mf);letter-spacing:-.05em}
 .mt .mt-day[id^=day-]>header .mt-meta{color:#111;margin-top:5px}
-.mt-day[id^=day-]>header .mt-no.big{font:800 52px/1 var(--mf);letter-spacing:-.06em;width:auto;min-width:46px;height:54px}
+.mt-day[id^=day-]>header .mt-no.big{font:800 46px/.95 var(--mf);letter-spacing:-.06em}
 .mt .mt-day[id^=day-]>header .mt-sure{color:#111}
 .mt .mt-top h1{font:800 clamp(48px,5.8vw,92px)/.92 var(--mf);letter-spacing:-.065em}
 .mt .mt-num dd{font:800 42px/1 var(--mf);letter-spacing:-.05em}
 .mt .mt-sg h3{font:700 24px/1.15 var(--mf);letter-spacing:-.035em}
-.mt .mt-bl h2,.mt .mt-tips h2,.mt .mt-on h2{font:800 clamp(28px,2.4vw,36px)/1.05 var(--mf);letter-spacing:-.045em}
+.mt .mt-tl>h2,.mt .mt-bl h2,.mt .mt-tips h2,.mt .mt-on h2{font:800 clamp(28px,2.4vw,36px)/1.05 var(--mf);letter-spacing:-.045em}
 .mt .mt-more b{font:700 21px/1.2 var(--mf);letter-spacing:-.03em}
 .mt .mt-end>header h2{font:800 clamp(30px,2.9vw,44px)/1.02 var(--mf);letter-spacing:-.05em}
-.mt .mt-tl-o>p b{font:700 21px/1.2 var(--mf);letter-spacing:-.03em}
 /* what was booked and the closing part: the dark block of the home page, since they belong to no day */
 .mt-day:is(.mt-plan,.mt-end)>header{background:var(--mt-dark,#111a1f);color:#fff;border-top:0;padding:14px 20px 16px}
 .mt .mt-day:is(.mt-plan,.mt-end)>header h2{color:#fff}
@@ -23,12 +22,13 @@
 .mt .mt-top h1{font-size:50px}
 .mt-day[id^=day-]>header{margin:0 -16px;padding:12px 16px 14px;gap:12px}
 .mt .mt-day>header h2{font-size:28px}
-.mt-day[id^=day-]>header .mt-no.big{font-size:44px;min-width:36px;height:46px}
+.mt-day[id^=day-]>header .mt-no.big{font-size:38px}
 .mt .mt-num dd{font-size:36px}
 }
 /* one stop's page: a block of its day's color with the day's number in the corner. The number's own square, which has the color, is stretched to fill the block */
 .mt.one .st-top{position:relative;z-index:0;color:#111;margin:0 calc(clamp(16px,3.4vw,56px)*-1);padding:0 clamp(16px,3.4vw,56px) 22px}
-.mt.one .st-up .mt-no{position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;width:auto;height:auto;place-items:start end;padding:18px 20px;box-sizing:border-box;font:800 60px/1 var(--mf);letter-spacing:-.06em}
+.mt.one .st-up .mt-no{position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;width:auto;height:auto;flex-direction:column;align-items:flex-end;justify-content:flex-start;gap:2px;padding:16px 20px;box-sizing:border-box;font:800 54px/.95 var(--mf);letter-spacing:-.06em}
+.mt.one .st-up .mt-no span{font:700 16px/1 var(--mf);letter-spacing:0}
 .mt.one .st-up{color:#111;padding-top:14px!important;padding-right:70px}
 .mt.one .st-top .mt-meta,.mt.one .st-top .mt-sure{color:#111}
 .mt.one .st-top :focus-visible{outline-color:#111}
@@ -40,7 +40,7 @@
 @media(max-width:899px){
 .mt.one .st-top{margin:0;padding:0 16px 16px}
 .mt.one .st-up{padding-top:8px!important;padding-right:56px}
-.mt.one .st-up .mt-no{padding:12px 14px;font-size:48px;width:auto;height:auto}
+.mt.one .st-up .mt-no{padding:11px 14px;font-size:42px;width:auto;height:auto}
 .mt.one .st{padding-top:4px}
 .mt.one .st-top h1{padding-right:0}
 .mt .st h2{font-size:23px}

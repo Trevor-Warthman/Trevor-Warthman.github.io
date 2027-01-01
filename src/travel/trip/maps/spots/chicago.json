@@ -9,48 +9,6 @@
   "south": 41.8498
  },
  "spots": {
-  "alis-nihari-bbq": {
-   "file": "chicago-alis-nihari-bbq.webp",
-   "size": 1200,
-   "west": -87.70383,
-   "east": -87.68477,
-   "north": 42.004882,
-   "south": 41.990717,
-   "box": [
-    -87.698838,
-    41.994427,
-    -87.689762,
-    42.001172
-   ]
-  },
-  "art-institute": {
-   "file": "chicago-art-institute.webp",
-   "size": 1200,
-   "west": -87.642924,
-   "east": -87.604876,
-   "north": 41.893563,
-   "south": 41.865234,
-   "box": [
-    -87.632959,
-    41.872655,
-    -87.614841,
-    41.886145
-   ]
-  },
-  "lincoln-park": {
-   "file": "chicago-lincoln-park.webp",
-   "size": 1200,
-   "west": -87.655311,
-   "east": -87.614689,
-   "north": 41.955107,
-   "south": 41.92489,
-   "box": [
-    -87.644672,
-    41.932805,
-    -87.625328,
-    41.947194
-   ]
-  },
   "the-606": {
    "file": "chicago-the-606.webp",
    "size": 1200,

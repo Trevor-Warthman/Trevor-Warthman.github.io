@@ -3,15 +3,6 @@
   "miles": 0.6,
   "climb": 200
  },
- "nakalele-stop": {
-  "miles": 0.5,
-  "shape": "out and back"
- },
- "hosmer-loop": {
-  "miles": 0.54,
-  "climb": 50,
-  "shape": "loop"
- },
  "leleiwi-stop": {
   "miles": 0.3,
   "climb": 100,
@@ -20,20 +11,5 @@
  "halemauu-hike": {
   "miles": 7.4,
   "to": "to the cabin and back"
- },
- "pipiwai-hike": {
-  "miles": 4,
-  "climb": 800,
-  "shape": "out and back"
- },
- "black-rock-trail": {
-  "miles": 3,
-  "climb": 200,
-  "whole": true
- },
- "twin-falls-stop": {
-  "miles": 1.5,
-  "climb": 300,
-  "to": "to the last falls and back"
  }
 }

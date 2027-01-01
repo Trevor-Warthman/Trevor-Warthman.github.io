@@ -18,41 +18,38 @@ Slept at The Doyle
 
 ## Evening in Charlottesville
 - Checked in at The Doyle | stay | @ The Doyle ^the-doyle
-  - This hotel was awesome. It's downtown, close to the university.
+  - This hotel was awesome.
+- Walked around Charlottesville | town | @ Charlottesville ^around-town
+  - It's a beautiful town, and we were so happy walking there.
 - Public Fish & Oyster | dinner | @ Public Fish & Oyster | dish: Oysters ^public-fish
-  - We loved the oysters.
+  - The oysters were so good that I wanted to move there.
 
 # Day 2: The university
-Slept at Charlottesville
 
 ## University of Virginia
 - University of Virginia | landmark | @ University of Virginia ^uva
-- Moved to a rental house | stay | @ Charlottesville ^charlottesville-house
 
-# Day 3: Around town
-Slept at Charlottesville
+# Day 3: Pickleball
 
-## Around town ^around-town-day-3
-- Walked around Charlottesville | town | @ Charlottesville ^around-town
-  - It's a beautiful town.
+## Pickleball ^pickleball-day-3
+- Played pickleball | game ^pickleball
+  - We played three games and got better with each one.
 
 # Day 4: The wedding
-Slept at Charlottesville
 
 ## Wedding ^wedding-day-4
 - A wedding | event ^wedding
 
 # Day 5: The pretty way home
 
-## Endless Wall | route: to-the-gorge ^to-the-gorge
+## Endless Wall ^to-the-gorge
 - Endless Wall Trail | hike | @ Endless Wall ^endless-wall
-  - It follows the cliffs above the New River Gorge in West Virginia.
   - The overlook by the climbers' access was beautiful.
-  - The trail is 2.4 miles one way, then half a mile back along the road. The Fern Creek lot is small and often full.
+  - The trail follows the cliffs above the New River Gorge in West Virginia.
 
 ## Drive home ^drive-home-day-5
 - Drove back to Columbus | drive ^drive-home
-  - Fog, then pretty clouds and sunshine. It was a nice drive.
+  - Beautiful fog, then clouds and sunshine. It was a nice drive.
 
 # Places
 

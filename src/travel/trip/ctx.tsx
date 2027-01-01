@@ -32,14 +32,17 @@ export const calm = () => typeof matchMedia !== "undefined" && matchMedia("(pref
 export const actName = Object.fromEntries(activityWords.map(id => [id, subWord(id)])) as Record<Activity, string>
 const D = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 export const when = (iso: string) => { const [y, m, d] = iso.split("-").map(Number); return { dow: D[new Date(Date.UTC(y, m - 1, d)).getUTCDay()], md: `${M[m - 1]} ${d}`, y } }
-export const span = (a?: string, b?: string) => a && b ? `${clock(a)} to ${clock(b)}` : a ? clock(a) : b ? `Until ${clock(b)}` : ""
+export { span } from "./day"
 export const some = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`
 
-export const DayNo = ({ d, big }: { d: Day; big?: boolean }) => <i className={"mt-no" + (big ? " big" : "")} style={{ background: dayColor(d.n) }}><span className="mt-sr">Day </span>{d.n}</i>
+/** "Day 4" on its color. The word always shows: a number alone says nothing to a stranger */
+export const DayNo = ({ d, big }: { d: Day; big?: boolean }) => <i className={"mt-no" + (big ? " big" : "")} style={{ background: dayColor(d.n) }}><span>Day </span>{d.n}</i>
+/** "Day 3", "Days 1, 8", "Days 6 to 8" */
+export const daysWord = (ds: number[]) => { const l = [...ds].sort((a, b) => a - b), row = l.length > 2 && l.every((n, i) => !i || n === l[i - 1] + 1); return `${l.length > 1 ? "Days" : "Day"} ${row ? `${l[0]} to ${l[l.length - 1]}` : l.join(", ")}` }
 /** How good it was: its place across the whole trip */
 export function Rank({ r, big }: { r: { rank?: number }; big?: boolean }) {
   const { total } = useTrip()
-  return r.rank ? <span className={"mt-rank" + (r.rank <= 3 ? " top" : r.rank <= 10 ? " ten" : "") + (big ? " big" : "")} title={`Number ${r.rank} of ${total} on this trip`}><span className="mt-sr">Number </span>{r.rank}</span> : null
+  return r.rank ? <span className={"mt-rank" + (r.rank <= 3 ? " top" : r.rank <= 10 ? " ten" : "") + (big ? " big" : "")} title={`Number ${r.rank} of ${total} on this trip`}><span aria-hidden="true">No. </span><span className="mt-sr">Number </span>{r.rank}</span> : null
 }
 /** Draft only: one small mark for what isn't here yet. Friends never see it. */
 export function Miss({ what }: { what: (string | undefined | false)[] }) {

@@ -1,9 +1,16 @@
 // One Markdown note, the kind Obsidian makes, to one trip and back. The format is explained in content/travel/README.md.
 // Runs at build time only. No dependencies.
-import { activityWords, mealWords, type Activity, type Area, type Day, type Known, type LngLat, type Meal, type Page, type Photo, type Segment, type Stop, type Thing, type Trip } from './trip-model.ts'
+import { activityWords, mealWords, partWords, type Activity, type Area, type Day, type DayPart, type Known, type LngLat, type Meal, type Page, type Photo, type Segment, type Stop, type Thing, type Trip } from './trip-model.ts'
 
 const meals: readonly string[] = mealWords
 const activities: readonly string[] = activityWords
+/** "when: morning". The words are in partWords */
+const whenField = (text: string): { part?: DayPart; bad?: string } | undefined => {
+  const word = /^when:\s*(.*)$/i.exec(text)?.[1].trim().toLowerCase()
+  if (word === undefined) return undefined
+  const part = partWords.find((p) => p === word)
+  return part ? { part } : { bad: `"when:" can be ${partWords.join(', ')}. For a clock time, put it in front of the name, like "9:45 AM Walk"` }
+}
 const knownWord: Record<string, Known> = { booked: 'booked', noted: 'noted', planned: 'planned', maybe: 'lead', gap: 'slot' }
 const wordFor: Partial<Record<Known, string>> = { booked: 'booked', noted: 'noted', planned: 'planned', lead: 'maybe', slot: 'gap' }
 
@@ -212,11 +219,13 @@ export function readNote(source: string, fallbackId = '', routes: Record<string,
     if (end) thing.end = end
     let typed = false
     for (const field of fields) {
-      const word = field.toLowerCase(), rank = /^#(\d+)$/.exec(field), pair = /^(dish|price|maps):\s*(.+)$/i.exec(field), link = linkField(field)
+      const word = field.toLowerCase(), rank = /^#(\d+)$/.exec(field), pair = /^(dish|price|maps):\s*(.+)$/i.exec(field), link = linkField(field), when = whenField(field)
       if (meals.includes(word)) { thing.kind = 'meal'; thing.meal = word as Meal; typed = true }
       else if (activities.includes(word)) { thing.kind = 'activity'; thing.activity = word as Activity; typed = true }
       else if (word === 'stay' || word === 'travel') { thing.kind = word; typed = true }
       else if (rank) thing.rank = Number(rank[1])
+      else if (when?.part) thing.part = when.part
+      else if (when) problems.push(`Line ${block.line}: ${when.bad}`)
       else if (field.startsWith('@')) { const stop = place(field.slice(1).trim(), block.line); if (stop) thing.stop = stop }
       else if (field.startsWith('$')) thing.price = field
       else if (pair) thing[pair[1].toLowerCase() as 'dish' | 'price'] = pair[2]
@@ -264,7 +273,10 @@ export function readNote(source: string, fallbackId = '', routes: Record<string,
         if (time.start) segment.start = time.start
         if (time.end) segment.end = time.end
         for (const field of head.fields) {
-          if (knownWord[field.toLowerCase()]) segment.known = knownWord[field.toLowerCase()]
+          const when = whenField(field)
+          if (when?.part) segment.part = when.part
+          else if (when) problems.push(`Line ${part.line}: ${when.bad}`)
+          else if (knownWord[field.toLowerCase()]) segment.known = knownWord[field.toLowerCase()]
           else if (/^route:/i.test(field)) segment.route = field.slice(6).trim()
           else problems.push(`Line ${part.line}: I don't know what "${field}" means`)
         }
@@ -327,7 +339,7 @@ export function writeNote(trip: Trip): string {
   /** A place by its name when that reads back the same, else by its id. */
   const placeName = (id: string) => { const s = stop.get(id); return s && slug(s.name) === id ? s.name : id }
   const thing = (x: Thing) => {
-    const fields = [x.meal ?? x.activity ?? x.kind, x.stop && `@ ${placeName(x.stop)}`, x.rank && `#${x.rank}`, x.dish && `dish: ${x.dish}`, x.price && (x.price.startsWith('$') ? x.price : `price: ${x.price}`), x.link && `[${x.link.label}](${x.link.href})`].filter(Boolean)
+    const fields = [x.meal ?? x.activity ?? x.kind, x.stop && `@ ${placeName(x.stop)}`, x.part && `when: ${x.part}`, x.rank && `#${x.rank}`, x.dish && `dish: ${x.dish}`, x.price && (x.price.startsWith('$') ? x.price : `price: ${x.price}`), x.link && `[${x.link.label}](${x.link.href})`].filter(Boolean)
     out.push(`- ${when(x)}${x.name} | ${fields.join(' | ')}${known(x.known)}${tag(x.id, x.name)}`, ...said(x, x.name).map((p) => `  - ${p}`))
   }
 
@@ -339,7 +351,7 @@ export function writeNote(trip: Trip): string {
     if (day.story) out.push('', day.story)
     for (const p of day.photos ?? []) out.push('', photo(p, day.title))
     for (const segment of day.segments) {
-      out.push('', `## ${when(segment)}${segment.name}${segment.route ? ` | route: ${segment.route}` : ''}${known(segment.known)}${tag(segment.id, segment.name)}`)
+      out.push('', `## ${when(segment)}${segment.name}${segment.route ? ` | route: ${segment.route}` : ''}${segment.part ? ` | when: ${segment.part}` : ''}${known(segment.known)}${tag(segment.id, segment.name)}`)
       const text = said(segment, segment.name)
       if (text.length) out.push(text.join('\n\n'), ...(segment.things.length ? [''] : []))
       segment.things.forEach(thing)

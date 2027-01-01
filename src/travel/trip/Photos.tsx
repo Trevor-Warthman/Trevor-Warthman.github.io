@@ -67,12 +67,12 @@ function Full({ list, first, shut }: { list: Shown[]; first: number; shut: (next
   const touch = (e: TE) => { const t = e.changedTouches[0]; if (e.type === "touchstart") { down.current = e.touches.length === 1 && (visualViewport?.scale ?? 1) < 1.05 ? [t.clientX, t.clientY] : null; return } const d = down.current; down.current = null; if (d && t.clientY - d[1] > 90 && Math.abs(t.clientX - d[0]) < 60) shut() }
   return <dialog ref={box} className="mt-full" aria-label="Photos" onCancel={e => { e.preventDefault(); shut() }} onClose={() => shut()}
     onKeyDown={e => { e.stopPropagation(); const n = { ArrowRight: want.current + 1, ArrowLeft: want.current - 1, Home: 0, End: list.length - 1 }[e.key]; if (n !== undefined && many) { e.preventDefault(); go(n) } }}>
-    <header><span>{many && <><span className="mt-sr">Photo </span>{i + 1} of {list.length}</>}</span><button type="button" onClick={() => shut()} aria-label="Close" autoFocus><Icon n="x" /></button></header>
+    <header><span>{many && <>Photo {i + 1} of {list.length}</>}</span><button type="button" onClick={() => shut()} aria-label="Close" autoFocus><Icon n="x" /></button></header>
     <div className="mt-strip" ref={strip} onScroll={slid} onTouchStart={touch} onTouchEnd={touch} onTouchCancel={() => { down.current = null }} onClick={e => { if (!(e.target as Element).closest("img")) shut() }}>
       {list.map((q, n) => <figure key={n} aria-hidden={n !== i}>{Math.abs(n - i) < 3 && <img src={q.src} srcSet={q.small ? `${q.small} ${Math.round(q.w * Math.min(1, 900 / Math.max(q.w, q.h)))}w, ${q.src} ${q.w}w` : undefined} sizes={`min(100vw, ${Math.round(ratio(q) * 86)}vh)`} alt={q.alt || q.of} width={q.w} height={q.h} draggable={false} style={{ ["--r" as string]: ratio(q), ["--w" as string]: q.w + "px", backgroundImage: `url("${tiny(q)}")` }} />}</figure>)}
     </div>
     {many && <><button type="button" className="mt-prev" onClick={() => go(want.current - 1)} disabled={i === 0} aria-label="Photo before"><Icon n="back" /></button><button type="button" className="mt-next" onClick={() => go(want.current + 1)} disabled={i === list.length - 1} aria-label="Next photo"><Icon n="right" /></button></>}
-    <footer aria-live="polite">{p.day && <i style={{ background: dayColor(p.day) }}><span className="mt-sr">Day </span>{p.day}</i>}<p>{words && <span>{words}</span>}{p.id ? <a href={href(own ? here : "", p.id)} onClick={read}>{p.of}</a> : !words && <span>{p.of}</span>}</p></footer>
+    <footer aria-live="polite">{p.day && <i style={{ background: dayColor(p.day) }}>Day {p.day}</i>}<p>{words && <span>{words}</span>}{p.id ? <a href={href(own ? here : "", p.id)} onClick={read}>{p.of}</a> : !words && <span>{p.of}</span>}</p></footer>
   </dialog>
 }
 
@@ -81,7 +81,7 @@ function Tile({ p, list, sizes, more, small }: { p: Shown; list: Shown[]; sizes?
   const open = useContext(View), n = Math.max(0, list.findIndex(x => x.src === p.src))
   return <button type="button" className="mt-tile" onClick={e => open(list, n, e.currentTarget)}>
     <img src={small ? tiny(p) : p.small ?? p.src} srcSet={!small && p.small ? `${p.tiny ? `${p.tiny} ${Math.round(p.w * Math.min(1, 360 / Math.max(p.w, p.h)))}w, ` : ""}${p.small} ${Math.round(p.w * Math.min(1, 900 / Math.max(p.w, p.h)))}w, ${p.src} ${p.w}w` : undefined} sizes={sizes} alt={p.alt || p.of} width={p.w} height={p.h} loading="lazy" />
-    {more ? <><em>+{more}</em><span className="mt-sr">{some(more, "more photo")}</span></> : null}</button>
+    {more ? <><em aria-hidden="true"><span>+{more}<small>{more === 1 ? "photo" : "photos"}</small></span></em><span className="mt-sr">{some(more, "more photo")}</span></> : null}</button>
 }
 /** Photos after the words about them, side by side at one height. Six at most, the rest are a tap away. `all` is what they open into. */
 export function Shots({ photos, all = photos }: { photos: Shown[]; all?: Shown[] }) {
@@ -100,7 +100,7 @@ export function StopShots({ rows }: { rows: Row[] }) {
 /** The little picture at the end of a line in a list */
 export function Thumb({ r }: { r: Row }) {
   const all = ofRow(r)
-  return all.length ? <div className="mt-thumb"><Tile p={all[0]} list={all} small={!!all[0].tiny} sizes="96px" />{all.length > 1 && <small aria-hidden="true">{all.length}</small>}</div> : null
+  return all.length ? <div className="mt-thumb"><Tile p={all[0]} list={all} small={!!all[0].tiny} sizes="96px" />{all.length > 1 && <small aria-hidden="true">{all.length} photos</small>}</div> : null
 }
 /** Every photo of the trip in one go */
 export function AllPhotos() {

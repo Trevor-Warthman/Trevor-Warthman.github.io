@@ -73,11 +73,11 @@ export function TripPages({ trip, drafts: draft = false, base, path, hash = "" }
       {spots && <aside className="mt-r" aria-label="Map" tabIndex={-1}>{stop && close ? <SpotMap key={page} r={stop} spot={close} /> : <TripMap key={page} routes={!page || !!sub} pic={map} list={list} by={page === "ranked" ? "rank" : "day"} focus={focus}>{!page || sub ? <DayKey list={list.length} now={focus[0]} /> : null}</TripMap>}</aside>}</PhotoView></div></TripCtx.Provider>
 }
 function Top({ title, line }: { title: string; line: string }) {
-  const { trip, rows, draft, href, here } = useTrip(), /* meals are left out of every count: not all of them got written down */ did = counted(activities(rows)), plans = did.filter(r => r.known === "planned").length, a = when(trip.start), b = when(trip.end), n = did.length, places = new Set(rows.filter(r => r.kind !== "travel" && r.known !== "lead").map(r => r.stop).filter(Boolean)).size, one = ranked(rows)[0]
+  const { trip, rows, draft, href, here } = useTrip(), did = counted(activities(rows)), plans = did.filter(r => r.known === "planned").length, a = when(trip.start), b = when(trip.end), n = did.length, places = new Set(rows.filter(r => r.kind !== "travel" && r.known !== "lead").map(r => r.stop).filter(Boolean)).size, one = ranked(rows)[0]
   return <header className="mt-top">
     <h1>{title}</h1>{line && <p className="mt-line">{line}</p>}
     {!here && trip.opening && <><p className="mt-meta mt-when">{a.md} to {b.md}, {b.y}</p><ToPlanning /><Opening /></>}
-    {!here && <dl className="mt-num">{([[trip.days.length, "days"], [n, (n === 1 ? "thing" : "things") + (trip.plans ? "" : " done")], [places, places === 1 ? "stop" : "stops"]] as [number, string][]).filter(x => x[0]).map(([v, t]) => <div key={t}><dt>{t}</dt><dd>{v}</dd></div>)}</dl>}
+    {!here && /* a trip with days nobody wrote down would only look short */ trip.days.length === Math.round((Date.parse(trip.end) - Date.parse(trip.start)) / 864e5) + 1 && <dl className="mt-num">{([[trip.days.length, trip.days.length === 1 ? "day" : "days"], [places, places === 1 ? "place" : "places"]] as [number, string][]).filter(x => x[0]).map(([v, t]) => <div key={t}><dt>{t}</dt><dd>{v}</dd></div>)}</dl>}
     {!here && <AllPhotos />}
     {!here && !trip.opening && <p className="mt-meta">{a.md} to {b.md}, {b.y}{one && <>. Number 1: <SiteLink href={href("", one.id)}>{one.name}</SiteLink></>}</p>}
     {!here && draft && plans > 1 && <p className="mt-miss"><i aria-hidden="true" />{plans === n ? "All" : plans} of {n} are plan only: did they happen?</p>}
@@ -98,6 +98,7 @@ function Sub({ p }: { p: Page }) {
 }
 function DayKey({ list, now }: { list: number; now?: string }): ReactNode {
   const { trip, rows, pick, setPick, here } = useTrip()
-  if (here || !list) return null
-  return <div className="mt-key" role="group" aria-label="Show one day"><button type="button" aria-pressed={pick.kind === "all"} onClick={() => setPick({ kind: "all" })}>All</button>{trip.days.filter(d => rows.some(r => r.day.n === d.n && r.at)).map(d => { const on = pick.kind === "day" ? pick.n === d.n : pick.kind !== "all" && rows.some(r => r.day.n === d.n && inPick(pick, r)); return <button key={d.n} type="button" className={pick.kind === "all" && now && rows.find(r => r.id === now)?.day.n === d.n ? "now" : ""} aria-pressed={on} aria-label={`Day ${d.n}`} onClick={() => setPick(pick.kind === "day" && pick.n === d.n ? { kind: "all" } : { kind: "day", n: d.n })} style={{ ["--c" as string]: dayColor(d.n) }}>{d.n}</button> })}</div>
+  const D = trip.days.filter(d => rows.some(r => r.day.n === d.n && r.at))
+  if (here || !list || D.length < 2) return null
+  return <div className="mt-key" role="group" aria-label="Show one day"><button type="button" aria-pressed={pick.kind === "all"} onClick={() => setPick({ kind: "all" })}>All</button>{D.map(d => { const on = pick.kind === "day" ? pick.n === d.n : pick.kind !== "all" && rows.some(r => r.day.n === d.n && inPick(pick, r)); return <button key={d.n} type="button" className={pick.kind === "all" && now && rows.find(r => r.id === now)?.day.n === d.n ? "now" : ""} aria-pressed={on} aria-label={`Day ${d.n}`} onClick={() => setPick(pick.kind === "day" && pick.n === d.n ? { kind: "all" } : { kind: "day", n: d.n })} style={{ ["--c" as string]: dayColor(d.n) }}><small>Day</small>{d.n}</button> })}</div>
 }

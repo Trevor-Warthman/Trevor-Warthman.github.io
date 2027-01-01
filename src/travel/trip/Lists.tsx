@@ -8,7 +8,7 @@ import { Thumb } from "./Photos"
 
 const first = (a: Row, b: Row) => (a.rank ?? 1e6 + a.n) - (b.rank ?? 1e6 + b.n)
 function Line({ r, sub, big }: { r: Row; sub?: ReactNode; big?: boolean }) {
-  return <li className={"mt-ln" + (big ? " big" : "") + (r.photos?.length ? " ph" : "")}><ToThing r={r}>{r.rank ? <Rank r={r} big={big} /> : <DayNo d={r.day} />}<span><b>{r.name}</b><small>{sub ?? (r.at && r.at.name !== r.name ? `${r.at.name}, day ${r.day.n}` : `Day ${r.day.n}`)}{r.booking && ", booked ahead"} <Sure k={r.known} /><Walk r={r} /></small>{big && r.line && <em>{r.line}</em>}</span></ToThing><Thumb r={r} /></li>
+  return <li className={"mt-ln" + (big ? " big" : "") + (r.photos?.length ? " ph" : "")}><ToThing r={r}>{r.rank ? <Rank r={r} big={big} /> : <DayNo d={r.day} />}<span><b>{r.name}</b><small>{[sub ?? [r.at && r.at.name !== r.name && r.at.name, r.rank && `day ${r.day.n}`].filter(Boolean).join(", "), r.booking && "booked ahead"].filter(Boolean).map((t, i) => <span key={i}>{i > 0 && ", "}{t}</span>)} <Sure k={r.known} /><Walk r={r} /></small>{big && r.line && <em>{r.line}</em>}</span></ToThing><Thumb r={r} /></li>
 }
 const M = mealWords.map((id): [Meal, string] => [id, subWord(id)])
 export function Food() {
@@ -19,7 +19,7 @@ export function Food() {
 }
 export function Activities() {
   const { rows, href } = useTrip(), L = activities(rows).filter(r => r.known !== "slot"), G = (Object.keys(actName) as Activity[]).map(k => [k, L.filter(r => r.activity === k).sort(first)] as const).filter(g => g[1].length)
-  return <>{G.length > 2 && <nav className="mt-jump" aria-label="Kinds">{G.map(([k, l]) => <SiteLink key={k} href={href("activities", k)}>{actName[k]}<small>{l.length}</small></SiteLink>)}</nav>}{G.map(([k, l]) => <section key={k} className="mt-bl" id={k}><h2>{actName[k]}</h2><ul>{l.map(r => <Line key={r.id} r={r} />)}</ul></section>)}</>
+  return <>{G.length > 2 && <nav className="mt-jump" aria-label="Kinds">{G.map(([k]) => <SiteLink key={k} href={href("activities", k)}>{actName[k]}</SiteLink>)}</nav>}{G.map(([k, l]) => <section key={k} className="mt-bl" id={k}><h2>{actName[k]}</h2><ul>{l.map(r => <Line key={r.id} r={r} />)}</ul></section>)}</>
 }
 export function Ranked() {
   const { rows, draft } = useTrip(), R = ranked(rows), U = unranked(rows)

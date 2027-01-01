@@ -97,7 +97,7 @@ function List({ travel, kind }: { travel: Travel; kind: Kind }) {
       <header><h1 tabIndex={-1}>{word}</h1>
       {with_.length > 1 ? <Choices label="Trip" all="Every trip" value={trip} set={setTrip} options={with_.map((t) => [t.id, t.short])} /> : null}</header>
       {show(best).length ? <section className="tv-part"><h2>Top {best.length} {many}</h2><ol className="tv-list tv-list--ranked">{show(best).map((thing) => <Entry key={thing.id} thing={thing} n={best.indexOf(thing) + 1} />)}</ol></section> : null}
-      {parts.map((sub) => <section key={sub.id} className="tv-part" id={sub.path} style={c(own[sub.id] ?? colors[kind])}>{parts.length > 1 || best.length ? <h2>{sub.word}<small>{sub.things.length}</small></h2> : null}{sub.id === 'area' ? <Areas travel={travel} trip={trip} more={sub.things} /> : <ul className="tv-list">{sub.things.map((thing) => <Entry key={thing.id} thing={thing} />)}</ul>}</section>)}
+      {parts.map((sub) => <section key={sub.id} className="tv-part" id={sub.path} style={c(own[sub.id] ?? colors[kind])}>{parts.length > 1 || best.length ? <h2>{sub.word}</h2> : null}{sub.id === 'area' ? <Areas travel={travel} trip={trip} more={sub.things} /> : <ul className="tv-list">{sub.things.map((thing) => <Entry key={thing.id} thing={thing} />)}</ul>}</section>)}
     </div>
   )
 }

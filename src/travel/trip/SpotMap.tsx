@@ -46,7 +46,7 @@ export function SpotMap({ r, spot }: { r: Row; spot: Spot }) {
         {rough && <circle cx={rough[0]} cy={rough[1]} r={Math.min(w, h) * .2} fill={color} fillOpacity=".16" stroke={color} strokeWidth="2" strokeDasharray="5 6" />}</svg>
         {named.map(n => <SiteLink key={n.x.id} className="sp-n" href={href(n.x.id)} aria-label={n.x.at!.name} title={n.x.at!.name} style={{ left: n.p[0], top: n.p[1] }}><i style={{ background: dayColor(n.x.day.n) }} />{n.side && <span className={n.side}>{n.x.at!.name}</span>}</SiteLink>)}
         {ended.map(e => <span key={e.name + e.p[0]} className="sp-n sp-e" style={{ left: e.p[0], top: e.p[1] }}><i style={{ background: color }} />{e.side && <span className={e.side}>{e.name}</span>}</span>)}
-        {pin && <span className="sp-p" style={{ left: pin[0], top: pin[1] }}><i style={{ background: color }}>{r.day.n}</i>{start && <b className={start}>{t!.startName}</b>}</span>}
+        {pin && <span className="sp-p" style={{ left: pin[0], top: pin[1] }}><i style={{ background: color }} />{start && <b className={start}>{t!.startName}</b>}</span>}
         {dot && <span className="sp-d" style={{ left: dot[0], top: dot[1], background: color }} />}
         {ft > 0 && <span className="sp-s" style={{ width: ft / wide * S }}>{far(ft)}</span>}
         {inset && <span className={`sp-w ${inset.corner.sx} ${inset.corner.sy}`} style={{ width: inset.iw, height: inset.ih }} aria-hidden="true"><img src={whole!.src} alt="" /><i style={{ left: inset.dot[0] * 100 + "%", top: inset.dot[1] * 100 + "%", background: color }} /></span>}</>}</>}

@@ -3,7 +3,8 @@ import { DayRoad, Road, RoadHome } from "./Road"
 import { Night } from "./Night"
 import { Drive } from "./Copy"
 import { best, bits, clock, newDish, type Booking, type Day, type Row, type Segment } from "../trip-model"
-import { DayNo, Days, Icon, Miss, Rank, Sure, ToBooking, ToLine, ToThing, dayColor, dayKnown, lineId, paragraphs, reveal, rowFor, span, useTrip, when } from "./ctx"
+import { DayNo, Days, Icon, Miss, Rank, Sure, ToBooking, ToLine, ToThing, dayColor, dayKnown, lineId, paragraphs, reveal, rowFor, useTrip, when } from "./ctx"
+import { whenOf, whenPart } from "./day"
 import { Shots, ofDay, ofRow, ofTrip } from "./Photos"
 
 /** Words from article.md, with their links. A place opens on the map, anything else goes to its line on the timeline. */
@@ -94,7 +95,7 @@ function Light({ d }: { d: Day }) {
 /** One part of the day: names, times and the two ways out. The article has the words. */
 function Part({ s, d }: { s: Segment; d: Day }) {
   const { rows, told, pick, setPick } = useTrip(), L = rows.filter(r => r.segment.id === s.id && r.known !== "slot"), on = pick.kind === "group" && pick.id === s.id
-  return <div id={told.parts.has(s.id) ? undefined : s.id} data-seg={s.id}><h3><i style={{ background: dayColor(d.n) }} /><span>{s.name}</span><small>{span(s.start, s.end)}</small><Sure k={s.known} than={dayKnown(d)} />{L.filter(r => r.at).length > 1 && <button type="button" className="mt-find" aria-pressed={on} aria-label={s.name + ", show on the map"} title="All of it on the map" onClick={() => setPick(on ? { kind: "all" } : { kind: "group", id: s.id })}><Icon n="pin" /></button>}</h3>
-    <ul>{L.map(r => { const t = [r.start && r.start !== s.start && clock(r.start), newDish(r), r.price].filter(Boolean).join(", ")
+  return <div id={told.parts.has(s.id) ? undefined : s.id} data-seg={s.id}><h3><i style={{ background: dayColor(d.n) }} /><span>{s.name}</span><small>{whenPart(s)}</small><Sure k={s.known} than={dayKnown(d)} />{L.filter(r => r.at).length > 1 && <button type="button" className="mt-find" aria-pressed={on} aria-label={s.name + ", show on the map"} title="All of it on the map" onClick={() => setPick(on ? { kind: "all" } : { kind: "group", id: s.id })}><Icon n="pin" /></button>}</h3>
+    <ul>{L.map(r => { const t = [whenOf(r), newDish(r), r.price].filter(Boolean).join(", ")
       return <li key={r.id} id={told.things.has(r.id) ? undefined : r.id}><Road r={r} /><ToThing r={r}>{r.name}</ToThing><Rank r={r} />{t && <small>{t}</small>}<ToBooking r={r} /><Sure k={r.known} than={s.known} /></li> })}</ul></div>
 }

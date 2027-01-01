@@ -14,20 +14,6 @@
     35.864245
    ]
   },
-  "sliema": {
-   "file": "malta-sliema.webp",
-   "size": 1200,
-   "west": 14.485545,
-   "east": 14.522855,
-   "north": 35.927307,
-   "south": 35.89709,
-   "box": [
-    14.495317,
-    35.905005,
-    14.513083,
-    35.919394
-   ]
-  },
   "valletta": {
    "file": "malta-valletta.webp",
    "size": 1200,
