@@ -4,7 +4,7 @@ title: Rayyan 3
 place: Rayyan 3
 start: 2026-09-07
 end: 2026-09-13
-line: A week of getting around Chicago by bike, and a night at Medieval Times.
+line: A week of getting around Chicago by bike.
 ---
 
 # Day 1: Drive to Chicago
@@ -24,15 +24,11 @@ line: A week of getting around Chicago by bike, and a night at Medieval Times.
 ## Evening
 - Lebanese food | dinner ^lebanese
 
-# Day 3: Lincoln Park and knights
+# Day 3: Lincoln Park
 
 ## Morning
 - Lincoln Park | garden | @ Lincoln Park
   - 3.2 miles of it were on streets I'd never run before. I've run a quarter of the neighborhood now.
-
-## Evening ^evening-day-3
-- Medieval Times | show | @ Medieval Times
-  - Four courses in a castle while knights joust.
 
 # Day 4: Yemeni food
 
@@ -65,6 +61,3 @@ line: A week of getting around Chicago by bike, and a night at Medieval Times.
 - The 606 (41.9138, -87.702) | maps: The 606 Bloomingdale Trail
 - Lincoln Park (41.94, -87.635) | rough | maps: Lincoln Park Chicago
 - Ali's Nihari & BBQ (41.9978, -87.6943) | maps: Ali's Nihari & BBQ Devon Avenue Chicago
-
-## Schaumburg (42.0334, -88.0834)
-- Medieval Times (42.0334, -88.0834) | rough | maps: Medieval Times Schaumburg Illinois
