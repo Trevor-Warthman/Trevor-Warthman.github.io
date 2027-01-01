@@ -5,6 +5,7 @@ place: Maui, Hawaiʻi
 start: 2026-12-12
 end: 2026-12-19
 line: Eight days, first time on Maui, and we wouldn’t change a thing. Three nights in Kīhei, two in Kula, two in Hāna.
+cover: visitor-center-walk-19.jpg
 ---
 
 # Day 1: Land on Maui
@@ -14,6 +15,7 @@ Bed 9 PM, slept at Maui Coast Hotel
 An afternoon landing in Kahului, then a rental car.
 
 - 3:38 PM Landed in Kahului | travel | @ airport ^landed
+  - ![[landed-1.jpg]]
 - 4:07 PM Picked up the Jeep | travel | @ airport | $307.42 ^rental-car
   - A Wrangler 4x4 from Hertz, at the airport. We kept it the whole trip and drove 397 miles.
 
@@ -61,6 +63,7 @@ Back at the hotel, then a bike ride along the beach parks at sunset.
   - At sunset, back with 10 minutes to spare.
 - 6:58 PM to 7:21 PM Dinner at the Kihei Food Oasis | dinner | @ food-oasis | dish: Crusted fish on rice in a green sauce ^sunday-dinner
   - The owner came over to ask how it was.
+  - ![[sunday-dinner-3.jpg]]
 - Five shooting stars | sight ^shooting-stars
 
 # Day 3: ʻĪao Valley, then the long way around
@@ -81,10 +84,15 @@ Breakfast in Kīhei, the valley, and the gardens down the road.
 
 - 8:05 AM Breakfast at Kihei Caffe | breakfast | @ Kihei Caffe | dish: Loco moco and banana macadamia pancakes ^monday-breakfast
   - A loco moco, and pancakes with banana and macadamia nuts.
+  - ![[monday-breakfast-4.jpg]]
+  - ![[monday-breakfast-5.jpg]]
 - 9:39 AM to 10:40 AM ʻĪao Valley | view | @ iao-valley ^iao-walk
   - The ʻĪao Needle, and a stream below it.
+  - ![[iao-walk-7.jpg]]
+  - ![[iao-walk-6.jpg]]
 - 11:35 AM to 11:36 AM Kepaniwai Heritage Gardens | garden | @ kepaniwai ^kepaniwai-gardens
   - Just down the road from the valley.
+  - ![[kepaniwai-gardens-8.jpg]]
 
 ## 11:56 AM Lap the west side | route: west-side ^west-side-lap
 North from ʻĪao, around the top of the island, and back down the west coast to Kīhei.
@@ -103,8 +111,11 @@ From ʻĪao Valley back to Kīhei the long way is about 65 miles, before any sto
   - Amazing. We got it at the blowhole.
 - 5:01 PM to 5:45 PM Sunset at Launiupoko | beach | @ launiupoko ^west-side-sunset
   - Just south of Lahaina. We lay on towels with our books, then got in the ocean as the sun went down.
+  - ![[west-side-sunset-10.jpg]]
 - 7:44 PM to 7:54 PM Back to the Kihei Food Oasis | dinner | @ food-oasis | dish: Prawns over green papaya salad ^monday-dinner
   - Our second dinner in a row here.
+  - ![[monday-dinner-11.jpg]]
+  - ![[monday-dinner-12.jpg]]
 - Hotel pool and hot tub | water | @ Maui Coast Hotel ^hotel-tubs
 
 # Day 4: A cove full of turtles, then up to Kula
@@ -123,6 +134,7 @@ Down the coast to Big Beach.
 
 - 12:38 PM to 1:44 PM Big Beach | beach | @ Big Beach | $21.55 ^big-beach-stop
   - We looked down on the whole beach from above it, too. The price is park entry for two and parking.
+  - ![[big-beach-stop-13.jpg]]
 
 ## 5 PM Up to Kula | route: up-to-kula
 Up the side of Haleakalā to our second hotel.
@@ -131,6 +143,7 @@ Up the side of Haleakalā to our second hotel.
   - We walked the loop and saw two native red birds: an ʻiʻiwi and an ʻapapane. It’s near the park entrance.
 - 6:02 PM to 6:20 PM Sunset on Haleakalā | view ^kula-sunset
   - From one hill, and then sitting in the grass on another one, over the clouds.
+  - ![[kula-sunset-15.jpg]]
 - Checked in at Kula Lodge | stay | @ Kula Lodge ^hotel-kula
   - Two nights, already partway up the mountain.
 - Snacks at the lodge | dinner | @ Kula Lodge | dish: Snacks ^tuesday-dinner
@@ -146,8 +159,11 @@ We saw the stars first, then the first light from the summit. The sun came up ov
 - 5 AM Stars from the summit | view | @ red-hill ^summit-stars
   - The Milky Way, Orion, Venus and 16 shooting stars.
 - 6:06 AM to 6:41 AM Sunrise from the summit | view | @ red-hill ^sunrise
+  - ![[sunrise-17.jpg]]
+  - ![[sunrise-18.jpg]]
 - 6:52 AM to 7 AM Haleakalā Visitor Center | view | @ visitor-center ^visitor-center-walk
   - We moved down here for the rest of the sunrise. I think the view was better.
+  - ![[visitor-center-walk-20.jpg]]
 - 7:07 AM to 7:12 AM Pā Kaʻoao Lookout | view | @ pa-kaoao ^pa-kaoao-walk
   - A hill next to the visitor center.
 
@@ -155,12 +171,23 @@ We saw the stars first, then the first light from the summit. The sun came up ov
 A nap, the hardest hike of our lives, and goats at sunset.
 
 - 9:27 AM Nap at Leleiwi Overlook | view | @ leleiwi ^leleiwi-stop
+  - ![[leleiwi-stop-21.jpg]]
 - 10:42 AM to 4:36 PM Halemauʻu Trail | hike | @ halemauu ^halemauu-hike
   - All the way down, past the cabin and back. The hardest hike of our lives.
+  - ![[halemauu-hike-24.jpg]]
+  - ![[halemauu-hike-22.jpg]]
+  - ![[halemauu-hike-23.jpg]]
+  - ![[halemauu-hike-25.jpg]]
+  - ![[halemauu-hike-26.jpg]]
+  - ![[halemauu-hike-28.jpg]]
 - 2:05 PM Two nēnē | wildlife | @ holua ^nene
   - Hawaiian geese, in the grass by Hōlua Cabin.
+  - ![[nene-27.jpg]]
 - 5:16 PM to 5:49 PM Goats at sunset | wildlife ^goats
   - A grassy field on the drive down, with clouds blowing past.
+  - ![[goats-31.jpg]]
+  - ![[goats-29.jpg]]
+  - ![[goats-30.jpg]]
 - Dinner from Thai Mee Up | dinner ^thai-dinner
   - A Thai food truck in Kula. Then back to the lodge and bed.
 
@@ -176,6 +203,10 @@ From Kula toward Hāna, with stops.
 
 - 9:57 AM to 10:39 AM Twin Falls | view | @ Twin Falls ^twin-falls-stop
   - Three waterfalls. We swam at the top one.
+  - ![[twin-falls-stop-32.jpg]]
+  - ![[twin-falls-stop-33.jpg]]
+  - ![[twin-falls-stop-35.jpg]]
+  - ![[twin-falls-stop-36.jpg]]
 - Garden of Eden Arboretum | garden | @ garden-of-eden ^garden-of-eden-stop
   - We could have stayed for hours longer.
 
