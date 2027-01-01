@@ -81,7 +81,7 @@ function Tile({ p, list, sizes, more, small }: { p: Shown; list: Shown[]; sizes?
   const open = useContext(View), n = Math.max(0, list.findIndex(x => x.src === p.src))
   return <button type="button" className="mt-tile" onClick={e => open(list, n, e.currentTarget)}>
     <img src={small ? tiny(p) : p.small ?? p.src} srcSet={!small && p.small ? `${p.tiny ? `${p.tiny} ${Math.round(p.w * Math.min(1, 360 / Math.max(p.w, p.h)))}w, ` : ""}${p.small} ${Math.round(p.w * Math.min(1, 900 / Math.max(p.w, p.h)))}w, ${p.src} ${p.w}w` : undefined} sizes={sizes} alt={p.alt || p.of} width={p.w} height={p.h} loading="lazy" />
-    {more ? <><em aria-hidden="true"><span>+{more}<small>{more === 1 ? "photo" : "photos"}</small></span></em><span className="mt-sr">{some(more, "more photo")}</span></> : null}</button>
+    {more ? <><em aria-hidden="true"><span>+{more}</span></em><span className="mt-sr">{some(more, "more photo")}</span></> : null}</button>
 }
 /** Photos after the words about them, side by side at one height. Six at most, the rest are a tap away. `all` is what they open into. */
 export function Shots({ photos, all = photos }: { photos: Shown[]; all?: Shown[] }) {
@@ -89,7 +89,7 @@ export function Shots({ photos, all = photos }: { photos: Shown[]; all?: Shown[]
   const show = photos.slice(0, photos.length > 6 ? 5 : 6), n = show.length, wide = show.reduce((s, p) => s + ratio(p), 0) / n > 1.1
   const lines = (n === 3 && wide ? [1, 2] : n === 4 ? [2, 2] : n === 5 ? [2, 3] : n === 6 ? [3, 3] : [n]).reduce<Shown[][]>((l, k) => [...l, show.slice(l.flat().length, l.flat().length + k)], [])
   return <div className={"mt-shots" + (n === 1 ? " one" : "")}>{lines.map(l => { const sum = l.reduce((s, p) => s + ratio(p), 0); return <div key={l[0].src}>{l.map(p => { const r = ratio(p), part = r / sum
-    return <figure key={p.src} style={{ flex: `${r} 1 0`, maxWidth: l.length === 1 ? `min(100%, ${Math.round(74 * r)}vh, ${p.w}px)` : undefined }}>
+    return <figure key={p.src} style={{ flex: `${part * 10} 1 0` /* shares under 1 would leave a gap */, maxWidth: l.length === 1 ? `min(100%, ${Math.round(74 * r)}vh, ${p.w}px)` : undefined }}>
       <Tile p={p} list={all} more={p === show[n - 1] ? photos.length - n : 0} sizes={`(max-width: 899px) ${Math.round(100 * part)}vw, ${Math.round(50 * part)}vw`} />{said(p) && <figcaption>{p.alt}</figcaption>}</figure> })}</div> })}</div>
 }
 /** What a stop, a meal or any few things have, in one sliding row. Goes in the map's stop card. */

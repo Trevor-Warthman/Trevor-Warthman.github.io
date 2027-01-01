@@ -6,7 +6,7 @@
 .mt-day[id^=day-]>header .mt-no.big{font:800 46px/.95 var(--mf);letter-spacing:-.06em}
 .mt .mt-day[id^=day-]>header .mt-sure{color:#111}
 .mt .mt-top h1{font:800 clamp(48px,5.8vw,92px)/.92 var(--mf);letter-spacing:-.065em}
-.mt .mt-num dd{font:800 42px/1 var(--mf);letter-spacing:-.05em}
+
 .mt .mt-sg h3{font:700 24px/1.15 var(--mf);letter-spacing:-.035em}
 .mt .mt-tl>h2,.mt .mt-bl h2,.mt .mt-tips h2,.mt .mt-on h2{font:800 clamp(28px,2.4vw,36px)/1.05 var(--mf);letter-spacing:-.045em}
 .mt .mt-more b{font:700 21px/1.2 var(--mf);letter-spacing:-.03em}
@@ -14,7 +14,7 @@
 /* what was booked and the closing part: the dark block of the home page, since they belong to no day */
 .mt-day:is(.mt-plan,.mt-end)>header{background:var(--mt-dark,#111a1f);color:#fff;border-top:0;padding:14px 20px 16px}
 .mt .mt-day:is(.mt-plan,.mt-end)>header h2{color:#fff}
-.mt .mt-best h3,.mt .mt-plan>h3{font-weight:700;letter-spacing:-.015em}
+.mt .mt-plan>h3{font-weight:700;letter-spacing:-.015em}
 /* stays */
 .mt .mt-stays h2{font:800 clamp(28px,2.6vw,38px)/1.05 var(--mf);letter-spacing:-.045em}
 @media(max-width:899px){
@@ -23,7 +23,7 @@
 .mt-day[id^=day-]>header{margin:0 -16px;padding:12px 16px 14px;gap:12px}
 .mt .mt-day>header h2{font-size:28px}
 .mt-day[id^=day-]>header .mt-no.big{font-size:38px}
-.mt .mt-num dd{font-size:36px}
+
 }
 /* one stop's page: a block of its day's color with the day's number in the corner. The number's own square, which has the color, is stretched to fill the block */
 .mt.one .st-top{position:relative;z-index:0;color:#111;margin:0 calc(clamp(16px,3.4vw,56px)*-1);padding:0 clamp(16px,3.4vw,56px) 22px}

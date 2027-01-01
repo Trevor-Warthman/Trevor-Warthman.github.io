@@ -1,3 +1,2 @@
-/* Official pages to look at the evening before, under a day's stops. Links are at least 44px high on a phone. */
-.mt-night { border-top: 1px solid var(--line); margin-top: 6px } .mt-night .mt-ic { width: 15px; height: 15px; margin-left: 5px; flex: none }
-@media (max-width: 899px) { .mt-lt .mt-night li, .mt-lt .mt-night li a { min-height: 44px } }
+/* Official pages with today's roads, surf and weather, once, at the end of the trip */
+.mt-night { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 20px } .mt .mt-night h2 { font: 700 24px/1.2 var(--mf); letter-spacing: -.02em } .mt-night ul { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 8px } .mt-night a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: #868d90; text-underline-offset: 4px } .mt-night .mt-ic { width: 15px; height: 15px; margin-left: 5px; flex: none }

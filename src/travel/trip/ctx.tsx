@@ -56,7 +56,7 @@ export const dayKnown = (d: Day): Known | undefined => { const k = new Set(d.seg
 export const Sure = ({ k, than }: { k?: Known; than?: Known }) => (useTrip().draft || k === "planned") && k && k !== than && sure[k] ? <em className="mt-sure">{sure[k]}</em> : null
 /** Bring a spot into view and mark it for a moment. The page also runs this when the address changes. */
 export function reveal(id: string, jump = false) {
-  setTimeout(() => { const e = document.getElementById(id); if (!e) return; e.scrollIntoView({ block: e.matches("li, .mt-w, .mt-p") && e.offsetHeight < innerHeight * .4 ? "center" : "start", behavior: jump || calm() ? "instant" : "smooth" }); const m = (e.matches(".mt-day") && e.querySelector("header")) || e; m.classList.remove("mt-found"); void m.offsetWidth; m.classList.add("mt-found"); focusOn(e); setTimeout(() => m.classList.remove("mt-found"), 2600) }, 60)
+  setTimeout(() => { const e = document.getElementById(id); if (!e) return; /* a day's stops may be folded away */ for (let d = e.closest("details"); d; d = d.parentElement?.closest("details") ?? null) d.open = true; e.scrollIntoView({ block: e.matches("li, .mt-w, .mt-p") && e.offsetHeight < innerHeight * .4 ? "center" : "start", behavior: jump || calm() ? "instant" : "smooth" }); const m = (e.matches(".mt-day") && e.querySelector("header")) || e; m.classList.remove("mt-found"); void m.offsetWidth; m.classList.add("mt-found"); focusOn(e); setTimeout(() => m.classList.remove("mt-found"), 2600) }, 60)
 }
 /** Link to a thing's own page */
 export function ToThing({ r, className, children, onClick }: { r: Row; className?: string; children: ReactNode; onClick?: () => void }) {

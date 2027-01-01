@@ -1,7 +1,9 @@
 {
  "about": "Driving from one stop to the next: minutes, miles. Read by hand in Google Maps with usual traffic. Keys are stop ids, from>to. A walk is a stop reached on foot from where the car stands.",
  "read": "2026-12-31",
- "walk": [],
+ "walk": [
+  "halemauu>holua"
+ ],
  "legs": {
   "airport>kanaha": [
    6,
@@ -94,6 +96,66 @@
   "hana-maui-resort>airport": [
    131,
    53.1
+  ],
+  "maalaea-starbucks>kealia": [
+   5,
+   2.9
+  ],
+  "kealia>maui-coast-hotel": [
+   13,
+   7.2
+  ],
+  "kihei-caffe>iao-valley": [
+   33,
+   15.4
+  ],
+  "kepaniwai>waihee-lookout": [
+   16,
+   7.3
+  ],
+  "waihee-lookout>ohai": [
+   42,
+   12.5
+  ],
+  "nakalele>launiupoko": [
+   38,
+   20
+  ],
+  "launiupoko>kitoko": [
+   34,
+   20.5
+  ],
+  "kitoko>maui-coast-hotel": [
+   5,
+   1.5
+  ],
+  "food-oasis>maui-coast-hotel": [
+   5,
+   1.3
+  ],
+  "maui-coast-hotel>maalaea-starbucks": [
+   19,
+   9.1
+  ],
+  "pa-kaoao>leleiwi": [
+   8,
+   3.2
+  ],
+  "halemauu>kula-lodge": [
+   35,
+   15.4
+  ],
+  "garden-of-eden>waianapanapa": [
+   62,
+   21.9
+  ],
+  "hana-maui-resort>kipahulu-park": [
+   32,
+   10.2
+  ],
+  "kipahulu-park>hana-maui-resort": [
+   32,
+   10.2
   ]
  }
 }
